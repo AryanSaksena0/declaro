@@ -115,8 +115,8 @@ const EN_STRINGS = {
   trustBar: "Powered by Claude AI • OpenAI Whisper • 50+ languages • Nothing stored • Always free",
   talkTitle: "Talk to Declaro",
   talkSubtitle: "Speak your situation in any language. Hear your rights instantly.",
-  holdToSpeak: "Hold the microphone to speak",
-  recording: "Recording… release to send",
+  holdToSpeak: "Tap the microphone to speak",
+  recording: "Recording… tap again to send",
   processing: "Processing…",
   private: "Private and secure. Nothing you say is stored.",
   conversation: "Conversation",
@@ -166,6 +166,11 @@ const EN_STRINGS = {
   genAppealBtn: "Generate Appeal Letter",
   genDemandBtn: "Generate Demand Letter",
   genRightsBtn: "Generate Know Your Rights Card",
+  featuresTitle: "Built for People Who Need It Most",
+  feature1Title: "No Reading Required — Ever",
+  feature1Desc: "Declaro reads your rights out loud, in your language. Designed for low-literacy users and anyone who needs to hear — not read — their legal guidance. Every response is spoken back clearly in your native language.",
+  feature2Title: "Instant Legal Documents",
+  feature2Desc: "From Know Your Rights cards to landlord letters and benefits appeals — Declaro generates real legal documents based on your conversation, in seconds. Download, copy, or print them on the spot.",
 };
 
 type TranslatedStrings = typeof EN_STRINGS;
@@ -774,9 +779,28 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+        </section>
 
-      {/* APP SECTION */}
+{/* VOICE + DOCUMENTS FEATURE HIGHLIGHT */}
+<section className="bg-white">
+  <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <h2 className="text-center text-2xl font-extrabold text-[#1e3a5f] sm:text-3xl">{t.featuresTitle}</h2>
+    <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="rounded-2xl bg-gradient-to-br from-[#1e3a5f] to-[#2d5a8e] p-6 text-white shadow-[0_12px_35px_rgba(30,58,95,0.2)]">
+        <div className="text-3xl mb-4">🔊</div>
+        <div className="text-lg font-extrabold mb-2">{t.feature1Title}</div>
+        <div className="text-sm leading-7 text-white/80">{t.feature1Desc}</div>
+      </div>
+      <div className="rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#d97706] p-6 text-white shadow-[0_12px_35px_rgba(245,158,11,0.2)]">
+        <div className="text-3xl mb-4">📄</div>
+        <div className="text-lg font-extrabold mb-2">{t.feature2Title}</div>
+        <div className="text-sm leading-7 text-white/80">{t.feature2Desc}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* APP SECTION */}
       <section id="app" className="bg-white">
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="text-center">
@@ -824,9 +848,7 @@ export default function Home() {
                     </>
                   )}
                   <button type="button" disabled={isBlocked}
-                    onPointerDown={startRecording} onPointerUp={stopRecording}
-                    onPointerCancel={stopRecording}
-                    onPointerLeave={() => { if (isRecording) stopRecording(); }}
+                    onClick={() => { if (isRecording) { stopRecording(); } else { startRecording(); } }}
                     className="relative grid h-28 w-28 place-items-center rounded-full bg-white shadow-[0_14px_40px_rgba(30,58,95,0.14)] ring-1 ring-black/5 transition active:scale-[0.985] disabled:opacity-60 sm:h-32 sm:w-32"
                     aria-label={isWorking ? t.processing : isRecording ? t.recording : t.holdToSpeak}>
                     {isWorking ? <Spinner /> : <MicIcon className="h-10 w-10 text-[#1e3a5f] sm:h-12 sm:w-12" />}
