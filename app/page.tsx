@@ -361,15 +361,9 @@ function detectDocumentType(userText: string, assistantText: string): DocumentTy
   // Immigration / asylum — English + Spanish + French + Arabic + Hindi + Swahili
   if (/(immigration|deport|ice|detained|rights card|border|papers|asylum|refugee|undocumented|inmigración|deportar|asilo|refugiado|papeles|fronteira|asile|réfugié|frontière|لجوء|ترحيل|احتجاز|शरण|निर्वासन|uhamiaji|wakimbizi|mipaka)/i.test(t)) return "rights_card";
 
-  // Benefits — English + Spanish + French
-  if (/(benefits|denied|appeal|fair hearing|food stamps|assistance|aid|beneficios|denegado|apelación|ayuda|prestaciones|allocations|refusé|appel|aides)/i.test(t)) return "benefits_appeal";
-
-  // Small claims — English + Spanish
-  if (/(small claims|demand letter|owe me money|court for damages|reclamación|carta de demanda|me debe dinero)/i.test(t)) return "small_claims";
-
-  // Landlord / housing — English + Spanish + French + Arabic + Hindi + Swahili
   if (/(landlord|evict|eviction|rent|habitability|heat|locks|notice|repair|utilities|casero|arrendador|desalojo|alquiler|reparación|agua|calefacción|propietaire|propriétaire|expulsion|loyer|réparation|مالك|إيجار|إخلاء|مياه|مكسور|मकान मालिक|किराया|बेदखल|पानी|mwenye nyumba|kodi|maji|kukimbia)/i.test(t)) return "landlord_letter";
-
+  if (/(benefits|denied|appeal|fair hearing|food stamps|assistance|aid|beneficios|denegado|apelación|ayuda|prestaciones|allocations|refusé|appel|aides)/i.test(t)) return "benefits_appeal";
+  if (/(small claims|demand letter|owe me money|court for damages|reclamación|carta de demanda|me debe dinero)/i.test(t)) return "small_claims";
   return null;
 }
 
@@ -1025,7 +1019,7 @@ export default function Home() {
                           if (!docDocumentType) return;
                           setDocIsGenerating(true); setDocResult(null);
                           try {
-                            const rRes = await fetch("/api/document", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ documentType: docDocumentType, situation: docSituation, location, userName: docUserName, address: docAddress }) });
+                            const rRes = await fetch("/api/document", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ documentType: docDocumentType, situation: docSituation, location, userName: docUserName, address: docAddress, userLanguage: appLang?.code ?? "en", conversationHistory: turns.map(turn => `User: ${turn.userText}\nDeclaro: ${turn.assistantText}`).join("\n\n") }) })
                             const rJson = await rRes.json();
                             if (!rRes.ok || !rJson?.ok) throw new Error(rJson?.error || "Document generation failed.");
                             setDocResult(rJson.document ?? "");
