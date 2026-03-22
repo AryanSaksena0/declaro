@@ -357,10 +357,19 @@ function detectLocation(text: string): string | null {
 
 function detectDocumentType(userText: string, assistantText: string): DocumentType | null {
   const t = `${userText}\n\n${assistantText}`.toLowerCase();
-  if (/(immigration|deport|ice|detained|rights card|border|papers|asylum|refugee|undocumented)/i.test(t)) return "rights_card";
-  if (/(benefits|denied|appeal|fair hearing|food stamps|assistance|aid)/i.test(t)) return "benefits_appeal";
-  if (/(small claims|demand letter|owe me money|court for damages)/i.test(t)) return "small_claims";
-  if (/(landlord|evict|eviction|rent|habitability|heat|locks|notice|repair|utilities)/i.test(t)) return "landlord_letter";
+
+  // Immigration / asylum — English + Spanish + French + Arabic + Hindi + Swahili
+  if (/(immigration|deport|ice|detained|rights card|border|papers|asylum|refugee|undocumented|inmigración|deportar|asilo|refugiado|papeles|fronteira|asile|réfugié|frontière|لجوء|ترحيل|احتجاز|शरण|निर्वासन|uhamiaji|wakimbizi|mipaka)/i.test(t)) return "rights_card";
+
+  // Benefits — English + Spanish + French
+  if (/(benefits|denied|appeal|fair hearing|food stamps|assistance|aid|beneficios|denegado|apelación|ayuda|prestaciones|allocations|refusé|appel|aides)/i.test(t)) return "benefits_appeal";
+
+  // Small claims — English + Spanish
+  if (/(small claims|demand letter|owe me money|court for damages|reclamación|carta de demanda|me debe dinero)/i.test(t)) return "small_claims";
+
+  // Landlord / housing — English + Spanish + French + Arabic + Hindi + Swahili
+  if (/(landlord|evict|eviction|rent|habitability|heat|locks|notice|repair|utilities|casero|arrendador|desalojo|alquiler|reparación|agua|calefacción|propietaire|propriétaire|expulsion|loyer|réparation|مالك|إيجار|إخلاء|مياه|مكسور|मकान मालिक|किराया|बेदखल|पानी|mwenye nyumba|kodi|maji|kukimbia)/i.test(t)) return "landlord_letter";
+
   return null;
 }
 
