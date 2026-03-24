@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Declaro
+### Voice-first legal aid for anyone, anywhere, in any language.
 
-## Getting Started
+[Live Demo](https://declaro-sigma.vercel.app) • [Demo Video](#) • [Devpost](#)
 
-First, run the development server:
+---
 
+## The Problem
+
+Less than 1% of people in low-income countries have access to legal aid. 760 million adults worldwide cannot read. 123 million people are forcibly displaced with no idea what their rights are. A lawyer in the US costs $300/hour. For most of the world, legal help is simply out of reach.
+
+## What Declaro Does
+
+Declaro lets anyone speak their legal situation in their own language and hear their rights back instantly — for free. No reading required. No lawyer required.
+
+- Speak in any of 65+ languages
+- Hear legal guidance spoken back in your language in under 3 seconds
+- Get location-specific advice based on where you are in the world
+- Generate formal legal documents — landlord letters, benefits appeals, Know Your Rights cards
+- Emergency detection for domestic violence, detention, and food crisis — with real hotline numbers
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 15, TypeScript, Tailwind CSS |
+| Speech to Text | OpenAI Whisper |
+| Legal Reasoning | Anthropic Claude Sonnet |
+| Text to Speech | OpenAI TTS |
+| UI Translation | Google Translate API |
+| Deployment | Vercel |
+| Built with | Cursor |
+
+## How It Works
+
+1. User picks their language from 65+ options — the entire UI translates instantly
+2. They tap the mic and describe their situation in their language
+3. Whisper transcribes the audio and detects the language
+4. Claude receives the transcript, language code, location, and conversation history and returns legal guidance
+5. TTS reads the response back out loud in the user's language
+6. If a document is needed, Declaro generates it in the official language of the user's country with a translation appended in their spoken language
+
+## Features
+
+- **Voice first** — speak your problem, hear the answer, zero reading required
+- **65+ languages** — Arabic, Gujarati, Swahili, Tigrinya, Dari, and 60 more
+- **RTL support** — Arabic, Farsi, Urdu, Hebrew, Pashto render right to left
+- **Location aware** — specific legal frameworks for 15+ countries
+- **Confidence scoring** — every response rated high, medium, or low confidence
+- **Emergency detection** — multilingual keyword detection triggers real hotlines instantly
+- **Document generation** — context-aware legal documents in the official language of the user's location
+- **Auto translation** — documents auto-translated into the user's spoken language if different
+- **Nothing stored** — every conversation is stateless, zero data retention
+
+## Running Locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/aryansaksena/declaro.git
+cd declaro
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` file:
+```
+ANTHROPIC_API_KEY=your_key_here
+OPENAI_API_KEY=your_key_here
+```
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Built By
 
-## Learn More
+Aryan Saksena, age 15 — Pingry School, Warren NJ
 
-To learn more about Next.js, take a look at the following resources:
+Built in 5 days for the GenAI Dev Hackathon 2026.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Declaro provides legal information, not legal advice. If you are in immediate danger, call emergency services.*
