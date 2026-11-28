@@ -231,8 +231,11 @@ Add the disclaimer at the bottom in small plain text.`;
 
     const anthropic = new Anthropic({ apiKey });
     const msg = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 1500,
+      model: "claude-haiku-5-5",
+      // Haiku 5.5 thinks by default and thinking counts toward max_tokens:
+      // at 1500 the rights card was cut off after item 3 of 5.
+      max_tokens: 8000,
+      output_config: { effort: "low" },
       system: SYSTEM_PROMPT,
       messages: [
         {
@@ -247,6 +250,16 @@ Add the disclaimer at the bottom in small plain text.`;
         .map((c) => (c.type === "text" ? c.text : ""))
         .join("")
         .trim() || "";
+
+    if (msg.stop_reason === "refusal" || !out) {
+      return NextResponse.json<DocumentResponse>(
+        { ok: false, error: "Document generation returned no content. Please try again." },
+        { status: 502 },
+      );
+    }
+    if (msg.stop_reason === "max_tokens") {
+      console.warn("[api/document] document hit max_tokens and may be truncated");
+    }
 
     return NextResponse.json<DocumentResponse>({
       ok: true,
