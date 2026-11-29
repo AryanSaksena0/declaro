@@ -42,7 +42,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
       <h1 className="font-display text-[36px] text-ink">Declaro usage</h1>
       <p className="mt-2 text-[15px] text-muted">Anonymous tallies only. Visitor counts are in Vercel → Analytics.</p>
       {!c ? (
-        <p className="mt-8 rounded-xl border border-line bg-card p-4 text-[15px] text-ink-2">
+        <p className="mt-8 rounded-xl border border-line bg-paper p-4 text-[15px] text-ink-2">
           Counting isn&apos;t connected yet. Add an Upstash Redis database to the project in Vercel (Storage → Marketplace → Upstash → Redis), then redeploy.
         </p>
       ) : (
@@ -53,7 +53,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
               ["Conversations", c.totals.conversations],
               ["Documents", c.totals.documents],
             ] as const).map(([label, n]) => (
-              <div key={label} className="rounded-xl border border-line bg-card p-4">
+              <div key={label} className="rounded-xl border border-line bg-paper p-4">
                 <div className="font-display text-[32px] tabular-nums text-ink">{n.toLocaleString()}</div>
                 <div className="text-[13px] text-muted">{label}</div>
               </div>

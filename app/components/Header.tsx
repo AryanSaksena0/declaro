@@ -3,7 +3,7 @@
 import { LANGUAGE_BY_CODE } from "@/app/lib/languages";
 import { stateName, type UiStrings } from "@/app/lib/strings";
 import { Flag } from "./Flag";
-import { ChevronDownIcon, LockIcon, PinIcon, PlusIcon, Wordmark } from "./icons";
+import { ChevronDownIcon, PinIcon, PlusIcon, Wordmark } from "./icons";
 
 type Props = {
   t: UiStrings;
@@ -16,59 +16,64 @@ type Props = {
   onNew?: () => void;
 };
 
-function Chip({ onClick, label, children }: { onClick: () => void; label: string; children: React.ReactNode }) {
+/**
+ * A labeled control that looks like a form field, so it's obvious it can be
+ * changed: a small label on top ("Language") and the current value below.
+ */
+function Selector({ label, value, icon, onClick, wide }: { label: string; value: React.ReactNode; icon: React.ReactNode; onClick: () => void; wide?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      title={label}
-      aria-label={label}
-      className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white/12 px-2.5 text-[15px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/20 sm:gap-2 sm:px-3"
+      className={`group flex min-w-0 items-center gap-2.5 rounded-[10px] bg-white/[0.07] px-3 py-1.5 text-start ring-1 ring-white/15 transition hover:bg-white/[0.12] hover:ring-white/30 ${wide ? "flex-1" : ""}`}
     >
-      {children}
+      {icon}
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-white/55">{label}</span>
+        <span className="block truncate text-[15px] font-semibold leading-tight text-white">{value}</span>
+      </span>
+      <ChevronDownIcon className="h-4 w-4 shrink-0 text-white/60 transition group-hover:text-white" />
     </button>
   );
 }
 
-/** Top bar on cobalt: brand, the two things that shape every answer (state, language), privacy. */
+/** Navy top bar. Language and state are labeled, because they shape every answer. */
 export function Header({ t, language, state, onHome, onState, onLanguage, onPrivacy, onNew }: Props) {
   const lang = LANGUAGE_BY_CODE[language] ?? LANGUAGE_BY_CODE.en;
+  const languageSel = (wide?: boolean) => (
+    <Selector label={t.language} value={lang.nativeName} icon={<Flag code={lang.flag} className="h-[18px] w-[27px]" />} onClick={onLanguage} wide={wide} />
+  );
+  const stateSel = (wide?: boolean) => (
+    <Selector label={t.state} value={state ? stateName(t, state) : t.yourState} icon={<PinIcon className="h-5 w-5 shrink-0 text-amber" />} onClick={onState} wide={wide} />
+  );
+
   return (
-    <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6">
-      <button type="button" onClick={onHome} aria-label="Declaro" className="rounded-full">
-        <Wordmark dark />
-      </button>
-      <nav className="flex items-center gap-1 sm:gap-2">
-        <Chip onClick={onState} label={t.state}>
-          <PinIcon className="h-4 w-4 text-sun" />
-          <span className="max-w-[9rem] truncate">
-            <span className="sm:hidden" dir="ltr">{state ?? "US"}</span>
-            <span className="hidden sm:inline">{state ? stateName(t, state) : t.yourState}</span>
-          </span>
-          <ChevronDownIcon className="hidden h-3.5 w-3.5 opacity-70 sm:block" />
-        </Chip>
-        <Chip onClick={onLanguage} label={t.language}>
-          <Flag code={lang.flag} className="h-4 w-6" />
-          <span className="hidden max-w-[8rem] truncate md:inline">{lang.nativeName}</span>
-          <ChevronDownIcon className="hidden h-3.5 w-3.5 opacity-70 sm:block" />
-        </Chip>
-        <Chip onClick={onPrivacy} label={t.privacy}>
-          <LockIcon className="h-4 w-4" />
-          <span className="hidden lg:inline">{t.privacy}</span>
-        </Chip>
-        {onNew && (
-          <button
-            type="button"
-            onClick={onNew}
-            title={t.newConversation}
-            aria-label={t.newConversation}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-sun px-3 text-[15px] font-bold text-night transition hover:bg-sun-deep sm:px-4"
-          >
-            <PlusIcon className="h-4 w-4" />
-            <span className="hidden sm:inline">{t.newConversation}</span>
+    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="flex h-16 items-center justify-between gap-3">
+        <button type="button" onClick={onHome} aria-label="Declaro" className="rounded-[8px]">
+          <Wordmark dark />
+        </button>
+        <nav className="flex items-center gap-2">
+          <div className="hidden items-center gap-2 md:flex">
+            {languageSel()}
+            {stateSel()}
+          </div>
+          <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-white/85 hover:bg-white/[0.07] hover:text-white">
+            {t.privacy}
           </button>
-        )}
-      </nav>
+          {onNew && (
+            <button type="button" onClick={onNew} className="inline-flex items-center gap-1.5 rounded-[10px] bg-amber px-3.5 py-2 text-[15px] font-bold text-navy transition hover:bg-amber-deep">
+              <PlusIcon className="h-4 w-4" />
+              {t.newConversation}
+            </button>
+          )}
+        </nav>
+      </div>
+      {/* On phones the two selectors get their own full-width row, clearly labeled. */}
+      <div className="flex gap-2 pb-3 md:hidden">
+        {languageSel(true)}
+        {stateSel(true)}
+      </div>
     </div>
   );
 }

@@ -66,11 +66,11 @@ export default function Home() {
     setPrefs((p) => ({ ...p, readAloud: on }));
   }, []);
 
-  if (!prefs.loaded) return <div className="min-h-svh bg-cobalt" />;
+  if (!prefs.loaded) return <div className="min-h-svh bg-navy" />;
   if (!prefs.language) return <LanguageScreen onPick={setLanguage} />;
   if (!ready) {
     return (
-      <div className="grid min-h-svh place-items-center bg-cobalt">
+      <div className="grid min-h-svh place-items-center bg-navy">
         <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-white/25 border-t-white" aria-label="Loading" />
       </div>
     );
@@ -108,14 +108,14 @@ export default function Home() {
       </Sheet>
 
       <Sheet open={sheet === "language"} onClose={() => setSheet(null)} title={t.chooseLanguage} closeLabel={t.close} wide>
-        <LanguageGrid selected={language} searchLabel={t.search} onPick={(code) => { setLanguage(code); setSheet(null); }} />
+        <LanguageGrid selected={language} searchLabel={t.search} soonLabel={t.soon} onPick={(code) => { setLanguage(code); setSheet(null); }} />
       </Sheet>
 
       <Sheet open={sheet === "privacy"} onClose={() => setSheet(null)} title={t.privacyTitle} closeLabel={t.close}>
         <ul className="flex flex-col gap-3">
           {[t.privacy1, t.privacy2, t.privacy3, t.privacy4, t.privacy5].map((p) => (
-            <li key={p} className="flex gap-3 rounded-2xl bg-cream p-4 text-[16px] leading-relaxed text-ink">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint text-white">
+            <li key={p} className="flex gap-3 rounded-2xl bg-mist p-4 text-[16px] leading-relaxed text-ink">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-green text-white">
                 <CheckIcon className="h-4 w-4" />
               </span>
               <span>{p}</span>
@@ -123,7 +123,7 @@ export default function Home() {
           ))}
         </ul>
         <div className="mt-5 flex flex-col items-start gap-3">
-          <a href="/privacy" className="inline-flex items-center gap-2 rounded-full bg-cobalt px-5 py-3 text-[15px] font-bold text-white">
+          <a href="/privacy" className="inline-flex items-center gap-2 rounded-[10px] bg-navy px-5 py-3 text-[15px] font-bold text-white">
             {t.privacyMore}
             <ArrowIcon className="h-4 w-4 rtl:rotate-180" />
           </a>

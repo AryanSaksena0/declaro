@@ -8,30 +8,13 @@ import { LanguageGrid, MULTILINGUAL_SEARCH } from "./Pickers";
 import { Flag } from "./Flag";
 import { ArrowIcon, Wordmark } from "./icons";
 
-const ORDER = ["en", "es", "zh", "vi", "ar", "tl", "fr", "ht", "ko", "ru", "pt", "hi", "uk", "fa", "so", "am", "bn", "ur", "sw", "ne"];
+/** A short line anyone can recognize, before a language is chosen. */
+const MULTILINGUAL = ["Elige tu idioma", "选择您的语言", "Chọn ngôn ngữ", "اختر لغتك", "Piliin ang wika", "Chwazi lang ou", "언어를 선택하세요", "Выберите язык"];
 
-/** "Choose your language", cycling through many languages so anyone recognizes it. */
-function RotatingPrompt() {
-  const lines = ORDER.map((c) => ({ code: c, text: (greetings as Record<string, string>)[c] })).filter((l) => l.text);
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (lines.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % lines.length), 2000);
-    return () => clearInterval(id);
-  }, [lines.length]);
-  const line = lines[i] ?? { code: "en", text: "Choose your language" };
-  return (
-    <h1 className="relative h-[2.1em] overflow-hidden font-display text-[44px] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:h-[1.1em] sm:text-[72px]" aria-label="Choose your language">
-      <span key={line.code} lang={line.code} dir={LANGUAGE_BY_CODE[line.code]?.rtl ? "rtl" : "ltr"} className="rise absolute inset-x-0 bottom-0 block text-start" aria-hidden>
-        {line.text}
-      </span>
-    </h1>
-  );
-}
-
-/** First visit only: pick a language. Flags and native names make it obvious in any language. */
+/** First visit only: pick a language. Every option shows its flag and its own name. */
 export function LanguageScreen({ onPick }: { onPick: (code: string) => void }) {
   const [suggested, setSuggested] = useState<{ code: string; cont: string } | null>(null);
+  const [i, setI] = useState(0);
 
   useEffect(() => {
     const nav = (navigator.languages?.[0] ?? navigator.language ?? "en").toLowerCase();
@@ -41,44 +24,55 @@ export function LanguageScreen({ onPick }: { onPick: (code: string) => void }) {
     void loadStrings(code).then((s) => setSuggested({ code, cont: s.continue }));
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setI((n) => (n + 1) % MULTILINGUAL.length), 1800);
+    return () => clearInterval(id);
+  }, []);
+
   const quick = suggested ? [suggested.code, "en"] : ["en"];
 
   return (
-    <main className="relative min-h-svh overflow-hidden bg-cobalt">
-      <span aria-hidden className="pointer-events-none absolute -bottom-[18vw] -right-[6vw] select-none font-display text-[70vw] font-extrabold leading-none text-white/[0.05] sm:text-[46vw]">§</span>
-      <div className="relative mx-auto w-full max-w-5xl px-5 pb-16 pt-5 sm:px-6 sm:pt-6">
-        <Wordmark dark />
+    <main className="min-h-svh bg-paper">
+      <header className="bg-navy">
+        <div className="mx-auto flex h-16 w-full max-w-5xl items-center px-5 sm:px-6">
+          <Wordmark dark />
+        </div>
+      </header>
 
-        <section className="mt-12 sm:mt-20">
-          <RotatingPrompt />
-          <div className={`mt-8 grid gap-3 ${quick.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}>
-            {quick.map((code) => {
-              const l = LANGUAGE_BY_CODE[code];
-              const cont = code === "en" ? "Continue" : suggested?.cont ?? "";
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => onPick(code)}
-                  className="group flex items-center gap-4 rounded-[26px] bg-sun px-5 py-5 text-start text-night shadow-[0_16px_40px_rgba(8,18,80,0.35)] transition hover:bg-[#ffcd52] active:scale-[0.99]"
-                >
-                  <Flag code={l.flag} className="h-9 w-[54px]" />
-                  <span className="min-w-0 flex-1">
-                    <span lang={code} dir={l.rtl ? "rtl" : "ltr"} className="block truncate font-display text-[28px] font-extrabold leading-none tracking-[-0.02em]">{l.nativeName}</span>
-                    <span lang={code} className="mt-1 block text-[15px] font-semibold text-night/70">{cont}</span>
-                  </span>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-night text-sun transition group-hover:translate-x-0.5 rtl:rotate-180">
-                    <ArrowIcon className="h-5 w-5" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+      <div className="mx-auto w-full max-w-5xl px-5 pb-16 pt-10 sm:px-6 sm:pt-14">
+        <h1 className="font-display text-[40px] font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[56px]">Choose your language</h1>
+        <p className="mt-3 h-8 overflow-hidden text-[22px] font-semibold text-muted" aria-hidden>
+          <span key={i} className="fade-up block">{MULTILINGUAL[i]}</span>
+        </p>
 
-        <section className="mt-12">
-          <LanguageGrid selected={null} onPick={onPick} searchLabel={MULTILINGUAL_SEARCH} exclude={quick} dark />
-        </section>
+        <div className={`mt-8 grid gap-3 ${quick.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}>
+          {quick.map((code) => {
+            const l = LANGUAGE_BY_CODE[code];
+            const cont = code === "en" ? "Continue" : suggested?.cont ?? "";
+            return (
+              <button
+                key={code}
+                type="button"
+                onClick={() => onPick(code)}
+                className="group flex items-center gap-4 rounded-[14px] bg-navy px-5 py-4 text-start text-white transition hover:bg-navy-3"
+              >
+                <Flag code={l.flag} className="h-8 w-12" />
+                <span className="min-w-0 flex-1">
+                  <span lang={code} dir={l.rtl ? "rtl" : "ltr"} className="block truncate font-display text-[24px] font-bold leading-tight">{l.nativeName}</span>
+                  <span lang={code} className="block text-[15px] font-medium text-white/65">{cont}</span>
+                </span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] bg-amber text-navy transition group-hover:translate-x-0.5 rtl:rotate-180">
+                  <ArrowIcon className="h-5 w-5" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-12">
+          <LanguageGrid selected={null} onPick={onPick} searchLabel={MULTILINGUAL_SEARCH} exclude={quick} />
+        </div>
       </div>
     </main>
   );
