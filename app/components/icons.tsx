@@ -79,20 +79,9 @@ export const TextIcon = ({ className }: P) => (
   <svg {...base} className={className}><path d="M5 7h14M5 12h14M5 17h9" /></svg>
 );
 
-/** Declaro's mark: the section sign, the symbol that marks a law, on an amber tile. */
-export function Mark({ className = "h-8 w-8 text-[19px]" }: P) {
+/** Declaro's logo: the name alone, set tight and heavy in the display face. */
+export function Wordmark({ dark = false, className = "text-[25px]" }: { dark?: boolean; className?: string }) {
   return (
-    <span aria-hidden className={`inline-grid shrink-0 place-items-center rounded-[7px] bg-amber font-display font-bold leading-none text-navy ${className}`}>
-      <span className="-mt-[0.04em]">§</span>
-    </span>
-  );
-}
-
-export function Wordmark({ dark = false }: { dark?: boolean }) {
-  return (
-    <span className="inline-flex items-center gap-2.5">
-      <Mark />
-      <span className={`font-display text-[22px] font-bold tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`}>Declaro</span>
-    </span>
+    <span className={`font-display font-extrabold leading-none tracking-[-0.045em] ${dark ? "text-white" : "text-ink"} ${className}`}>Declaro</span>
   );
 }

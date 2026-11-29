@@ -14,14 +14,14 @@ function Selector({ label, value, icon, onClick, wide }: { label: string; value:
     <button
       type="button"
       onClick={onClick}
-      className={`group flex min-w-0 items-center gap-2.5 rounded-[10px] bg-white/[0.07] px-3 py-1.5 text-start ring-1 ring-white/15 transition hover:bg-white/[0.12] hover:ring-white/30 ${wide ? "flex-1" : ""}`}
+      className={`group flex min-w-0 items-center gap-2.5 rounded-[10px] bg-paper px-3 py-1.5 text-start shadow-[0_1px_2px_rgba(10,26,51,0.06)] ring-1 ring-line-strong transition hover:ring-navy/50 ${wide ? "flex-1" : ""}`}
     >
       {icon}
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-white/55">{label}</span>
-        <span className="block truncate text-[15px] font-semibold leading-tight text-white">{value}</span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{label}</span>
+        <span className="block truncate text-[15px] font-semibold leading-tight text-ink">{value}</span>
       </span>
-      <ChevronDownIcon className="h-4 w-4 shrink-0 text-white/60 transition group-hover:text-white" />
+      <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted transition group-hover:text-ink" />
     </button>
   );
 }
@@ -34,30 +34,30 @@ export function Selectors({ t, language, state, onLanguage, onState, wide }: Sel
   return (
     <>
       <Selector label={t.language} value={lang.nativeName} icon={<Flag code={lang.flag} className="h-[18px] w-[27px]" />} onClick={onLanguage} wide={wide} />
-      <Selector label={t.state} value={state ? stateName(t, state) : t.yourState} icon={<PinIcon className="h-5 w-5 shrink-0 text-amber" />} onClick={onState} wide={wide} />
+      <Selector label={t.state} value={state ? stateName(t, state) : t.yourState} icon={<PinIcon className="h-5 w-5 shrink-0 text-amber-deep" />} onClick={onState} wide={wide} />
     </>
   );
 }
 
 type Props = SelectorProps & { onHome: () => void; onPrivacy: () => void; onNew?: () => void };
 
-/** Navy top bar for the conversation screen. */
+/** Top bar for the conversation screen. */
 export function Header({ t, language, state, onHome, onState, onLanguage, onPrivacy, onNew }: Props) {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
       <div className="flex h-16 items-center justify-between gap-3">
         <button type="button" onClick={onHome} aria-label="Declaro" className="rounded-[8px]">
-          <Wordmark dark />
+          <Wordmark />
         </button>
         <nav className="flex items-center gap-2">
           <div className="hidden items-center gap-2 md:flex">
             <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} />
           </div>
-          <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-white/85 hover:bg-white/[0.07] hover:text-white">
+          <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-ink-2 hover:bg-mist hover:text-ink">
             {t.privacy}
           </button>
           {onNew && (
-            <button type="button" onClick={onNew} className="inline-flex items-center gap-1.5 rounded-[10px] bg-amber px-3.5 py-2 text-[15px] font-bold text-navy transition hover:bg-amber-deep">
+            <button type="button" onClick={onNew} className="inline-flex items-center gap-1.5 rounded-[10px] bg-navy px-3.5 py-2 text-[15px] font-bold text-white transition hover:bg-navy-3">
               <PlusIcon className="h-4 w-4" />
               {t.newConversation}
             </button>

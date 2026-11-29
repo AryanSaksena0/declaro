@@ -88,11 +88,11 @@ export default function Home() {
     setPrefs((p) => ({ ...p, readAloud: on }));
   }, []);
 
-  if (!prefs.loaded) return <div className="min-h-svh bg-navy" />;
+  if (!prefs.loaded) return <div className="min-h-svh bg-paper" />;
   if (!ready) {
     return (
-      <div className="grid min-h-svh place-items-center bg-navy">
-        <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-white/25 border-t-white" aria-label="Loading" />
+      <div className="grid min-h-svh place-items-center bg-paper">
+        <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-line border-t-navy" aria-label="Loading" />
       </div>
     );
   }

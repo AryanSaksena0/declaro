@@ -6,7 +6,7 @@ import type { ConversationApi } from "@/app/lib/useConversation";
 import { AVAILABLE_LANGUAGES } from "@/app/lib/languages";
 import { MicButton } from "./MicButton";
 import { Selectors } from "./Header";
-import { ArrowIcon, GlobeIcon, InfoIcon, Mark, ScaleIcon, ShieldIcon, SpeakerIcon, TextIcon } from "./icons";
+import { ArrowIcon, GlobeIcon, InfoIcon, ScaleIcon, ShieldIcon, SpeakerIcon, TextIcon } from "./icons";
 
 type Props = {
   t: UiStrings;
@@ -53,13 +53,13 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
   );
 
   return (
-    <div className="relative flex min-h-svh flex-col overflow-hidden bg-navy text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_-8%,rgba(43,76,135,0.55),transparent_72%)]" />
+    <div className="relative flex min-h-svh flex-col overflow-hidden bg-paper text-ink">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(1000px_520px_at_50%_-12%,rgba(17,38,74,0.07),transparent_70%)]" />
 
       {/* Computer: language and state sit in the top corner. */}
       <div className="relative mx-auto hidden w-full max-w-6xl items-center justify-end gap-2 px-6 pt-5 md:flex">
         <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} />
-        <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-white/85 hover:bg-white/[0.07] hover:text-white">
+        <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-ink-2 hover:bg-mist hover:text-ink">
           {t.privacy}
         </button>
       </div>
@@ -67,11 +67,8 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
       <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-5 px-4 pb-6 pt-6 sm:px-6 md:gap-[clamp(28px,5.5vh,60px)] md:pb-8 md:pt-2">
         {/* Name and tag */}
         <header className="fade-up text-center">
-          <h1 className="inline-flex items-center gap-[0.22em] font-display text-[52px] font-bold leading-none tracking-[-0.045em] sm:text-[72px] md:text-[clamp(72px,12vh,116px)]">
-            <Mark className="h-[1.56em] w-[1.56em] rounded-[0.32em] text-[0.5em]" />
-            Declaro
-          </h1>
-          <p className="mt-2.5 text-[17px] font-medium tracking-[0.01em] text-white/70 sm:mt-4 sm:text-[21px]">{t.tagline}</p>
+          <h1 className="font-display text-[60px] font-extrabold leading-[0.95] tracking-[-0.055em] text-ink sm:text-[80px] md:text-[clamp(80px,13vh,128px)]">Declaro</h1>
+          <p className="mt-3 text-[17px] font-medium tracking-[0.01em] text-ink-2 sm:mt-4 sm:text-[21px]">{t.tagline}</p>
         </header>
 
         {/* Phone: language and state as one horizontal bar under the name. */}
@@ -80,20 +77,20 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
         </div>
 
         {/* Three things that matter */}
-        <ul className="fade-up grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0 md:py-7 rtl:md:divide-x-reverse">
+        <ul className="fade-up grid grid-cols-1 divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0 md:py-7 rtl:md:divide-x-reverse">
           {pillars.map(({ icon: Icon, title, body }) => (
             <li key={title} className="flex items-start gap-3.5 py-3 md:flex-col md:gap-3 md:px-8 md:py-0 md:first:ps-0 md:last:pe-0">
-              <Icon className="mt-px h-5 w-5 shrink-0 text-amber md:mt-0 md:h-7 md:w-7" />
+              <Icon className="mt-px h-5 w-5 shrink-0 text-amber-deep md:mt-0 md:h-7 md:w-7" />
               <div className="min-w-0">
-                <h2 className="font-display text-[17px] font-bold leading-tight tracking-[-0.015em] md:text-[24px]">{title}</h2>
-                <p className="mt-0.5 text-[14px] leading-snug text-white/65 md:mt-1.5 md:text-[16px]">{body}</p>
+                <h2 className="font-display text-[17px] font-bold leading-tight tracking-[-0.015em] text-ink md:text-[24px]">{title}</h2>
+                <p className="mt-0.5 text-[14px] leading-snug text-ink-2 md:mt-1.5 md:text-[16px]">{body}</p>
               </div>
             </li>
           ))}
         </ul>
 
         {/* Talk to Declaro */}
-        <section aria-labelledby="talk-title" className="fade-up rounded-[20px] bg-paper p-5 text-ink shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-7">
+        <section aria-labelledby="talk-title" className="fade-up rounded-[20px] bg-navy p-5 text-white shadow-[0_24px_60px_rgba(10,26,51,0.28)] sm:p-7">
           <div className="flex items-center justify-between gap-4">
             <h2 id="talk-title" className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] sm:text-[26px]">{t.talkTitle}</h2>
             {answers("hidden sm:flex")}
@@ -104,19 +101,19 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
               <MicButton convo={convo} size="panel" label={convo.status} />
               <div className="text-center sm:text-start">
                 <p className="text-[18px] font-bold">{t.talkSpeak}</p>
-                <p className="mt-0.5 min-h-[1.4em] text-[15px] font-medium leading-snug text-ink-2" aria-live="polite">{convo.status}</p>
+                <p className="mt-0.5 min-h-[1.4em] text-[15px] font-medium leading-snug text-white/70" aria-live="polite">{convo.status}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 sm:flex-col sm:self-stretch" aria-hidden>
-              <span className="h-px flex-1 bg-line sm:w-px" />
-              <span className="text-[13px] font-bold uppercase tracking-[0.12em] text-muted">{t.talkOr}</span>
-              <span className="h-px flex-1 bg-line sm:w-px" />
+              <span className="h-px flex-1 bg-white/15 sm:w-px" />
+              <span className="text-[13px] font-bold uppercase tracking-[0.12em] text-white/50">{t.talkOr}</span>
+              <span className="h-px flex-1 bg-white/15 sm:w-px" />
             </div>
 
             <div>
               <p className="mb-2 hidden text-[18px] font-bold sm:block">{t.typeShort}</p>
-              <form onSubmit={submit} className="flex items-center gap-2 rounded-[12px] bg-mist p-1.5 ps-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-navy">
+              <form onSubmit={submit} className="flex items-center gap-2 rounded-[12px] bg-paper p-1.5 ps-4 focus-within:ring-2 focus-within:ring-amber">
                 <input
                   value={draft}
                   onChange={(e) => setDraft(e.target.value.slice(0, 2000))}
@@ -125,7 +122,7 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
                   enterKeyHint="send"
                   className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-ink outline-none placeholder:text-muted"
                 />
-                <button type="submit" disabled={!draft.trim() || !!convo.busy} aria-label={t.send} className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] bg-navy text-white transition hover:bg-navy-3 disabled:opacity-30 rtl:rotate-180">
+                <button type="submit" disabled={!draft.trim() || !!convo.busy} aria-label={t.send} className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] bg-navy text-white transition hover:bg-navy-3 disabled:bg-line disabled:text-muted rtl:rotate-180">
                   <ArrowIcon className="h-5 w-5" />
                 </button>
               </form>
@@ -139,15 +136,15 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
             </p>
           )}
 
-          {answers("mt-5 flex border-t border-line pt-4 sm:hidden")}
+          {answers("mt-5 flex border-t border-white/10 pt-4 sm:hidden")}
         </section>
       </main>
 
-      <footer className="relative mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 pb-[max(env(safe-area-inset-bottom),20px)] text-[13px] leading-relaxed text-white/45 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-8">
+      <footer className="relative mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 pb-[max(env(safe-area-inset-bottom),20px)] text-[13px] leading-relaxed text-muted sm:px-6 md:flex-row md:items-center md:justify-between md:gap-8">
         <p className="max-w-2xl">{t.disclaimer}</p>
         <p className="flex shrink-0 items-center gap-4">
-          <span className="font-semibold text-amber">{t.emergencyNote}</span>
-          <button type="button" onClick={onPrivacy} className="font-semibold text-white/70 underline decoration-white/30 underline-offset-4 md:hidden">
+          <span className="font-semibold text-red">{t.emergencyNote}</span>
+          <button type="button" onClick={onPrivacy} className="font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 md:hidden">
             {t.privacy}
           </button>
         </p>
@@ -164,8 +161,8 @@ function AnswerChoice({ t, readAloud, onChange, className }: { t: UiStrings; rea
   ];
   return (
     <div className={`items-center gap-3 ${className}`}>
-      <span className="shrink-0 text-[12px] font-bold uppercase tracking-[0.1em] text-muted">{t.answersLabel}</span>
-      <div role="radiogroup" aria-label={t.answersLabel} className="flex flex-1 rounded-[10px] bg-mist p-1 ring-1 ring-line sm:flex-none">
+      <span className="shrink-0 text-[12px] font-bold uppercase tracking-[0.1em] text-white/55">{t.answersLabel}</span>
+      <div role="radiogroup" aria-label={t.answersLabel} className="flex flex-1 rounded-[10px] bg-white/[0.08] p-1 ring-1 ring-white/15 sm:flex-none">
         {options.map(({ on, label, icon: Icon }) => {
           const active = readAloud === on;
           return (
@@ -175,7 +172,7 @@ function AnswerChoice({ t, readAloud, onChange, className }: { t: UiStrings; rea
               role="radio"
               aria-checked={active}
               onClick={() => onChange(on)}
-              className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] px-3 py-1.5 text-[14px] font-semibold transition ${active ? "bg-navy text-white shadow-[0_2px_6px_rgba(10,26,51,0.25)]" : "text-ink-2 hover:text-ink"}`}
+              className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] px-3 py-1.5 text-[14px] font-semibold transition ${active ? "bg-paper text-navy shadow-[0_2px_6px_rgba(0,0,0,0.2)]" : "text-white/75 hover:text-white"}`}
             >
               <Icon className="h-4 w-4" />
               {label}

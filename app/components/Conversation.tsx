@@ -42,7 +42,7 @@ export function Conversation({ t, convo, header, readAloud, onReadAloud, onDocum
 
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="sticky top-0 z-30 bg-navy shadow-[0_6px_24px_rgba(10,26,51,0.25)]">{header}</header>
+      <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">{header}</header>
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-64 pt-8 sm:px-6">
         <ol className="flex flex-col gap-8">

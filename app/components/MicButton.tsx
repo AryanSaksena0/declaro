@@ -28,7 +28,7 @@ export function MicButton({ convo, size, label }: { convo: ConversationApi; size
         {...micHandlers}
         onContextMenu={(e) => e.preventDefault()}
         style={{ touchAction: "none", WebkitUserSelect: "none", userSelect: "none" }}
-        className={`relative grid place-items-center rounded-full shadow-[0_10px_24px_rgba(10,26,51,0.22)] transition duration-150 active:scale-[0.96] disabled:cursor-wait ${dim} ${listening ? "bg-red text-white" : idle}`}
+        className={`relative grid place-items-center rounded-full shadow-[0_10px_24px_rgba(0,0,0,0.28)] transition duration-150 active:scale-[0.96] disabled:cursor-wait ${dim} ${listening ? "bg-red text-white" : idle}`}
       >
         {busy ? (
           <span className={`animate-spin rounded-full border-[3px] ${panel ? "h-9 w-9 border-navy/20 border-t-navy" : "h-7 w-7 border-white/30 border-t-white"}`} />
