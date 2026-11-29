@@ -1,39 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Public_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const serif = Newsreader({
-  variable: "--font-serif",
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin", "latin-ext", "vietnamese"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const sans = Public_Sans({
-  variable: "--font-sans",
+const body = Public_Sans({
+  variable: "--font-body",
   subsets: ["latin", "latin-ext", "vietnamese"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Declaro: free legal information in your language",
+  title: "Declaro: free legal help in your language",
   description:
-    "Ask a legal question out loud, in your language, and hear your rights under US and state law. Free, no account, nothing saved.",
+    "Say what happened, in your language, and hear your rights under US and state law. Free, no account, nothing saved.",
   applicationName: "Declaro",
   referrer: "no-referrer",
   formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3ec",
+  themeColor: "#2340e8",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="min-h-full">
         {children}
         {/* Cookieless page-view counts; see /privacy. */}

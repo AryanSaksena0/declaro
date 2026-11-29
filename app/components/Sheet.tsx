@@ -36,7 +36,7 @@ export function Sheet({ open, onClose, title, closeLabel, children, wide }: Prop
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="presentation">
-      <div className="absolute inset-0 bg-ink/35" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-night/50" onClick={onClose} aria-hidden />
       <div
         ref={panelRef}
         role="dialog"
@@ -44,20 +44,20 @@ export function Sheet({ open, onClose, title, closeLabel, children, wide }: Prop
         aria-label={title}
         tabIndex={-1}
         style={{ outline: "none" }}
-        className={`sheet-in relative flex max-h-[88svh] w-full flex-col rounded-t-2xl border border-line bg-surface shadow-[0_-12px_40px_rgba(20,35,61,0.16)] outline-none sm:rounded-2xl ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}
+        className={`sheet-in relative flex max-h-[88svh] w-full flex-col rounded-t-[30px] bg-card shadow-[0_-16px_50px_rgba(11,18,48,0.25)] outline-none sm:rounded-[30px] ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"}`}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
-          <h2 className="font-serif text-[21px] font-medium leading-tight text-ink">{title}</h2>
+        <div className="flex items-center justify-between gap-4 px-6 pb-2 pt-6">
+          <h2 className="font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-ink">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-2 transition hover:bg-paper-2"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream text-ink transition hover:bg-line"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
-        <div className="thin-scroll overflow-y-auto px-5 py-5">{children}</div>
+        <div className="thin-scroll overflow-y-auto px-6 pb-6 pt-3">{children}</div>
       </div>
     </div>
   );

@@ -35,7 +35,9 @@ const client = new Anthropic();
 const modelArg = process.argv.find((a) => a.startsWith("--model="));
 const MODEL = modelArg ? modelArg.slice("--model=".length) : "claude-haiku-5-5";
 const only = new Set(process.argv.slice(2).filter((a) => !a.startsWith("--")));
-const targets = languages.filter((l) => l.code !== "en" && (only.size === 0 || only.has(l.code)));
+const indexOnly = process.argv.includes("--index-only");
+const translatedNow = new Set();
+const targets = indexOnly ? [] : languages.filter((l) => l.code !== "en" && (only.size === 0 || only.has(l.code)));
 
 const SYSTEM = `You translate the interface of Declaro, a free legal information website for people in the United States. Many users are immigrants with little schooling, so use natural, simple, warm everyday words that a neighbor would use, not formal or bureaucratic language. Keep the meaning exact and keep it short (buttons stay button-sized).
 Rules:
@@ -88,11 +90,15 @@ async function translateLanguage(lang) {
   const file = path.join(outDir, `${lang.code}.json`);
   const existing = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
   const keys = Object.keys(en).filter((k) => !existing[k] || changedKeys.has(k));
-  if (!keys.length) return `${lang.code}: up to date`;
+  if (!keys.length) {
+    translatedNow.add(lang.code);
+    return `${lang.code}: up to date`;
+  }
   const result = { ...existing };
   for (const batch of chunk(keys, 70)) Object.assign(result, await translateBatch(lang, batch));
   const ordered = Object.fromEntries(Object.keys(en).map((k) => [k, result[k]]));
   fs.writeFileSync(file, JSON.stringify(ordered, null, 1) + "\n");
+  translatedNow.add(lang.code);
   return `${lang.code}: ${keys.length} strings`;
 }
 
@@ -113,12 +119,17 @@ await Promise.all(Array.from({ length: 8 }, worker));
 
 fs.writeFileSync(path.join(outDir, "en.json"), JSON.stringify(en, null, 1) + "\n");
 
-// "Choose your language" in every language, for the rotating prompt on the first screen.
+// "Choose your language" in every language whose translation is COMPLETE. This
+// file doubles as the list of languages offered in the app, so a language with
+// any untranslated string is hidden rather than shown half in English.
 const greetings = {};
 for (const l of languages) {
   const f = path.join(outDir, `${l.code}.json`);
-  if (fs.existsSync(f)) greetings[l.code] = JSON.parse(fs.readFileSync(f, "utf8")).chooseLanguage;
+  if (!fs.existsSync(f)) continue;
+  const bundle = JSON.parse(fs.readFileSync(f, "utf8"));
+  const complete = Object.keys(en).every((k) => typeof bundle[k] === "string" && bundle[k].trim() && !(changedKeys.has(k) && l.code !== "en" && !translatedNow.has(l.code)));
+  if (complete) greetings[l.code] = bundle.chooseLanguage;
 }
 fs.writeFileSync(path.join(root, "app/lib/i18n/greetings.json"), JSON.stringify(greetings, null, 1) + "\n");
-if (!failures.length && only.size === 0) fs.writeFileSync(sourcePath, JSON.stringify(en, null, 1) + "\n");
+if (!indexOnly && !failures.length && only.size === 0) fs.writeFileSync(sourcePath, JSON.stringify(en, null, 1) + "\n");
 console.log(failures.length ? `Done with failures: ${failures.join(", ")}` : "Done.");
