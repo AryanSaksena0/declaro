@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { useVoiceRecorder, type RecorderError } from "./lib/useVoiceRecorder";
 
 // ─── Language System ───────────────────────────────────────────────────────────
 
@@ -115,8 +116,8 @@ const EN_STRINGS = {
   trustBar: "Powered by Claude AI • OpenAI Whisper • 50+ languages • Nothing stored • Always free",
   talkTitle: "Talk to Declaro",
   talkSubtitle: "Speak your situation in any language. Hear your rights instantly.",
-  holdToSpeak: "Tap the microphone to speak",
-  recording: "Recording… tap again to send",
+  holdToSpeak: "Hold to talk, or tap once to start",
+  recording: "Listening… release or tap to send",
   processing: "Processing…",
   private: "Private and secure. Nothing you say is stored.",
   conversation: "Conversation",
@@ -159,7 +160,9 @@ const EN_STRINGS = {
   micUnavailable: "Microphone not available in this browser.",
   errorMicUnavailable: "Microphone not available.",
   errorMicDenied: "Microphone permission denied.",
-  errorCantHear: "I couldn't hear you. Try again a bit louder.",
+  errorCantHear: "I couldn't make out any words. Please try again a little closer to the microphone.",
+  errorTooShort: "That was too short. Hold the button while you talk, or tap once to start and again to send.",
+  errorNoSound: "Your microphone isn't picking up any sound. Check that the right microphone is selected and not muted.",
   errorSomethingWrong: "Something went wrong.",
   errorUnknown: "Unknown error.",
   genLandlordBtn: "Generate Landlord Letter",
@@ -411,7 +414,6 @@ export default function Home() {
   const [t, setT] = useState<TranslatedStrings>(EN_STRINGS);
   const [isTranslating, setIsTranslating] = useState(false);
   const [canRecord, setCanRecord] = useState<boolean | null>(null);
-  const [isRecording, setIsRecording] = useState(false);
   const [isWorking, setIsWorking] = useState(false);
   const [isThinking, setIsThinking] = useState(false);
   const [detectedLang, setDetectedLang] = useState<string | null>(null);
@@ -430,9 +432,6 @@ export default function Home() {
   const [docUserName, setDocUserName] = useState("");
   const [docAddress, setDocAddress] = useState("");
 
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const mediaStreamRef = useRef<MediaStream | null>(null);
-  const chunksRef = useRef<BlobPart[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const lastObjectUrlRef = useRef<string | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
@@ -465,8 +464,6 @@ export default function Home() {
     }
     setShowLangSelector(true);
     return () => {
-      if (mediaRecorderRef.current?.state !== "inactive") mediaRecorderRef.current?.stop();
-      mediaStreamRef.current?.getTracks().forEach((t) => t.stop());
       if (lastObjectUrlRef.current) URL.revokeObjectURL(lastObjectUrlRef.current);
     };
   }, []);
@@ -493,51 +490,20 @@ export default function Home() {
     setShowLangSelector(false);
   }, []);
 
-  async function startRecording() {
-    setError(null); setDetectedLang(null);
-    if (!isMounted || canRecord !== true) { setError(t.errorMicUnavailable); return; }
-    if (isWorking) return;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaStreamRef.current = stream;
-      const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t)) || "";
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-      mediaRecorderRef.current = recorder;
-      chunksRef.current = [];
-      recorder.ondataavailable = (e) => { if (e.data?.size > 0) chunksRef.current.push(e.data); };
-      recorder.onstop = async () => {
-        try {
-          setIsRecording(false);
-          mediaStreamRef.current?.getTracks().forEach((track) => track.stop());
-          mediaStreamRef.current = null;
-          const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
-          chunksRef.current = [];
-          if (blob.size < 10000) {
-            setError(t.errorCantHear);
-            setIsWorking(false);
-            return;
-          }
-          await runPipeline(blob);
-        } catch (e) {
-          setError(e instanceof Error ? e.message : t.errorUnknown);
-          setIsWorking(false); setIsThinking(false);
-        }
+  const recorder = useVoiceRecorder({
+    onRecording: (blob) => { setError(null); void runPipeline(blob); },
+    onError: (err: RecorderError, detail?: string) => {
+      const messages: Record<RecorderError, string> = {
+        unsupported: t.errorMicUnavailable,
+        denied: t.errorMicDenied,
+        "no-sound": t.errorNoSound,
+        "too-short": t.errorTooShort,
+        failed: detail || t.errorSomethingWrong,
       };
-      recorder.start();
-      setIsRecording(true);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t.errorMicDenied);
-      setIsRecording(false);
-      mediaStreamRef.current?.getTracks().forEach((track) => track.stop());
-      mediaStreamRef.current = null;
-    }
-  }
-
-  function stopRecording() {
-    const r = mediaRecorderRef.current;
-    if (!r || r.state === "inactive") return;
-    r.stop();
-  }
+      setError(messages[err]);
+    },
+  });
+  const isRecording = recorder.state === "recording";
 
   function buildHistory() {
     return conversationRef.current.slice(-4).map((turn) => ({ user: turn.userText, assistant: turn.assistantText }));
@@ -845,13 +811,13 @@ export default function Home() {
                 <div className="relative grid place-items-center">
                   <div className="pointer-events-none absolute inset-[-26px] rounded-full ring-2 ring-[#f59e0b]/25 shadow-[0_0_40px_rgba(245,158,11,0.18)]" />
                   {isRecording && (
-                    <>
-                      <div className="pointer-events-none absolute inset-[-18px] rounded-full ring-2 ring-[#ef4444]/70 animate-pulse" />
-                      <div className="pointer-events-none absolute inset-[-38px] rounded-full bg-[#ef4444]/10 blur-2xl animate-pulse" />
-                    </>
+                    <div className="pointer-events-none absolute inset-[-14px] rounded-full bg-[#ef4444]/15 transition-transform duration-75"
+                      style={{ transform: `scale(${1 + recorder.level * 0.35})` }} />
                   )}
                   <button type="button" disabled={isBlocked}
-                    onClick={() => { if (isRecording) { stopRecording(); } else { startRecording(); } }}
+                    {...recorder.pressHandlers}
+                    style={{ touchAction: "none", WebkitUserSelect: "none", userSelect: "none" }}
+                    onContextMenu={(e) => e.preventDefault()}
                     className="relative grid h-28 w-28 place-items-center rounded-full bg-white shadow-[0_14px_40px_rgba(30,58,95,0.14)] ring-1 ring-black/5 transition active:scale-[0.985] disabled:opacity-60 sm:h-32 sm:w-32"
                     aria-label={isWorking ? t.processing : isRecording ? t.recording : t.holdToSpeak}>
                     {isWorking ? <Spinner /> : <MicIcon className="h-10 w-10 text-[#1e3a5f] sm:h-12 sm:w-12" />}
