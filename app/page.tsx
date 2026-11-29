@@ -1,23 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { LanguageScreen } from "./components/LanguageScreen";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Landing } from "./components/Landing";
+import { LanguagePicker } from "./components/LanguagePicker";
 import { Conversation } from "./components/Conversation";
 import { Header } from "./components/Header";
 import { Sheet } from "./components/Sheet";
-import { LanguageGrid, StateList } from "./components/Pickers";
+import { StateList } from "./components/Pickers";
 import { DocumentSheet } from "./components/DocumentSheet";
 import { CheckIcon, ArrowIcon } from "./components/icons";
 import { loadPrefs, savePref, forgetEverything, type Prefs } from "./lib/prefs";
 import { useUiStrings } from "./lib/useUiStrings";
 import { useConversation, type DocumentKind } from "./lib/useConversation";
-import { LANGUAGE_BY_CODE } from "./lib/languages";
+import { AVAILABLE_LANGUAGES, LANGUAGE_BY_CODE } from "./lib/languages";
 import { STATE_BY_CODE } from "./lib/usStates";
 
 export default function Home() {
   const [prefs, setPrefs] = useState<Prefs & { loaded: boolean }>({ language: null, state: null, readAloud: true, loaded: false });
   const [guessedState, setGuessedState] = useState<string | null>(null);
+  const [browserLanguage, setBrowserLanguage] = useState<string | null>(null);
   const [sheet, setSheet] = useState<null | "privacy" | "language" | "state">(null);
   const [doc, setDoc] = useState<DocumentKind | null>(null);
 
@@ -31,6 +32,8 @@ export default function Home() {
         loaded: true,
       }),
     );
+    // Until someone picks, show the page in their browser's language if it's ready.
+    if (!p.language) queueMicrotask(() => setBrowserLanguage(browserLanguageGuess()));
     // Suggest a state from the connection's approximate region (not stored) until the person picks one.
     if (!p.state) {
       fetch("/api/where")
@@ -40,10 +43,24 @@ export default function Home() {
     }
   }, []);
 
-  const language = prefs.language ?? "en";
+  const language = prefs.language ?? browserLanguage ?? "en";
   const state = prefs.state ?? guessedState;
-  const { t, ready } = useUiStrings(prefs.language);
+  const { t, ready } = useUiStrings(language);
   const convo = useConversation({ t, language, state, readAloud: prefs.readAloud });
+
+  // First visit: the language card comes up by itself about two seconds after the
+  // page appears, unless the person has already started talking.
+  const engaged = useRef(false);
+  useEffect(() => {
+    engaged.current = convo.listening || !!convo.busy || convo.turns.length > 0;
+  });
+  useEffect(() => {
+    if (!prefs.loaded || prefs.language || !ready) return;
+    const id = setTimeout(() => {
+      if (!engaged.current) setSheet((s) => s ?? "language");
+    }, 2000);
+    return () => clearTimeout(id);
+  }, [prefs.loaded, prefs.language, ready]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -61,13 +78,17 @@ export default function Home() {
     setGuessedState(null);
     setPrefs((p) => ({ ...p, state: code }));
   }, []);
+  const closeLanguage = useCallback(() => {
+    // Closing the card without picking keeps the language on screen, so it doesn't ask again.
+    if (!prefs.language) setLanguage(language);
+    setSheet(null);
+  }, [prefs.language, language, setLanguage]);
   const setReadAloud = useCallback((on: boolean) => {
     savePref("readAloud", on);
     setPrefs((p) => ({ ...p, readAloud: on }));
   }, []);
 
   if (!prefs.loaded) return <div className="min-h-svh bg-navy" />;
-  if (!prefs.language) return <LanguageScreen onPick={setLanguage} />;
   if (!ready) {
     return (
       <div className="grid min-h-svh place-items-center bg-navy">
@@ -99,7 +120,17 @@ export default function Home() {
       {talking ? (
         <Conversation t={t} convo={convo} header={header} readAloud={prefs.readAloud} onReadAloud={setReadAloud} onDocument={setDoc} />
       ) : (
-        <Landing t={t} state={state} convo={convo} header={header} onPrivacy={() => setSheet("privacy")} />
+        <Landing
+          t={t}
+          language={language}
+          state={state}
+          convo={convo}
+          readAloud={prefs.readAloud}
+          onReadAloud={setReadAloud}
+          onLanguage={() => setSheet("language")}
+          onState={() => setSheet("state")}
+          onPrivacy={() => setSheet("privacy")}
+        />
       )}
 
       <Sheet open={sheet === "state"} onClose={() => setSheet(null)} title={t.setupStateTitle} closeLabel={t.close} wide>
@@ -107,9 +138,16 @@ export default function Home() {
         <StateList t={t} lang={language} selected={state} onPick={(code) => { setState(code); setSheet(null); }} />
       </Sheet>
 
-      <Sheet open={sheet === "language"} onClose={() => setSheet(null)} title={t.chooseLanguage} closeLabel={t.close} wide>
-        <LanguageGrid selected={language} searchLabel={t.search} soonLabel={t.soon} onPick={(code) => { setLanguage(code); setSheet(null); }} />
-      </Sheet>
+      <LanguagePicker
+        open={sheet === "language"}
+        selected={language}
+        closeLabel={t.close}
+        onPick={(code) => {
+          setLanguage(code);
+          setSheet(null);
+        }}
+        onClose={closeLanguage}
+      />
 
       <Sheet open={sheet === "privacy"} onClose={() => setSheet(null)} title={t.privacyTitle} closeLabel={t.close}>
         <ul className="flex flex-col gap-3">
@@ -146,4 +184,12 @@ export default function Home() {
       <DocumentSheet t={t} kind={doc} onClose={() => setDoc(null)} conversation={conversationText} language={language} state={state} />
     </>
   );
+}
+
+/** The browser's language, if Declaro's interface is ready in it. */
+function browserLanguageGuess(): string | null {
+  const nav = (navigator.languages?.[0] ?? navigator.language ?? "en").toLowerCase();
+  const base = nav.split("-")[0];
+  const code = nav.startsWith("zh-hk") || nav.startsWith("zh-tw") || base === "yue" ? "yue" : base === "fil" ? "tl" : base;
+  return AVAILABLE_LANGUAGES.some((l) => l.code === code) ? code : null;
 }

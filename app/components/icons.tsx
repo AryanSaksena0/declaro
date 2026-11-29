@@ -65,24 +65,18 @@ export const CheckIcon = ({ className }: P) => (
   <svg {...base} className={className}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
-// Topic icons
-export const PassportIcon = ({ className }: P) => (
-  <svg {...base} className={className}><rect x="5" y="3" width="14" height="18" rx="2" /><circle cx="12" cy="10" r="3" /><path d="M9 16.5h6" /></svg>
-);
-export const HomeIcon = ({ className }: P) => (
-  <svg {...base} className={className}><path d="M3.5 11L12 4l8.5 7" /><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20" /></svg>
-);
-export const WorkIcon = ({ className }: P) => (
-  <svg {...base} className={className}><rect x="3" y="7.5" width="18" height="12.5" rx="2" /><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 13h18" /></svg>
-);
+// Landing icons
 export const ShieldIcon = ({ className }: P) => (
   <svg {...base} className={className}><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z" /><path d="M9 12l2.2 2.2L15.5 10" /></svg>
 );
-export const BasketIcon = ({ className }: P) => (
-  <svg {...base} className={className}><path d="M3.5 9.5h17l-1.8 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3z" /><path d="M8 9.5L11 4M16 9.5L13 4M9.5 13.5v3M14.5 13.5v3" /></svg>
+export const ScaleIcon = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M12 4v16M8 20h8M5 7h14" /><path d="M5 7l-2.5 6M5 7l2.5 6M19 7l-2.5 6M19 7l2.5 6" /><path d="M2.5 13a2.5 2.5 0 0 0 5 0zM16.5 13a2.5 2.5 0 0 0 5 0z" /></svg>
 );
-export const CoinsIcon = ({ className }: P) => (
-  <svg {...base} className={className}><ellipse cx="9" cy="7" rx="5.5" ry="2.5" /><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7" /><path d="M9.5 15.8c.9 1 2.9 1.7 5.5 1.7 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.8-2.2-4.3-2.4" /></svg>
+export const GlobeIcon = ({ className }: P) => (
+  <svg {...base} className={className}><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z" /></svg>
+);
+export const TextIcon = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M5 7h14M5 12h14M5 17h9" /></svg>
 );
 
 /** Declaro's mark: the section sign, the symbol that marks a law, on an amber tile. */

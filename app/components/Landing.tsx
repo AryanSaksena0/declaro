@@ -1,31 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { fill, stateName, type UiStrings } from "@/app/lib/strings";
+import { fill, type UiStrings } from "@/app/lib/strings";
 import type { ConversationApi } from "@/app/lib/useConversation";
+import { AVAILABLE_LANGUAGES } from "@/app/lib/languages";
 import { MicButton } from "./MicButton";
-import {
-  ArrowIcon, BasketIcon, CheckIcon, CoinsIcon, HomeIcon, InfoIcon, LockIcon, PassportIcon, ShieldIcon, WorkIcon,
-} from "./icons";
+import { Selectors } from "./Header";
+import { ArrowIcon, GlobeIcon, InfoIcon, Mark, ScaleIcon, ShieldIcon, SpeakerIcon, TextIcon } from "./icons";
 
 type Props = {
   t: UiStrings;
+  language: string;
   state: string | null;
   convo: ConversationApi;
-  header: React.ReactNode;
+  readAloud: boolean;
+  onReadAloud: (on: boolean) => void;
+  onLanguage: () => void;
+  onState: () => void;
   onPrivacy: () => void;
 };
 
-export function Landing({ t, state, convo, header, onPrivacy }: Props) {
+/**
+ * The home screen. On a computer it is one screen: the name, three things that
+ * matter, and the place to talk. On a phone the same pieces stack in that order.
+ */
+export function Landing({ t, language, state, convo, readAloud, onReadAloud, onLanguage, onState, onPrivacy }: Props) {
   const [draft, setDraft] = useState("");
 
-  const questions = [
-    { icon: PassportIcon, topic: t.topicImmigration, ask: t.example1 },
-    { icon: HomeIcon, topic: t.topicHousing, ask: t.example2 },
-    { icon: WorkIcon, topic: t.topicWork, ask: t.example3 },
-    { icon: ShieldIcon, topic: t.topicSafety, ask: t.example4 },
-    { icon: BasketIcon, topic: t.topicBenefits, ask: t.example5 },
-    { icon: CoinsIcon, topic: t.topicMoney, ask: t.example6 },
+  const pillars = [
+    { icon: ShieldIcon, title: t.pillarPrivateTitle, body: t.pillarPrivateBody },
+    { icon: ScaleIcon, title: t.pillarLawTitle, body: t.pillarLawBody },
+    { icon: GlobeIcon, title: t.pillarLanguageTitle, body: fill(t.pillarLanguageBody, { count: String(AVAILABLE_LANGUAGES.length) }) },
   ];
 
   const submit = (e: React.FormEvent) => {
@@ -35,143 +40,149 @@ export function Landing({ t, state, convo, header, onPrivacy }: Props) {
     setDraft("");
   };
 
+  const answers = (className: string) => (
+    <AnswerChoice
+      t={t}
+      className={className}
+      readAloud={readAloud}
+      onChange={(on) => {
+        if (!on) convo.stopAudio();
+        onReadAloud(on);
+      }}
+    />
+  );
+
   return (
-    <div className="min-h-svh">
-      {/* ── Hero with the product in it ──────────────────────────────────── */}
-      <section className="bg-navy text-white">
-        <div className="border-b border-white/10">{header}</div>
+    <div className="relative flex min-h-svh flex-col overflow-hidden bg-navy text-white">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_-8%,rgba(43,76,135,0.55),transparent_72%)]" />
 
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 pb-14 pt-8 sm:px-6 sm:pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-x-16 lg:gap-y-8 lg:pb-24 lg:pt-20">
-          <div className="fade-up lg:self-end">
-            <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-amber">{t.eyebrow}</p>
-            <h1 className="mt-4 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.03em] sm:text-[64px] lg:text-[72px]">
-              <span className="block">{t.heroTitle1}</span>
-              <span className="block text-white/55">{t.heroTitle2}</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/75 sm:text-[20px]">
-              {state ? fill(t.heroBody, { state: stateName(t, state) }) : t.heroBodyNoState}
-            </p>
-          </div>
+      {/* Computer: language and state sit in the top corner. */}
+      <div className="relative mx-auto hidden w-full max-w-6xl items-center justify-end gap-2 px-6 pt-5 md:flex">
+        <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} />
+        <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-white/85 hover:bg-white/[0.07] hover:text-white">
+          {t.privacy}
+        </button>
+      </div>
 
-          {/* The Ask panel: talk or type, right here. */}
-          <div className="fade-up rounded-[18px] bg-navy-2 p-5 shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/10 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h2 className="whitespace-nowrap font-display text-[22px] font-bold tracking-[-0.01em]">{t.askTitle}</h2>
-              <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/60">
-                <LockIcon className="h-4 w-4" />
-                {t.notSaved}
-              </span>
-            </div>
+      <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-5 px-4 pb-6 pt-6 sm:px-6 md:gap-[clamp(28px,5.5vh,60px)] md:pb-8 md:pt-2">
+        {/* Name and tag */}
+        <header className="fade-up text-center">
+          <h1 className="inline-flex items-center gap-[0.22em] font-display text-[52px] font-bold leading-none tracking-[-0.045em] sm:text-[72px] md:text-[clamp(72px,12vh,116px)]">
+            <Mark className="h-[1.56em] w-[1.56em] rounded-[0.32em] text-[0.5em]" />
+            Declaro
+          </h1>
+          <p className="mt-2.5 text-[17px] font-medium tracking-[0.01em] text-white/70 sm:mt-4 sm:text-[21px]">{t.tagline}</p>
+        </header>
 
-            <div className="flex flex-col items-center py-7 sm:py-9">
-              <MicButton convo={convo} size="hero" label={convo.status} />
-              <p className="mt-6 min-h-[1.5em] text-center text-[17px] font-semibold" aria-live="polite">{convo.status}</p>
-            </div>
-
-            <form onSubmit={submit} className="flex items-center gap-2 rounded-[12px] bg-white p-1.5 ps-4">
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value.slice(0, 2000))}
-                placeholder={t.typePlaceholder}
-                aria-label={t.typePlaceholder}
-                className="min-w-0 flex-1 bg-transparent py-2 text-[16px] text-ink outline-none placeholder:text-muted"
-              />
-              <button type="submit" disabled={!draft.trim() || !!convo.busy} aria-label={t.send} className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] bg-navy text-white transition hover:bg-navy-3 disabled:opacity-35 rtl:rotate-180">
-                <ArrowIcon className="h-5 w-5" />
-              </button>
-            </form>
-
-            {convo.error && (
-              <p role="alert" className="mt-4 flex items-start gap-2 rounded-[10px] bg-red-wash px-4 py-3 text-[15px] font-medium leading-snug text-red">
-                <InfoIcon className="mt-0.5 h-4 w-4 shrink-0" />
-                {convo.error}
-              </p>
-            )}
-          </div>
-
-            <ul className="grid max-w-lg grid-cols-2 self-start lg:col-start-1 lg:row-start-2 gap-x-6 gap-y-2.5 text-[15px] font-medium text-white/85">
-              {[t.trustFree, t.trustNoAccount, t.trustNothingSaved, t.trustStates].map((x) => (
-                <li key={x} className="flex items-center gap-2">
-                  <CheckIcon className="h-4 w-4 shrink-0 text-amber" />
-                  {x}
-                </li>
-              ))}
-            </ul>
+        {/* Phone: language and state as one horizontal bar under the name. */}
+        <div className="flex gap-2 md:hidden">
+          <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} wide />
         </div>
-      </section>
 
-      {/* ── Common questions: tap one to ask ─────────────────────────────── */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
-        <h2 className="font-display text-[34px] font-bold tracking-[-0.025em] text-ink sm:text-[44px]">{t.topicsTitle}</h2>
-        <ul className="mt-8 grid grid-cols-1 border-t border-line md:grid-cols-2 md:gap-x-12">
-          {questions.map(({ icon: Icon, topic, ask }) => (
-            <li key={topic} className="border-b border-line">
-              <button
-                type="button"
-                disabled={!!convo.busy}
-                onClick={() => void convo.ask(ask, false)}
-                className="group flex w-full items-center gap-4 py-5 text-start transition disabled:opacity-50"
-              >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-mist text-navy transition group-hover:bg-navy group-hover:text-amber">
-                  <Icon className="h-6 w-6" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[12px] font-bold uppercase tracking-[0.1em] text-muted">{topic}</span>
-                  <span className="mt-0.5 block text-[17px] font-semibold leading-snug text-ink">{ask}</span>
-                </span>
-                <ArrowIcon className="h-5 w-5 shrink-0 text-line-strong transition group-hover:translate-x-1 group-hover:text-navy rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-              </button>
+        {/* Three things that matter */}
+        <ul className="fade-up grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0 md:py-7 rtl:md:divide-x-reverse">
+          {pillars.map(({ icon: Icon, title, body }) => (
+            <li key={title} className="flex items-start gap-3.5 py-3 md:flex-col md:gap-3 md:px-8 md:py-0 md:first:ps-0 md:last:pe-0">
+              <Icon className="mt-px h-5 w-5 shrink-0 text-amber md:mt-0 md:h-7 md:w-7" />
+              <div className="min-w-0">
+                <h2 className="font-display text-[17px] font-bold leading-tight tracking-[-0.015em] md:text-[24px]">{title}</h2>
+                <p className="mt-0.5 text-[14px] leading-snug text-white/65 md:mt-1.5 md:text-[16px]">{body}</p>
+              </div>
             </li>
           ))}
         </ul>
-      </section>
 
-      {/* ── How it works ─────────────────────────────────────────────────── */}
-      <section className="bg-mist">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
-          <h2 className="font-display text-[34px] font-bold tracking-[-0.025em] text-ink sm:text-[44px]">{t.howTitle}</h2>
-          <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {[
-              [t.how1Title, t.how1Body],
-              [t.how2Title, t.how2Body],
-              [t.how3Title, t.how3Body],
-            ].map(([title, body], i) => (
-              <li key={title} className="rounded-[16px] bg-paper p-7 ring-1 ring-line">
-                <span className="font-display text-[15px] font-bold tabular-nums tracking-[0.06em] text-amber-deep">0{i + 1}</span>
-                <h3 className="mt-3 font-display text-[24px] font-bold tracking-[-0.015em] text-ink">{title}</h3>
-                <p className="mt-2 text-[17px] leading-relaxed text-ink-2">{body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        {/* Talk to Declaro */}
+        <section aria-labelledby="talk-title" className="fade-up rounded-[20px] bg-paper p-5 text-ink shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-7">
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="talk-title" className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] sm:text-[26px]">{t.talkTitle}</h2>
+            {answers("hidden sm:flex")}
+          </div>
 
-      {/* ── Privacy ──────────────────────────────────────────────────────── */}
-      <section className="bg-navy text-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <div>
-            <h2 className="font-display text-[38px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[52px]">{t.privacyBandTitle}</h2>
-            <button type="button" onClick={onPrivacy} className="mt-7 inline-flex items-center gap-2 rounded-[10px] bg-amber px-5 py-3 text-[16px] font-bold text-navy transition hover:bg-amber-deep">
-              {t.privacyTitle}
-              <ArrowIcon className="h-4 w-4 rtl:rotate-180" />
+          <div className="mt-5 grid gap-5 sm:mt-6 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.4fr)] sm:items-center sm:gap-7">
+            <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
+              <MicButton convo={convo} size="panel" label={convo.status} />
+              <div className="text-center sm:text-start">
+                <p className="text-[18px] font-bold">{t.talkSpeak}</p>
+                <p className="mt-0.5 min-h-[1.4em] text-[15px] font-medium leading-snug text-ink-2" aria-live="polite">{convo.status}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 sm:flex-col sm:self-stretch" aria-hidden>
+              <span className="h-px flex-1 bg-line sm:w-px" />
+              <span className="text-[13px] font-bold uppercase tracking-[0.12em] text-muted">{t.talkOr}</span>
+              <span className="h-px flex-1 bg-line sm:w-px" />
+            </div>
+
+            <div>
+              <p className="mb-2 hidden text-[18px] font-bold sm:block">{t.typeShort}</p>
+              <form onSubmit={submit} className="flex items-center gap-2 rounded-[12px] bg-mist p-1.5 ps-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-navy">
+                <input
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value.slice(0, 2000))}
+                  placeholder={t.typePlaceholder}
+                  aria-label={t.typePlaceholder}
+                  enterKeyHint="send"
+                  className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-ink outline-none placeholder:text-muted"
+                />
+                <button type="submit" disabled={!draft.trim() || !!convo.busy} aria-label={t.send} className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] bg-navy text-white transition hover:bg-navy-3 disabled:opacity-30 rtl:rotate-180">
+                  <ArrowIcon className="h-5 w-5" />
+                </button>
+              </form>
+            </div>
+          </div>
+
+          {convo.error && (
+            <p role="alert" className="mt-5 flex items-start gap-2 rounded-[10px] bg-red-wash px-4 py-3 text-[15px] font-medium leading-snug text-red">
+              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              {convo.error}
+            </p>
+          )}
+
+          {answers("mt-5 flex border-t border-line pt-4 sm:hidden")}
+        </section>
+      </main>
+
+      <footer className="relative mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 pb-[max(env(safe-area-inset-bottom),20px)] text-[13px] leading-relaxed text-white/45 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-8">
+        <p className="max-w-2xl">{t.disclaimer}</p>
+        <p className="flex shrink-0 items-center gap-4">
+          <span className="font-semibold text-amber">{t.emergencyNote}</span>
+          <button type="button" onClick={onPrivacy} className="font-semibold text-white/70 underline decoration-white/30 underline-offset-4 md:hidden">
+            {t.privacy}
+          </button>
+        </p>
+      </footer>
+    </div>
+  );
+}
+
+/** How answers come back: spoken out loud (and written), or written only. */
+function AnswerChoice({ t, readAloud, onChange, className }: { t: UiStrings; readAloud: boolean; onChange: (on: boolean) => void; className: string }) {
+  const options = [
+    { on: true, label: t.answerVoice, icon: SpeakerIcon },
+    { on: false, label: t.answerText, icon: TextIcon },
+  ];
+  return (
+    <div className={`items-center gap-3 ${className}`}>
+      <span className="shrink-0 text-[12px] font-bold uppercase tracking-[0.1em] text-muted">{t.answersLabel}</span>
+      <div role="radiogroup" aria-label={t.answersLabel} className="flex flex-1 rounded-[10px] bg-mist p-1 ring-1 ring-line sm:flex-none">
+        {options.map(({ on, label, icon: Icon }) => {
+          const active = readAloud === on;
+          return (
+            <button
+              key={label}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => onChange(on)}
+              className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] px-3 py-1.5 text-[14px] font-semibold transition ${active ? "bg-navy text-white shadow-[0_2px_6px_rgba(10,26,51,0.25)]" : "text-ink-2 hover:text-ink"}`}
+            >
+              <Icon className="h-4 w-4" />
+              {label}
             </button>
-          </div>
-          <ul className="divide-y divide-white/10 border-y border-white/10">
-            {[t.privacyBand1, t.privacyBand2, t.privacyBand3].map((p) => (
-              <li key={p} className="flex items-start gap-4 py-5">
-                <CheckIcon className="mt-0.5 h-6 w-6 shrink-0 text-amber" />
-                <span className="text-[18px] font-medium leading-snug">{p}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <footer className="border-t border-white/10">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-8 text-[14px] leading-relaxed text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p className="max-w-2xl">{t.disclaimer}</p>
-            <p className="font-semibold text-amber">{t.emergencyNote}</p>
-          </div>
-        </footer>
-      </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
