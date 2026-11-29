@@ -204,13 +204,18 @@ function detectEmergencyType(text: string): {
   const t = text.toLowerCase();
   const has = (re: RegExp) => re.test(t);
 
-  if (has(/(domestic violence|dv\b|abuse|assault|unsafe|hurt|beating|stalking|threaten|my husband|my wife|partner is)/))
+  if (has(/(domestic violence|\bdv\b|abuse|assault|unsafe|hurt|beating|stalking|threaten|my husband|my wife|partner is)/))
     return { emergency: true, emergencyType: "domestic_violence" };
   if (has(/(starvation|hunger|no food|food crisis|hungry|nothing to eat|starving)/))
     return { emergency: true, emergencyType: "food_crisis" };
   if (has(/(homeless|no shelter|sleeping outside|no place to stay|evicted tonight)/))
     return { emergency: true, emergencyType: "housing_crisis" };
-  if (has(/(detained|detention|deported|deportation|ice|border patrol|arrested by immigration|taken by police|immigration holding)/))
+  // \bice\b: a bare "ice" also matched "advice", "police", "notice", "justice"...
+  if (
+    has(/(detained|detention|deported|deportation|\bice\b|border patrol|arrested by immigration|taken by police|immigration holding|immigration raid)/) ||
+    has(/\bimmigration\b[^.?!]{0,30}\b(stopped|detained|arrested|took|grabbed|raided|at my door|is here|are here)\b/) ||
+    has(/\b(stopped|detained|arrested|questioned|held|picked up) by (immigration|border)/)
+  )
     return { emergency: true, emergencyType: "immigration_detention" };
   if (has(/(danger|unsafe|imminent|going to hurt|going to kill|threatened my life|in danger)/))
     return { emergency: true, emergencyType: "general_danger" };
@@ -285,8 +290,12 @@ export async function POST(req: Request) {
 
     const anthropic = new Anthropic({ apiKey });
     const msg = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 800,
+      model: "claude-haiku-5-5",
+      // Haiku 5.5 thinks by default and thinking counts toward max_tokens:
+      // at 800 with default effort every reply was cut off mid-sentence.
+      // Low effort skips thinking on these short replies (~3.5x faster).
+      max_tokens: 4000,
+      output_config: { effort: "low" },
       system: SYSTEM_PROMPT,
       messages: [
         {
@@ -300,6 +309,16 @@ export async function POST(req: Request) {
       .map((c) => (c.type === "text" ? c.text : ""))
       .join("")
       .trim() || "";
+
+    if (msg.stop_reason === "refusal" || !raw) {
+      return NextResponse.json<LegalResponse>(
+        { ok: false, error: "Legal reasoning returned no answer. Please try rephrasing." },
+        { status: 502 },
+      );
+    }
+    if (msg.stop_reason === "max_tokens") {
+      console.warn("[api/legal] reply hit max_tokens and may be truncated");
+    }
 
     const { clean: parsed, confidence } = parseConfidence(raw);
     const clean = sanitizeAssistantText(parsed);
