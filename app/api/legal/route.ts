@@ -113,7 +113,10 @@ export async function POST(req: Request) {
   if (blocked) return blocked;
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) return json<LegalResponse>({ ok: false, error: "not_configured" }, { status: 500 });
+  if (!apiKey) {
+    console.error("[legal] ANTHROPIC_API_KEY is not set for this deployment's environment");
+    return json<LegalResponse>({ ok: false, error: "not_configured" }, { status: 500 });
+  }
 
   let body: LegalRequest;
   try {
@@ -205,7 +208,10 @@ export async function POST(req: Request) {
   } catch (err) {
     // Log the error type only. Never log what the person said.
     const status = err instanceof Anthropic.APIError ? err.status : undefined;
-    console.error("[legal] model call failed", status ?? (err instanceof Error ? err.name : "unknown"));
+    // The API's own error text (e.g. "credit balance is too low") says what's wrong
+    // with the account. It never contains what the person said.
+    const reason = err instanceof Anthropic.APIError ? err.message.slice(0, 160) : err instanceof Error ? err.name : "unknown";
+    console.error("[legal] model call failed", status ?? "", reason);
     const busy = status === 429 || status === 529;
     return json<LegalResponse>({ ok: false, error: busy ? "busy" : "failed" }, { status: busy ? 503 : 500 });
   }

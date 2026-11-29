@@ -18,7 +18,10 @@ export async function POST(req: Request) {
   if (blocked) return blocked;
 
   const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return json<TranscribeResponse>({ ok: false, error: "not_configured" }, { status: 500 });
+  if (!apiKey) {
+    console.error("[transcribe] OPENAI_API_KEY is not set for this deployment's environment");
+    return json<TranscribeResponse>({ ok: false, error: "not_configured" }, { status: 500 });
+  }
 
   let audio: FormDataEntryValue | null;
   let language = "";
@@ -59,7 +62,7 @@ export async function POST(req: Request) {
     return json<TranscribeResponse>({ ok: true, text: (result.text ?? "").trim() });
   } catch (err) {
     const status = err instanceof OpenAI.APIError ? err.status : undefined;
-    console.error("[transcribe] failed", status ?? (err instanceof Error ? err.name : "unknown"));
+    console.error("[transcribe] failed", status ?? "", err instanceof OpenAI.APIError ? err.message.slice(0, 160) : err instanceof Error ? err.name : "unknown");
     const busy = status === 429;
     return json<TranscribeResponse>({ ok: false, error: busy ? "busy" : "failed" }, { status: busy ? 503 : 500 });
   }

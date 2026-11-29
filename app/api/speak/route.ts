@@ -17,7 +17,10 @@ export async function POST(req: Request) {
   if (blocked) return blocked;
 
   const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return json({ ok: false, error: "not_configured" }, { status: 500 });
+  if (!apiKey) {
+    console.error("[speak] OPENAI_API_KEY is not set for this deployment's environment");
+    return json({ ok: false, error: "not_configured" }, { status: 500 });
+  }
 
   let text = "";
   let language = "en";
@@ -48,7 +51,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     const status = err instanceof OpenAI.APIError ? err.status : undefined;
-    console.error("[speak] failed", status ?? (err instanceof Error ? err.name : "unknown"));
+    console.error("[speak] failed", status ?? "", err instanceof OpenAI.APIError ? err.message.slice(0, 160) : err instanceof Error ? err.name : "unknown");
     return json({ ok: false, error: status === 429 ? "busy" : "failed" }, { status: status === 429 ? 503 : 500 });
   }
 }

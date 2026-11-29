@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     return json<DocumentResponse>({ ok: true, document: out });
   } catch (err) {
     const status = err instanceof Anthropic.APIError ? err.status : undefined;
-    console.error("[document] model call failed", status ?? (err instanceof Error ? err.name : "unknown"));
+    console.error("[document] model call failed", status ?? "", err instanceof Anthropic.APIError ? err.message.slice(0, 160) : err instanceof Error ? err.name : "unknown");
     return json<DocumentResponse>({ ok: false, error: status === 429 || status === 529 ? "busy" : "failed" }, { status: 500 });
   }
 }
