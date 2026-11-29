@@ -22,7 +22,8 @@ Declaro gives legal information, not legal advice.
 | Answer | Anthropic `claude-haiku-5-5` with nationwide and state reference material | `app/api/legal`, `app/lib/law` |
 | Read aloud | OpenAI `tts-1` | `app/api/speak` |
 | Documents | Anthropic `claude-haiku-5-5` | `app/api/document` |
-| Interface translation | Anthropic `claude-haiku-5-5`, cached on Vercel's CDN | `app/api/ui-strings` |
+| Interface translation | Pre-translated into every language ahead of time and served as static files | `app/lib/i18n/en.json` → `public/i18n/`, via `scripts/translate-ui.mjs` |
+| State suggestion | Vercel's approximate-region header (not stored) | `app/api/where` |
 | Anonymous counts | Upstash Redis (optional) | `app/lib/server/counter.ts`, `/stats` |
 
 Every API route rejects requests from other websites, limits request size and rate, and never logs what people say (`app/lib/server/guard.ts`). The site's Content Security Policy only lets the browser talk to Declaro's own server.
@@ -41,6 +42,14 @@ Environment variables:
 - `OPENAI_API_KEY`: required, for voice in and out.
 - `KV_REST_API_URL` and `KV_REST_API_TOKEN`: optional, for anonymous usage counts. These are added automatically when you connect Upstash Redis in Vercel.
 - `STATS_KEY`: optional. If set, `/stats` requires `?key=<STATS_KEY>`.
+
+## Changing interface text
+
+Edit `app/lib/i18n/en.json`, then run the command below. It re-translates only the strings that are new or changed. Add a language in `app/lib/i18n/languages.json` the same way.
+
+```bash
+node scripts/translate-ui.mjs
+```
 
 ## Updating the law
 

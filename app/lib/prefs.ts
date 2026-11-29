@@ -48,8 +48,3 @@ export function forgetEverything() {
   }
 }
 
-/** Cached interface translations (no personal data). */
-export const uiCache = {
-  get: (lang: string, version: string) => read(`declaro.ui.${lang}.${version}`),
-  set: (lang: string, version: string, value: string) => write(`declaro.ui.${lang}.${version}`, value),
-};

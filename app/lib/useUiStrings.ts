@@ -2,44 +2,45 @@
 
 import { useEffect, useState } from "react";
 import { EN_STRINGS, STRINGS_VERSION, type UiStrings } from "./strings";
-import { uiCache } from "./prefs";
 
-/** Interface text in the chosen language, from Declaro's own server, cached on the device. */
-export function useUiStrings(lang: string | null): { t: UiStrings; loading: boolean } {
-  const [state, setState] = useState<{ lang: string; t: UiStrings }>({ lang: "en", t: EN_STRINGS });
+const cache = new Map<string, UiStrings>([["en", EN_STRINGS]]);
+const pending = new Map<string, Promise<UiStrings>>();
+
+/** Loads a pre-translated bundle from /i18n (a static file on Declaro's own site). */
+export function loadStrings(lang: string): Promise<UiStrings> {
+  const hit = cache.get(lang);
+  if (hit) return Promise.resolve(hit);
+  const inflight = pending.get(lang);
+  if (inflight) return inflight;
+  const p = fetch(`/i18n/${encodeURIComponent(lang)}.json?v=${STRINGS_VERSION}`)
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((data: Partial<UiStrings>) => {
+      const merged = { ...EN_STRINGS, ...data } as UiStrings;
+      cache.set(lang, merged);
+      pending.delete(lang);
+      return merged;
+    });
+  pending.set(lang, p);
+  return p;
+}
+
+/** Interface text in the chosen language. `ready` is false until it has loaded. */
+export function useUiStrings(lang: string | null): { t: UiStrings; ready: boolean } {
+  const code = lang ?? "en";
+  const [loaded, setLoaded] = useState<{ code: string; t: UiStrings } | null>(() => (cache.has(code) ? { code, t: cache.get(code)! } : null));
 
   useEffect(() => {
-    if (!lang || lang === "en") return;
     let cancelled = false;
-    const cachedText = uiCache.get(lang, STRINGS_VERSION);
-    if (cachedText) {
-      try {
-        const parsed = JSON.parse(cachedText) as UiStrings;
-        queueMicrotask(() => {
-          if (!cancelled) setState({ lang, t: { ...EN_STRINGS, ...parsed } });
-        });
-        return () => {
-          cancelled = true;
-        };
-      } catch {
-        /* fall through and refetch */
-      }
-    }
-    fetch(`/api/ui-strings?lang=${encodeURIComponent(lang)}&v=${STRINGS_VERSION}`)
-      .then((r) => r.json())
-      .then((data: { ok?: boolean; strings?: UiStrings; fallback?: boolean }) => {
-        if (cancelled || !data?.strings) return;
-        if (!data.fallback) uiCache.set(lang, STRINGS_VERSION, JSON.stringify(data.strings));
-        setState({ lang, t: { ...EN_STRINGS, ...data.strings } });
-      })
-      .catch(() => {
-        if (!cancelled) setState({ lang, t: EN_STRINGS });
-      });
+    void loadStrings(code).then((t) => {
+      if (!cancelled) setLoaded({ code, t });
+    });
     return () => {
       cancelled = true;
     };
-  }, [lang]);
+  }, [code]);
 
-  if (!lang || lang === "en") return { t: EN_STRINGS, loading: false };
-  return { t: state.lang === lang ? state.t : EN_STRINGS, loading: state.lang !== lang };
+  if (loaded?.code === code) return { t: loaded.t, ready: true };
+  const cached = cache.get(code);
+  return cached ? { t: cached, ready: true } : { t: EN_STRINGS, ready: false };
 }

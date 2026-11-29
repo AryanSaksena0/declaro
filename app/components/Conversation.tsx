@@ -3,17 +3,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LANGUAGE_BY_CODE } from "@/app/lib/languages";
 import { STATE_BY_CODE } from "@/app/lib/usStates";
-import type { UiStrings } from "@/app/lib/strings";
+import { fill, stateName, type UiStrings } from "@/app/lib/strings";
 import { useVoiceRecorder, type RecorderError } from "@/app/lib/useVoiceRecorder";
 import { Sheet } from "./Sheet";
-import { LanguageList, StateList } from "./Pickers";
+import { LanguageGrid, StateList } from "./Pickers";
+import { Flag } from "./Flag";
 import { DocumentSheet, type DocumentKind } from "./DocumentSheet";
 import {
   AlertIcon, CheckIcon, ChevronDownIcon, ChevronIcon, DocumentIcon, ExternalIcon, InfoIcon, KeyboardIcon,
   LockIcon, MicIcon, PhoneIcon, RefreshIcon, SendIcon, SpeakerIcon, SpeakerOffIcon, StopIcon, Wordmark,
 } from "./icons";
 
-type Resource = { label: string; phone?: string; sms?: string; url?: string };
+type Resource = { id?: string; vars?: Record<string, string>; label: string; phone?: string; sms?: { number: string; keyword?: string }; url?: string };
 type Answer = {
   text: string;
   confidence: "high" | "medium" | "low";
@@ -223,7 +224,8 @@ export function Conversation({ t, language, state, readAloud, onLanguage, onStat
               <ChevronDownIcon className="h-3.5 w-3.5 text-muted" />
             </HeaderButton>
             <HeaderButton onClick={() => setSheet("language")} label={t.language}>
-              <span className="max-w-[7.5rem] truncate">{lang.nativeName}</span>
+              <Flag code={lang.flag} className="h-4 w-6" />
+              <span className="hidden max-w-[7.5rem] truncate sm:inline">{lang.nativeName}</span>
               <ChevronDownIcon className="h-3.5 w-3.5 text-muted" />
             </HeaderButton>
             <HeaderButton onClick={() => setSheet("privacy")} label={t.privacy}>
@@ -374,10 +376,10 @@ export function Conversation({ t, language, state, readAloud, onLanguage, onStat
       {/* Sheets */}
       <Sheet open={sheet === "state"} onClose={() => setSheet(null)} title={t.setupStateTitle} closeLabel={t.close} wide>
         <p className="mb-4 text-[15px] text-ink-2">{t.setupStateHint}</p>
-        <StateList selected={state} searchLabel={t.search} unknownLabel={t.stateUnknown} onPick={(code) => { onState(code); setSheet(null); }} />
+        <StateList t={t} lang={lang.code} selected={state} onPick={(code) => { onState(code); setSheet(null); }} />
       </Sheet>
-      <Sheet open={sheet === "language"} onClose={() => setSheet(null)} title={t.setupLanguageTitle} closeLabel={t.close} wide>
-        <LanguageList selected={language} searchLabel={t.search} onPick={(code) => { onLanguage(code); setSheet(null); }} />
+      <Sheet open={sheet === "language"} onClose={() => setSheet(null)} title={t.chooseLanguage} closeLabel={t.close} wide>
+        <LanguageGrid selected={language} searchLabel={t.search} onPick={(code) => { onLanguage(code); setSheet(null); }} />
       </Sheet>
       <Sheet open={sheet === "privacy"} onClose={() => setSheet(null)} title={t.privacyTitle} closeLabel={t.close}>
         <ul className="flex flex-col gap-4">
@@ -430,6 +432,14 @@ function DockButton({ onClick, label, children, pressed }: { onClick: () => void
       {children}
     </button>
   );
+}
+
+/** The help link's name in the person's language, falling back to the server's English label. */
+function resourceLabel(t: UiStrings, r: Resource) {
+  const template = r.id ? (t as Record<string, string>)[`help_${r.id}`] : undefined;
+  if (!template) return r.label;
+  const vars = Object.fromEntries(Object.entries(r.vars ?? {}).map(([k, v]) => [k, k === "state" ? stateName(t, v) : v]));
+  return fill(template, vars);
 }
 
 const DOC_LABEL: Record<DocumentKind, keyof UiStrings> = {
@@ -487,9 +497,13 @@ function AnswerBlock({ t, answer, playing, onListen, onDocument }: { t: UiString
           <ul className="mt-2 border-t border-line">
             {answer.resources.map((r) => (
               <li key={r.label} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line py-3">
-                <span className="min-w-0 text-[15px] leading-snug text-ink" dir="ltr">
-                  {r.label}
-                  {r.sms && <span className="block text-[13px] text-muted">{r.sms}</span>}
+                <span className="min-w-0 text-[15px] leading-snug text-ink">
+                  {resourceLabel(t, r)}
+                  {r.sms && (
+                    <span className="block text-[13px] text-muted">
+                      {t.help_textHotline}: <span dir="ltr">{r.sms.keyword ? `${r.sms.keyword} → ${r.sms.number}` : r.sms.number}</span>
+                    </span>
+                  )}
                 </span>
                 <span className="flex shrink-0 items-center gap-2" dir="ltr">
                   {r.phone && (

@@ -13,7 +13,7 @@ type Screen = "loading" | "setup" | "talk";
 export default function Home() {
   const [prefs, setPrefs] = useState<Prefs>({ language: null, state: null, readAloud: true });
   const [screen, setScreen] = useState<Screen>("loading");
-  const { t } = useUiStrings(prefs.language);
+  const { t, ready } = useUiStrings(prefs.language);
 
   useEffect(() => {
     const p = loadPrefs();
@@ -30,7 +30,8 @@ export default function Home() {
     const code = prefs.language ?? "en";
     document.documentElement.lang = code;
     document.documentElement.dir = LANGUAGE_BY_CODE[code]?.rtl ? "rtl" : "ltr";
-  }, [prefs.language]);
+    if (ready) document.title = t.pageTitle;
+  }, [prefs.language, ready, t]);
 
   const setLanguage = useCallback((code: string) => {
     savePref("language", code);
@@ -50,12 +51,20 @@ export default function Home() {
     setScreen("setup");
   }, []);
 
-  if (screen === "loading") return <div className="min-h-svh bg-paper" />;
+  // Never flash English at someone who picked another language: wait for their text.
+  if (screen === "loading" || (screen === "talk" && !ready)) {
+    return (
+      <div className="grid min-h-svh place-items-center bg-paper">
+        {screen === "talk" && <span className="h-8 w-8 animate-spin rounded-full border-2 border-line-strong border-t-ink" aria-label="Loading" />}
+      </div>
+    );
+  }
 
   if (screen === "setup" || !prefs.language) {
     return (
       <Setup
         t={t}
+        ready={ready}
         language={prefs.language}
         onLanguage={setLanguage}
         onDone={(state) => {

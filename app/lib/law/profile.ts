@@ -117,11 +117,12 @@ const push = (list: HelpResource[], r: Maybe<HelpResource>) => {
 /** The "Where to get help" list under an answer: real numbers, never model-generated. */
 export function helpResources(p: StateProfile | null, topic: Topic, emergency: EmergencyType): HelpResource[] {
   const out: HelpResource[] = [];
+  const vars = p ? { state: p.code } : undefined;
   const legalAid: HelpResource | null =
     p && (p.legalHelp?.statewideLegalAidUrl || p.legalHelp?.statewideLegalAidPhone)
-      ? { label: `Free legal aid in ${p.name}`, url: p.legalHelp?.statewideLegalAidUrl ?? undefined, phone: p.legalHelp?.statewideLegalAidPhone ?? undefined }
+      ? { id: "stateLegalAid", vars, label: `Free legal aid in ${p.name}`, url: p.legalHelp?.statewideLegalAidUrl ?? undefined, phone: p.legalHelp?.statewideLegalAidPhone ?? undefined }
       : HOTLINES.lawHelp;
-  const courtHelp: HelpResource | null = p?.courts?.selfHelpUrl ? { label: `${p.name} court self-help`, url: p.courts.selfHelpUrl } : null;
+  const courtHelp: HelpResource | null = p?.courts?.selfHelpUrl ? { id: "stateCourts", vars, label: `${p.name} court self-help`, url: p.courts.selfHelpUrl } : null;
 
   if (emergency === "violence") { push(out, HOTLINES.emergency); push(out, HOTLINES.dv); }
   if (emergency === "self_harm") { push(out, HOTLINES.crisis); push(out, HOTLINES.emergency); }
@@ -141,17 +142,17 @@ export function helpResources(p: StateProfile | null, topic: Topic, emergency: E
       push(out, HOTLINES.hudFairHousing);
       break;
     case "work":
-      if (p?.work?.wageClaimAgency && p.work.wageClaimUrl) push(out, { label: p.work.wageClaimAgency, url: p.work.wageClaimUrl });
+      if (p?.work?.wageClaimAgency && p.work.wageClaimUrl) push(out, { id: "stateWages", vars, label: p.work.wageClaimAgency, url: p.work.wageClaimUrl });
       push(out, HOTLINES.dolWages);
       push(out, HOTLINES.eeoc);
       break;
     case "family_safety":
       push(out, HOTLINES.dv);
-      if (p?.protectiveOrders?.dvCoalitionUrl) push(out, { label: `${p.name} domestic violence programs`, url: p.protectiveOrders.dvCoalitionUrl });
+      if (p?.protectiveOrders?.dvCoalitionUrl) push(out, { id: "stateDv", vars, label: `${p.name} domestic violence programs`, url: p.protectiveOrders.dvCoalitionUrl });
       push(out, courtHelp);
       break;
     case "benefits":
-      if (p?.benefits?.applyUrl) push(out, { label: `${p.name} benefits`, url: p.benefits.applyUrl });
+      if (p?.benefits?.applyUrl) push(out, { id: "stateBenefits", vars, label: `${p.name} benefits`, url: p.benefits.applyUrl });
       push(out, legalAid);
       push(out, HOTLINES.twoOneOne);
       break;
