@@ -190,7 +190,7 @@
  "pp_protect5": "Declaro nie wysyła firmom AI twojego adresu IP, lokalizacji ani żadnego identyfikatora.",
  "pp_knowTitle": "Warto wiedzieć",
  "pp_know1": "Jak w przypadku każdej strony, firma, na której serwerach działa Declaro (Vercel), i twój dostawca internetu mogą zobaczyć, że twoje urządzenie połączyło się z Declaro, ale nie to, co mówisz.",
- "pp_know2": "Jeśli ktoś inny używa twojego telefonu albo komputera, może zobaczyć otwartą rozmowę. Kiedy skończysz, dotknij „Nowa rozmowa” albo zamknij stronę.",
+ "pp_know2": "Jeśli ktoś inny używa twojego telefonu albo komputera, może zobaczyć otwartą rozmowę. Kiedy skończysz, dotknij „Nowe pytanie” albo zamknij stronę.",
  "pp_know3": "Firmy AI mogą być prawnie zobowiązane do przekazania danych, które jeszcze mają (do 30 dni). Samo Declaro nie ma czego przekazać, bo nie przechowuje rozmów.",
  "pp_know4": "Declaro podaje informacje prawne, a nie porady prawne, i może się mylić. W swojej sytuacji porozmawiaj z prawnikiem albo z bezpłatną poradnią prawną."
 }

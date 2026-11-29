@@ -190,7 +190,7 @@
  "pp_protect5": "Declaro, IP adresinizi, konumunuzu veya herhangi bir kimlik bilgisini yapay zekâ şirketlerine göndermez.",
  "pp_knowTitle": "Bilmeniz gerekenler",
  "pp_know1": "Her web sitesinde olduğu gibi, Declaro'yu barındıran şirket (Vercel) ve internet sağlayıcınız, cihazınızın Declaro'ya bağlandığını görebilir ama ne söylediğinizi göremez.",
- "pp_know2": "Telefonunuzu veya bilgisayarınızı başka biri kullanırsa açık kalan bir konuşmayı görebilir. İşiniz bitince “Yeni konuşma”ya dokunun veya sayfayı kapatın.",
+ "pp_know2": "Telefonunuzu veya bilgisayarınızı başka biri kullanırsa açık kalan bir konuşmayı görebilir. İşiniz bitince “Yeni soru”ya dokunun veya sayfayı kapatın.",
  "pp_know3": "Yapay zekâ şirketleri, hâlâ ellerinde olan verileri (30 güne kadar) yasal olarak paylaşmak zorunda kalabilir. Declaro'nun kendisinin verecek hiçbir şeyi yoktur, çünkü konuşmaları saklamaz.",
  "pp_know4": "Declaro hukuki bilgi verir, hukuki tavsiye vermez ve hata yapabilir. Kendi durumunuz için bir avukatla veya ücretsiz hukuki yardım veren bir kuruluşla konuşun."
 }

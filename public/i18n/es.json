@@ -190,7 +190,7 @@
  "pp_protect5": "Declaro no envía tu dirección IP, tu ubicación ni ningún dato que te identifique a las empresas de inteligencia artificial.",
  "pp_knowTitle": "Cosas que debes saber",
  "pp_know1": "Como con cualquier sitio web, la empresa que aloja a Declaro (Vercel) y tu proveedor de internet pueden ver que tu aparato se conectó a Declaro, pero no lo que dijiste.",
- "pp_know2": "Si otra persona usa tu teléfono o computadora, podría ver una conversación abierta. Toca \"Nueva conversación\" o cierra la página cuando termines.",
+ "pp_know2": "Si otra persona usa tu teléfono o computadora, podría ver una conversación abierta. Toca \"Nueva pregunta\" o cierra la página cuando termines.",
  "pp_know3": "La ley podría obligar a las empresas de inteligencia artificial a entregar los datos que todavía tengan (hasta por 30 días). Declaro no tiene nada que entregar, porque no guarda conversaciones.",
  "pp_know4": "Declaro da información legal, no consejos legales, y puede equivocarse. Para tu caso, habla con un abogado o con un servicio de ayuda legal gratuita."
 }
