@@ -1,7 +1,7 @@
 # Declaro
 ### Voice-first legal aid for anyone, anywhere, in any language.
 
-[Live Demo](https://declaro-sigma.vercel.app) • [Demo Video](#) • [Devpost](#)
+[Live Demo](https://declaro-seven.vercel.app) • [Demo Video](#) • [Devpost](#)
 
 ---
 
