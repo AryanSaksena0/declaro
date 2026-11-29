@@ -45,7 +45,7 @@ export function useConversation({ t, language, state, readAloud }: { t: UiString
       try {
         let url = audioUrls.current.get(id);
         if (!url) {
-          const res = await fetch("/api/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+          const res = await fetch("/api/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, language }) });
           if (!res.ok) return;
           url = URL.createObjectURL(await res.blob());
           audioUrls.current.set(id, url);
@@ -60,7 +60,7 @@ export function useConversation({ t, language, state, readAloud }: { t: UiString
         setPlaying(null); // autoplay blocked: the Listen button still works
       }
     },
-    [stopAudio],
+    [stopAudio, language],
   );
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export function useConversation({ t, language, state, readAloud }: { t: UiString
   );
 
   const onAudio = useCallback(
-    async (blob: Blob) => {
+    async (blob: Blob, quiet: boolean) => {
       setError(null);
       setBusy("transcribing");
       try {
@@ -121,7 +121,8 @@ export function useConversation({ t, language, state, readAloud }: { t: UiString
         const text = String(data.text ?? "").trim();
         setBusy(null);
         if (!text) {
-          setError(t.errorNoWords);
+          // Nothing came back: if the meter also heard nothing, point at the microphone.
+          setError(quiet ? t.errorNoSound : t.errorNoWords);
           return;
         }
         await ask(text, true);
@@ -134,7 +135,7 @@ export function useConversation({ t, language, state, readAloud }: { t: UiString
   );
 
   const recorder = useVoiceRecorder({
-    onRecording: (blob) => void onAudio(blob),
+    onRecording: (blob, { quiet }) => void onAudio(blob, quiet),
     onError: (err: RecorderError) => {
       const map: Record<RecorderError, string> = {
         unsupported: t.errorMicUnsupported,

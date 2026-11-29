@@ -6,13 +6,15 @@ export type RecorderState = "idle" | "starting" | "recording";
 export type RecorderError = "unsupported" | "denied" | "no-sound" | "too-short" | "failed";
 
 type Options = {
-  onRecording: (audio: Blob) => void;
+  /** `quiet` means the level meter heard almost nothing; the audio is still sent. */
+  onRecording: (audio: Blob, info: { quiet: boolean }) => void;
   onError: (error: RecorderError, detail?: string) => void;
 };
 
 const MIN_DURATION_MS = 400;
-// Peak RMS below this means the microphone delivered (near) digital silence:
-// a muted or virtual input device, not a quiet speaker.
+// Peak RMS below this means the meter heard (near) silence. It is only a hint for
+// the error message: some phones and headsets feed the meter zeros while the
+// recording itself is fine, so a recording is never thrown away because of it.
 const SILENCE_PEAK_RMS = 0.004;
 // A press held longer than this is "hold to talk": releasing it sends.
 const HOLD_THRESHOLD_MS = 450;
@@ -139,8 +141,8 @@ export function useVoiceRecorder({ onRecording, onError }: Options) {
         setBoth("idle");
         if (discardRef.current) return;
         if (duration < MIN_DURATION_MS) onErrorRef.current("too-short");
-        else if (blob.size === 0 || (meterRan && peak < SILENCE_PEAK_RMS)) onErrorRef.current("no-sound");
-        else onRecordingRef.current(blob);
+        else if (blob.size === 0) onErrorRef.current("no-sound");
+        else onRecordingRef.current(blob, { quiet: meterRan && peak < SILENCE_PEAK_RMS });
       };
       startedAtRef.current = Date.now();
       recorder.start(250);

@@ -18,9 +18,9 @@ Declaro gives legal information, not legal advice.
 
 | Step | Service | Code |
 | --- | --- | --- |
-| Speech to text | OpenAI `whisper-1` | `app/api/transcribe` |
+| Speech to text | OpenAI `gpt-4o-transcribe` | `app/api/transcribe` |
 | Answer | Anthropic `claude-haiku-5-5` with nationwide and state reference material | `app/api/legal`, `app/lib/law` |
-| Read aloud | OpenAI `tts-1` | `app/api/speak` |
+| Read aloud | OpenAI `gpt-4o-mini-tts` with a native-accent voice per language (`app/lib/server/voice.ts`) | `app/api/speak` |
 | Documents | Anthropic `claude-haiku-5-5` | `app/api/document` |
 | Interface translation | Pre-translated into every language ahead of time and served as static files | `app/lib/i18n/en.json` → `public/i18n/`, via `scripts/translate-ui.mjs` |
 | State suggestion | Vercel's approximate-region header (not stored) | `app/api/where` |

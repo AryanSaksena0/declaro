@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import greetings from "@/app/lib/i18n/greetings.json";
 import { AVAILABLE_LANGUAGES, LANGUAGE_BY_CODE } from "@/app/lib/languages";
 import { Flag } from "./Flag";
-import { CheckIcon, CloseIcon, Wordmark } from "./icons";
+import { CheckIcon, CloseIcon } from "./icons";
 
 /** Every language that's ready, A to Z by its English name. */
 const SORTED = [...AVAILABLE_LANGUAGES].sort((a, b) => a.name.localeCompare(b.name, "en"));
@@ -16,6 +16,7 @@ const PHRASES = Object.entries(greetings as Record<string, string>)
 
 type Props = {
   open: boolean;
+  title: string;
   selected: string;
   onPick: (code: string) => void;
   onClose: () => void;
@@ -23,10 +24,10 @@ type Props = {
 };
 
 /**
- * The language card. It pops up by itself a moment after someone's first visit,
- * and opens from the Language button any time after that.
+ * The language card. It pops up by itself a moment after each visit starts,
+ * and opens from the Language button any time.
  */
-export function LanguagePicker({ open, selected, onPick, onClose, closeLabel }: Props) {
+export function LanguagePicker({ open, title, selected, onPick, onClose, closeLabel }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,9 +49,8 @@ export function LanguagePicker({ open, selected, onPick, onClose, closeLabel }: 
 
   if (!open) return null;
 
-  // The current language's phrase leads, then English, then the rest.
-  const lead = [selected, "en"];
-  const phrases = [...PHRASES].sort((a, b) => rank(lead, a.code) - rank(lead, b.code));
+  // The same words in other languages, most-needed first (English included when it isn't the title).
+  const others = PHRASES.filter((p) => p.code !== selected).slice(0, 14);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="presentation">
@@ -59,40 +59,35 @@ export function LanguagePicker({ open, selected, onPick, onClose, closeLabel }: 
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={phrases.map((p) => p.text).slice(0, 2).join(" / ")}
+        aria-labelledby="language-title"
         tabIndex={-1}
         style={{ outline: "none" }}
         className="sheet-in relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[22px] bg-paper text-ink shadow-[0_-20px_60px_rgba(0,0,0,0.35)] sm:max-h-[86svh] sm:max-w-[900px] sm:rounded-[22px] sm:shadow-[0_40px_100px_rgba(0,0,0,0.45)]"
       >
-        {/* "Choose your language" in many languages, on one moving line. */}
-        <div className="relative shrink-0 bg-navy pb-5 pt-5 text-white sm:pb-6 sm:pt-6">
-          <div className="flex items-center justify-between px-5 sm:px-7">
-            <Wordmark dark />
+        {/* "Choose your language": big and still in the current language, then the same words in other languages. */}
+        <div className="relative shrink-0 bg-navy px-5 pb-6 pt-5 text-white sm:px-7 sm:pb-7 sm:pt-6">
+          <div className="flex items-start justify-between gap-4">
+            <h2 id="language-title" className="pt-1 font-display text-[30px] font-bold leading-[1.1] tracking-[-0.025em] sm:text-[40px]">
+              {title}
+            </h2>
             <button
               type="button"
               onClick={onClose}
               aria-label={closeLabel}
-              className="grid h-10 w-10 place-items-center rounded-[10px] bg-white/10 text-white transition hover:bg-white/20"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-white/10 text-white transition hover:bg-white/20"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
           </div>
-          <div dir="ltr" aria-hidden className="ticker-mask mt-3 overflow-hidden">
-            <div className="ticker flex w-max" style={{ animationDuration: `${phrases.length * 5}s` }}>
-              {[0, 1].map((copy) => (
-                <ul key={copy} className="flex shrink-0 items-center gap-10 pe-10 sm:gap-14 sm:pe-14">
-                  {phrases.map((p) => (
-                    <li key={p.code} className="flex shrink-0 items-center gap-3">
-                      <Flag code={p.lang.flag} className="h-5 w-[30px] sm:h-6 sm:w-9" />
-                      <span lang={p.code} dir={p.lang.rtl ? "rtl" : "ltr"} className="whitespace-nowrap font-display text-[26px] font-bold leading-[1.25] tracking-[-0.02em] sm:text-[34px]">
-                        {p.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
+          {/* Rows of whole phrases; whatever doesn't fit in two or three rows is clipped, never cut mid-phrase. */}
+          <ul className="mt-4 flex max-h-[100px] flex-wrap gap-x-5 gap-y-2 overflow-hidden sm:max-h-[64px]">
+            {others.map((p) => (
+              <li key={p.code} className="flex items-center gap-2 text-[15px] font-medium leading-[28px] text-white/75 sm:text-[17px]">
+                <Flag code={p.lang.flag} className="h-3.5 w-5" />
+                <span lang={p.code} dir={p.lang.rtl ? "rtl" : "ltr"} className="whitespace-nowrap">{p.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Every language, A to Z, in rows and columns. */}
@@ -127,9 +122,4 @@ export function LanguagePicker({ open, selected, onPick, onClose, closeLabel }: 
       </div>
     </div>
   );
-}
-
-function rank(lead: string[], code: string) {
-  const i = lead.indexOf(code);
-  return i === -1 ? lead.length : i;
 }

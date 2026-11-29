@@ -12,13 +12,12 @@ import { CheckIcon, ArrowIcon } from "./components/icons";
 import { loadPrefs, savePref, forgetEverything, type Prefs } from "./lib/prefs";
 import { useUiStrings } from "./lib/useUiStrings";
 import { useConversation, type DocumentKind } from "./lib/useConversation";
-import { AVAILABLE_LANGUAGES, LANGUAGE_BY_CODE } from "./lib/languages";
+import { LANGUAGE_BY_CODE } from "./lib/languages";
 import { STATE_BY_CODE } from "./lib/usStates";
 
 export default function Home() {
   const [prefs, setPrefs] = useState<Prefs & { loaded: boolean }>({ language: null, state: null, readAloud: true, loaded: false });
   const [guessedState, setGuessedState] = useState<string | null>(null);
-  const [browserLanguage, setBrowserLanguage] = useState<string | null>(null);
   const [sheet, setSheet] = useState<null | "privacy" | "language" | "state">(null);
   const [doc, setDoc] = useState<DocumentKind | null>(null);
 
@@ -32,8 +31,6 @@ export default function Home() {
         loaded: true,
       }),
     );
-    // Until someone picks, show the page in their browser's language if it's ready.
-    if (!p.language) queueMicrotask(() => setBrowserLanguage(browserLanguageGuess()));
     // Suggest a state from the connection's approximate region (not stored) until the person picks one.
     if (!p.state) {
       fetch("/api/where")
@@ -43,24 +40,26 @@ export default function Home() {
     }
   }, []);
 
-  const language = prefs.language ?? browserLanguage ?? "en";
+  const language = prefs.language ?? "en";
   const state = prefs.state ?? guessedState;
   const { t, ready } = useUiStrings(language);
   const convo = useConversation({ t, language, state, readAloud: prefs.readAloud });
 
-  // First visit: the language card comes up by itself about two seconds after the
-  // page appears, unless the person has already started talking.
+  // Every time the page opens, the language card comes up by itself about two
+  // seconds later, unless the person has already started talking.
   const engaged = useRef(false);
+  const askedOnLoad = useRef(false);
   useEffect(() => {
     engaged.current = convo.listening || !!convo.busy || convo.turns.length > 0;
   });
   useEffect(() => {
-    if (!prefs.loaded || prefs.language || !ready) return;
+    if (!prefs.loaded || !ready || askedOnLoad.current) return;
     const id = setTimeout(() => {
+      askedOnLoad.current = true;
       if (!engaged.current) setSheet((s) => s ?? "language");
     }, 2000);
     return () => clearTimeout(id);
-  }, [prefs.loaded, prefs.language, ready]);
+  }, [prefs.loaded, ready]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -140,6 +139,7 @@ export default function Home() {
 
       <LanguagePicker
         open={sheet === "language"}
+        title={t.chooseLanguage}
         selected={language}
         closeLabel={t.close}
         onPick={(code) => {
@@ -184,12 +184,4 @@ export default function Home() {
       <DocumentSheet t={t} kind={doc} onClose={() => setDoc(null)} conversation={conversationText} language={language} state={state} />
     </>
   );
-}
-
-/** The browser's language, if Declaro's interface is ready in it. */
-function browserLanguageGuess(): string | null {
-  const nav = (navigator.languages?.[0] ?? navigator.language ?? "en").toLowerCase();
-  const base = nav.split("-")[0];
-  const code = nav.startsWith("zh-hk") || nav.startsWith("zh-tw") || base === "yue" ? "yue" : base === "fil" ? "tl" : base;
-  return AVAILABLE_LANGUAGES.some((l) => l.code === code) ? code : null;
 }

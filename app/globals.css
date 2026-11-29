@@ -93,21 +93,8 @@ body {
 }
 .fade-in { animation: fade-in 260ms ease-out both; }
 
-/* "Choose your language" in many languages, moving slowly sideways. */
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.ticker { animation: ticker 120s linear infinite; }
-.ticker-mask {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-.ticker-mask:hover .ticker { animation-play-state: paused; }
-
 @media (prefers-reduced-motion: reduce) {
-  .fade-up, .pulse-ring, .dot, .sheet-in, .fade-in, .ticker { animation: none; }
-  .ticker-mask { overflow-x: auto; }
+  .fade-up, .pulse-ring, .dot, .sheet-in, .fade-in { animation: none; }
 }
 
 .thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
