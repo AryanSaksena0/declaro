@@ -1,9 +1,9 @@
 "use client";
 
 import { LANGUAGE_BY_CODE } from "@/app/lib/languages";
-import { stateName, type UiStrings } from "@/app/lib/strings";
+import type { UiStrings } from "@/app/lib/strings";
 import { Flag } from "./Flag";
-import { ChevronDownIcon, PinIcon, PlusIcon, Wordmark } from "./icons";
+import { ChevronDownIcon, PlusIcon, Wordmark } from "./icons";
 
 /**
  * A labeled control that looks like a form field, so it's obvious it can be
@@ -26,23 +26,18 @@ function Selector({ label, value, icon, onClick, wide }: { label: string; value:
   );
 }
 
-type SelectorProps = { t: UiStrings; language: string; state: string | null; onLanguage: () => void; onState: () => void; wide?: boolean };
+type SelectorProps = { t: UiStrings; language: string; onLanguage: () => void; wide?: boolean };
 
-/** Language and state side by side. They shape every answer, so they're always labeled. */
-export function Selectors({ t, language, state, onLanguage, onState, wide }: SelectorProps) {
+/** The language button. Labeled, with the flag, so anyone can find it. */
+export function LanguageButton({ t, language, onLanguage, wide }: SelectorProps) {
   const lang = LANGUAGE_BY_CODE[language] ?? LANGUAGE_BY_CODE.en;
-  return (
-    <>
-      <Selector label={t.language} value={lang.nativeName} icon={<Flag code={lang.flag} className="h-[18px] w-[27px]" />} onClick={onLanguage} wide={wide} />
-      <Selector label={t.state} value={state ? stateName(t, state) : t.yourState} icon={<PinIcon className="h-5 w-5 shrink-0 text-amber-deep" />} onClick={onState} wide={wide} />
-    </>
-  );
+  return <Selector label={t.language} value={lang.nativeName} icon={<Flag code={lang.flag} className="h-[18px] w-[27px]" />} onClick={onLanguage} wide={wide} />;
 }
 
 type Props = SelectorProps & { onHome: () => void; onPrivacy: () => void; onNew?: () => void };
 
 /** Top bar for the conversation screen. */
-export function Header({ t, language, state, onHome, onState, onLanguage, onPrivacy, onNew }: Props) {
+export function Header({ t, language, onHome, onLanguage, onPrivacy, onNew }: Props) {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
       <div className="flex h-16 items-center justify-between gap-3">
@@ -50,8 +45,8 @@ export function Header({ t, language, state, onHome, onState, onLanguage, onPriv
           <Wordmark />
         </button>
         <nav className="flex items-center gap-2">
-          <div className="hidden items-center gap-2 md:flex">
-            <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} />
+          <div className="hidden md:block">
+            <LanguageButton t={t} language={language} onLanguage={onLanguage} />
           </div>
           <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-ink-2 hover:bg-mist hover:text-ink">
             {t.privacy}
@@ -64,9 +59,9 @@ export function Header({ t, language, state, onHome, onState, onLanguage, onPriv
           )}
         </nav>
       </div>
-      {/* On phones the two selectors get their own full-width row, clearly labeled. */}
-      <div className="flex gap-2 pb-3 md:hidden">
-        <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} wide />
+      {/* On phones the language button gets its own full-width row, clearly labeled. */}
+      <div className="flex pb-3 md:hidden">
+        <LanguageButton t={t} language={language} onLanguage={onLanguage} wide />
       </div>
     </div>
   );

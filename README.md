@@ -23,7 +23,7 @@ Declaro gives legal information, not legal advice.
 | Read aloud | OpenAI `gpt-4o-mini-tts` with a native-accent voice per language (`app/lib/server/voice.ts`) | `app/api/speak` |
 | Documents | Anthropic `claude-haiku-5-5` | `app/api/document` |
 | Interface translation | Pre-translated into every language ahead of time and served as static files | `app/lib/i18n/en.json` → `public/i18n/`, via `scripts/translate-ui.mjs` |
-| State suggestion | Vercel's approximate-region header (not stored) | `app/api/where` |
+| State | Never looked up. The answer model notes the state only if the person mentions it (or a city in it); the browser keeps it in memory for that conversation | `app/api/legal` |
 | Anonymous counts | Upstash Redis (optional) | `app/lib/server/counter.ts`, `/stats` |
 
 Every API route rejects requests from other websites, limits request size and rate, and never logs what people say (`app/lib/server/guard.ts`). The site's Content Security Policy only lets the browser talk to Declaro's own server.

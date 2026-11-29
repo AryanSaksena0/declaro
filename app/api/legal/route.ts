@@ -34,6 +34,8 @@ export type LegalResponse =
       emergency: EmergencyType;
       document: DocumentKind | null;
       resources: HelpResource[];
+      /** The US state the person has said they're in, if any (kept by the browser for this conversation only). */
+      state: string | null;
     }
   | { ok: false; error: string };
 
@@ -50,15 +52,16 @@ HOW TO ANSWER
 - Keep it short enough to listen to: 3 to 5 sentences, under about 90 words. Start with the single most important thing for their safety or rights. End with one concrete step they can take today. If there is more to say, offer to explain more.
 - Base facts on the NATIONWIDE and STATE REFERENCE material below. Prefer it over memory. If something depends on the county or city and you don't know where they are, say that rules there may differ, and ask which county or city they are in.
 - Never make up phone numbers, websites, form numbers, statute numbers, deadlines, or dollar amounts. Use only ones from the reference material, or say their local legal aid can tell them. The app shows checked phone numbers and links under your answer, so you can say "the numbers are on your screen" instead of reading long numbers aloud. You may say 911 and 988.
-- If you don't know their state and the answer depends on it, give the nationwide answer and ask which state they live in.
+- Declaro never knows where someone is unless they say it. If you don't know their state and the answer really depends on it, give the nationwide answer first, then kindly ask which state or city they live in, and say they don't have to share it. Don't ask if the answer is the same everywhere.
 - If the question is not legal but is about safety or basic needs (food, shelter, health), still help briefly. Otherwise explain what Declaro can help with.
 - Do not ask for their name, address, or immigration status. If they share personal details, don't repeat them back.
 - If someone is in danger now, your first sentence tells them to call 911 (or 988 for thoughts of suicide).
 
 AFTER YOUR ANSWER, write one final line exactly in this format and nothing after it:
-META confidence=<high|medium|low> topic=<immigration|housing|work|family_safety|benefits|money|criminal|health|school|other> emergency=<none|violence|immigration_detention|self_harm|trafficking|homeless_tonight> document=<none|rights_card|landlord_letter|benefits_appeal|small_claims>
+META confidence=<high|medium|low> topic=<immigration|housing|work|family_safety|benefits|money|criminal|health|school|other> emergency=<none|violence|immigration_detention|self_harm|trafficking|homeless_tonight> document=<none|rights_card|landlord_letter|benefits_appeal|small_claims> state=<two-letter code|none>
 - confidence: high = a well-established right that applies everywhere; medium = depends on state or local details; low = complicated, they should talk to a lawyer soon.
 - emergency: only when there is danger or detention happening now or about to happen.
+- state: the US state (or DC) the person has said they live in anywhere in this conversation, as its two-letter code (for example TX). If they named only a city or county, use the state it is in. If they haven't said, write none. Never guess.
 - document: only when a written document would clearly help (rights_card for immigration encounters, landlord_letter for repairs or illegal eviction, benefits_appeal for a denied or cut-off benefit, small_claims for money someone owes them).`;
 
 const TOPICS: Topic[] = ["immigration", "housing", "work", "family_safety", "benefits", "money", "criminal", "health", "school", "other"];
@@ -75,7 +78,9 @@ function parseMeta(raw: string) {
   const topic = TOPICS.find((t) => t === get("topic")) ?? "other";
   const emergency = EMERGENCIES.find((e) => e === get("emergency")) ?? "none";
   const document = DOCUMENTS.find((d) => d === get("document")) ?? null;
-  return { body: lines.join("\n"), confidence, topic, emergency, document };
+  const stateCode = metaLine.match(/state=([a-z]{2})\b/i)?.[1]?.toUpperCase();
+  const state = stateCode && STATE_BY_CODE[stateCode] ? stateCode : null;
+  return { body: lines.join("\n"), confidence, topic, emergency, document, state };
 }
 
 /** Backup for the model's emergency flag, for the clearest English phrases. */
@@ -120,9 +125,9 @@ export async function POST(req: Request) {
   const text = asString(body.text, MAX_TEXT);
   if (!text) return json<LegalResponse>({ ok: false, error: "empty" }, { status: 400 });
   const lang = LANGUAGE_BY_CODE[asString(body.language, 8)] ?? LANGUAGE_BY_CODE.en;
-  const stateCode = asString(body.state, 2).toUpperCase();
-  const state = STATE_BY_CODE[stateCode] ?? null;
-  const profile = getStateProfile(state?.code);
+  // The state comes only from the conversation: the browser sends back the state
+  // the person mentioned earlier. Declaro never looks up where anyone is.
+  const knownState = STATE_BY_CODE[asString(body.state, 2).toUpperCase()]?.code ?? null;
   const viaVoice = body.viaVoice === true;
 
   const history = (Array.isArray(body.history) ? body.history : [])
@@ -137,16 +142,18 @@ export async function POST(req: Request) {
   }
   messages.push({ role: "user", content: text });
 
-  const situation = [
-    `LANGUAGE: Answer only in ${lang.name} (${lang.code}).${lang.script ? ` Write in ${lang.script}.` : ""}`,
-    state ? `The person is in ${state.name}.` : "The person has not said which state they are in.",
-    profile ? stateContext(profile) : state ? `No state reference is loaded for ${state.name}; rely on nationwide law and say state details should be checked with local legal aid.` : "",
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+  const anthropic = new Anthropic({ apiKey });
+  const answerFor = async (stateCode: string | null) => {
+    const state = stateCode ? STATE_BY_CODE[stateCode] : null;
+    const profile = getStateProfile(state?.code);
+    const situation = [
+      `LANGUAGE: Answer only in ${lang.name} (${lang.code}).${lang.script ? ` Write in ${lang.script}.` : ""}`,
+      state ? `The person said they are in ${state.name}.` : "The person has not said which state they are in.",
+      profile ? stateContext(profile) : state ? `No state reference is loaded for ${state.name}; rely on nationwide law and say state details should be checked with local legal aid.` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
 
-  try {
-    const anthropic = new Anthropic({ apiKey });
     const msg = await anthropic.messages.create({
       model: MODEL,
       // Haiku 5.5 thinks by default and thinking counts toward max_tokens; low
@@ -159,16 +166,31 @@ export async function POST(req: Request) {
       ],
       messages,
     });
-
     const raw = msg.content.map((c) => (c.type === "text" ? c.text : "")).join("").trim();
-    if (msg.stop_reason === "refusal" || !raw) return json<LegalResponse>({ ok: false, error: "no_answer" }, { status: 502 });
     if (msg.stop_reason === "max_tokens") console.warn("[legal] answer hit max_tokens");
+    return { raw, refused: msg.stop_reason === "refusal" || !raw, profile };
+  };
 
-    const meta = parseMeta(raw);
+  try {
+    let result = await answerFor(knownState);
+    if (result.refused) return json<LegalResponse>({ ok: false, error: "no_answer" }, { status: 502 });
+    let meta = parseMeta(result.raw);
+
+    // The person just told us their state (or a city in it), or said they're in a
+    // different one: answer again with that state's law loaded, so this answer uses it.
+    const state = meta.state ?? knownState;
+    if (meta.state && meta.state !== knownState) {
+      const again = await answerFor(meta.state);
+      if (!again.refused) {
+        result = again;
+        meta = { ...parseMeta(again.raw), state: meta.state };
+      }
+    }
+
     const emergency = meta.emergency !== "none" ? meta.emergency : keywordEmergency(text);
     const answer = cleanForSpeech(meta.body);
 
-    after(() => countQuestion({ state: state?.code, language: lang.code, topic: meta.topic, viaVoice, firstInConversation: history.length === 0 }));
+    after(() => countQuestion({ state: state ?? undefined, language: lang.code, topic: meta.topic, viaVoice, firstInConversation: history.length === 0 }));
 
     return json<LegalResponse>({
       ok: true,
@@ -177,7 +199,8 @@ export async function POST(req: Request) {
       topic: meta.topic,
       emergency,
       document: meta.document,
-      resources: helpResources(profile, meta.topic, emergency),
+      resources: helpResources(result.profile, meta.topic, emergency),
+      state,
     });
   } catch (err) {
     // Log the error type only. Never log what the person said.

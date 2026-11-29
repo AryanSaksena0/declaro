@@ -5,18 +5,16 @@ import { fill, type UiStrings } from "@/app/lib/strings";
 import type { ConversationApi } from "@/app/lib/useConversation";
 import { AVAILABLE_LANGUAGES } from "@/app/lib/languages";
 import { MicButton } from "./MicButton";
-import { Selectors } from "./Header";
+import { LanguageButton } from "./Header";
 import { ArrowIcon, GlobeIcon, InfoIcon, ScaleIcon, ShieldIcon, SpeakerIcon, TextIcon } from "./icons";
 
 type Props = {
   t: UiStrings;
   language: string;
-  state: string | null;
   convo: ConversationApi;
   readAloud: boolean;
   onReadAloud: (on: boolean) => void;
   onLanguage: () => void;
-  onState: () => void;
   onPrivacy: () => void;
 };
 
@@ -24,7 +22,7 @@ type Props = {
  * The home screen. On a computer it is one screen: the name, three things that
  * matter, and the place to talk. On a phone the same pieces stack in that order.
  */
-export function Landing({ t, language, state, convo, readAloud, onReadAloud, onLanguage, onState, onPrivacy }: Props) {
+export function Landing({ t, language, convo, readAloud, onReadAloud, onLanguage, onPrivacy }: Props) {
   const [draft, setDraft] = useState("");
 
   const pillars = [
@@ -56,9 +54,9 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
     <div className="relative flex min-h-svh flex-col overflow-hidden bg-paper text-ink">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(1000px_520px_at_50%_-12%,rgba(17,38,74,0.07),transparent_70%)]" />
 
-      {/* Computer: language and state sit in the top corner. */}
+      {/* Computer: the language button sits in the top corner. */}
       <div className="relative mx-auto hidden w-full max-w-6xl items-center justify-end gap-2 px-6 pt-5 md:flex">
-        <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} />
+        <LanguageButton t={t} language={language} onLanguage={onLanguage} />
         <button type="button" onClick={onPrivacy} className="rounded-[10px] px-3 py-2 text-[15px] font-semibold text-ink-2 hover:bg-mist hover:text-ink">
           {t.privacy}
         </button>
@@ -71,9 +69,9 @@ export function Landing({ t, language, state, convo, readAloud, onReadAloud, onL
           <p className="mt-3 text-[17px] font-medium tracking-[0.01em] text-ink-2 sm:mt-4 sm:text-[21px]">{t.tagline}</p>
         </header>
 
-        {/* Phone: language and state as one horizontal bar under the name. */}
-        <div className="flex gap-2 md:hidden">
-          <Selectors t={t} language={language} state={state} onLanguage={onLanguage} onState={onState} wide />
+        {/* Phone: the language button as one horizontal bar under the name. */}
+        <div className="flex md:hidden">
+          <LanguageButton t={t} language={language} onLanguage={onLanguage} wide />
         </div>
 
         {/* Three things that matter */}

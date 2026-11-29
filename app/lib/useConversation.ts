@@ -21,8 +21,11 @@ const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
  * Everything a conversation needs: asking, voice input, read-aloud, errors.
  * Turns live only in memory, so nothing is saved anywhere.
  */
-export function useConversation({ t, language, state, readAloud }: { t: UiStrings; language: string; state: string | null; readAloud: boolean }) {
+export function useConversation({ t, language, readAloud }: { t: UiStrings; language: string; readAloud: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([]);
+  // The US state the person mentioned in this conversation, if any. Only in
+  // memory: it is forgotten on "New question" or when the page closes.
+  const [state, setState] = useState<string | null>(null);
   const [busy, setBusy] = useState<null | "transcribing" | "answering">(null);
   const [error, setError] = useState<string | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
@@ -95,6 +98,7 @@ export function useConversation({ t, language, state, readAloud }: { t: UiString
         if (!res.ok || !data?.ok) throw new Error(data?.error ?? "failed");
         const answer: Answer = { text: data.text, confidence: data.confidence, emergency: data.emergency, document: data.document, resources: data.resources ?? [] };
         setTurns((prev) => prev.map((x) => (x.id === id ? { ...x, status: "done", answer } : x)));
+        if (typeof data.state === "string" || data.state === null) setState(data.state ?? null);
         if (readAloud) void play(id, answer.text);
       } catch (e) {
         setTurns((prev) => prev.map((x) => (x.id === id ? { ...x, status: "error" } : x)));
@@ -165,11 +169,12 @@ export function useConversation({ t, language, state, readAloud }: { t: UiString
     audioUrls.current.clear();
     setTurns([]);
     setError(null);
+    setState(null);
   }, [recorder, stopAudio]);
 
   const status = busy ? t.micThinking : listening ? t.micListening : t.micIdle;
 
-  return { turns, busy, error, setError, playing, play, stopAudio, ask, listening, level: recorder.level, micHandlers, recorderState: recorder.state, reset, status };
+  return { turns, state, busy, error, setError, playing, play, stopAudio, ask, listening, level: recorder.level, micHandlers, recorderState: recorder.state, reset, status };
 }
 
 export type ConversationApi = ReturnType<typeof useConversation>;

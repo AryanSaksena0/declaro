@@ -1,10 +1,12 @@
 "use client";
 
 /**
- * The only things Declaro keeps on the device: the language and state the
- * person picked, and whether answers are read aloud. Never the conversation.
+ * The only things Declaro keeps on the device: the language the person picked
+ * and whether answers are read aloud. Never the conversation, never a location.
  */
-const KEYS = { language: "declaro.language", state: "declaro.state", readAloud: "declaro.readAloud" } as const;
+const KEYS = { language: "declaro.language", readAloud: "declaro.readAloud" } as const;
+/** Older versions saved a state here; it is removed on the next visit. */
+const OLD_KEYS = ["declaro.state"];
 
 function read(key: string) {
   try {
@@ -22,12 +24,12 @@ function write(key: string, value: string | null) {
   }
 }
 
-export type Prefs = { language: string | null; state: string | null; readAloud: boolean };
+export type Prefs = { language: string | null; readAloud: boolean };
 
 export function loadPrefs(): Prefs {
+  for (const k of OLD_KEYS) write(k, null);
   return {
     language: read(KEYS.language),
-    state: read(KEYS.state),
     readAloud: read(KEYS.readAloud) !== "0",
   };
 }

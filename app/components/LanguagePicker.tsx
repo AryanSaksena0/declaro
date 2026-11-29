@@ -6,8 +6,11 @@ import { AVAILABLE_LANGUAGES, LANGUAGE_BY_CODE } from "@/app/lib/languages";
 import { Flag } from "./Flag";
 import { CheckIcon, CloseIcon } from "./icons";
 
-/** Every language that's ready, A to Z by its English name. */
-const SORTED = [...AVAILABLE_LANGUAGES].sort((a, b) => a.name.localeCompare(b.name, "en"));
+/** The languages most people in the US ask in: shown first, as big buttons. */
+const COMMON = ["en", "es", "zh", "vi", "tl", "ar", "ht", "ko"].filter((c) => AVAILABLE_LANGUAGES.some((l) => l.code === c));
+
+/** Everything else, A to Z by its English name, as a light list. */
+const REST = AVAILABLE_LANGUAGES.filter((l) => !COMMON.includes(l.code)).sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 /** "Choose your language", written in each ready language. */
 const PHRASES = Object.entries(greetings as Record<string, string>)
@@ -49,8 +52,8 @@ export function LanguagePicker({ open, title, selected, onPick, onClose, closeLa
 
   if (!open) return null;
 
-  // The same words in other languages, most-needed first (English included when it isn't the title).
-  const others = PHRASES.filter((p) => p.code !== selected).slice(0, 14);
+  // The same words in a few other languages, most-needed first (English included when it isn't the title).
+  const others = PHRASES.filter((p) => p.code !== selected).slice(0, 8);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="presentation">
@@ -62,7 +65,7 @@ export function LanguagePicker({ open, title, selected, onPick, onClose, closeLa
         aria-labelledby="language-title"
         tabIndex={-1}
         style={{ outline: "none" }}
-        className="sheet-in relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[22px] bg-paper text-ink shadow-[0_-20px_60px_rgba(0,0,0,0.35)] sm:max-h-[86svh] sm:max-w-[900px] sm:rounded-[22px] sm:shadow-[0_40px_100px_rgba(0,0,0,0.45)]"
+        className="sheet-in relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[22px] bg-paper text-ink shadow-[0_-20px_60px_rgba(0,0,0,0.35)] sm:max-h-[86svh] sm:max-w-[780px] sm:rounded-[22px] sm:shadow-[0_40px_100px_rgba(0,0,0,0.45)]"
       >
         {/* "Choose your language": big and still in the current language, then the same words in other languages. */}
         <div className="relative shrink-0 bg-navy px-5 pb-6 pt-5 text-white sm:px-7 sm:pb-7 sm:pt-6">
@@ -79,46 +82,72 @@ export function LanguagePicker({ open, title, selected, onPick, onClose, closeLa
               <CloseIcon className="h-5 w-5" />
             </button>
           </div>
-          {/* Rows of whole phrases; whatever doesn't fit in two or three rows is clipped, never cut mid-phrase. */}
-          <ul className="mt-4 flex max-h-[100px] flex-wrap gap-x-5 gap-y-2 overflow-hidden sm:max-h-[64px]">
+          {/* Whole phrases only; whatever doesn't fit on one or two lines is left out, never cut mid-phrase. */}
+          <ul className="mt-3 flex max-h-[52px] flex-wrap gap-x-4 overflow-hidden text-[15px] font-medium leading-[26px] text-white/60 sm:max-h-[26px] sm:text-[16px]">
             {others.map((p) => (
-              <li key={p.code} className="flex items-center gap-2 text-[15px] font-medium leading-[28px] text-white/75 sm:text-[17px]">
-                <Flag code={p.lang.flag} className="h-3.5 w-5" />
-                <span lang={p.code} dir={p.lang.rtl ? "rtl" : "ltr"} className="whitespace-nowrap">{p.text}</span>
+              <li key={p.code} lang={p.code} dir={p.lang.rtl ? "rtl" : "ltr"} className="whitespace-nowrap">
+                {p.text}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Every language, A to Z, in rows and columns. */}
-        <ul className="thin-scroll grid grid-cols-2 gap-2 overflow-y-auto p-4 pb-[max(env(safe-area-inset-bottom),16px)] sm:grid-cols-3 sm:gap-2.5 sm:p-6 md:grid-cols-4">
-          {SORTED.map((l) => {
-            const active = l.code === selected;
-            return (
-              <li key={l.code}>
-                <button
-                  type="button"
-                  onClick={() => onPick(l.code)}
-                  aria-pressed={active}
-                  className={`flex h-full min-h-[60px] w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-start transition ${
-                    active ? "bg-navy text-white" : "bg-paper text-ink ring-1 ring-line hover:bg-mist hover:ring-navy/40"
-                  }`}
-                >
-                  <Flag code={l.flag} className="h-5 w-[30px] sm:h-6 sm:w-9" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[16px] font-bold leading-tight [overflow-wrap:anywhere]">
-                      <span lang={l.code} dir={l.rtl ? "rtl" : "ltr"}>{l.nativeName}</span>
+        <div className="thin-scroll overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),20px)] pt-4 sm:px-6 sm:pb-6 sm:pt-5">
+          {/* The most common languages: big and easy to hit. */}
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {COMMON.map((code) => {
+              const l = LANGUAGE_BY_CODE[code];
+              const active = code === selected;
+              return (
+                <li key={code}>
+                  <button
+                    type="button"
+                    onClick={() => onPick(code)}
+                    aria-pressed={active}
+                    className={`flex h-full w-full items-center gap-3 rounded-[12px] px-3.5 py-3 text-start transition ${
+                      active ? "bg-navy text-white" : "bg-mist text-ink hover:bg-line"
+                    }`}
+                  >
+                    <Flag code={l.flag} className="h-5 w-[30px]" />
+                    <span className="min-w-0 flex-1 text-[17px] font-bold leading-tight">
+                      <span lang={code} dir={l.rtl ? "rtl" : "ltr"}>{l.nativeName}</span>
                     </span>
-                    {l.nativeName !== l.name && (
-                      <span className={`mt-0.5 block text-[12px] leading-tight ${active ? "text-white/65" : "text-muted"}`}>{l.name}</span>
-                    )}
-                  </span>
-                  {active && <CheckIcon className="h-5 w-5 shrink-0 text-amber" />}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                    {active && <CheckIcon className="h-5 w-5 shrink-0 text-amber" />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Everything else, A to Z: a quiet list, no boxes. */}
+          <div className="mt-6 flex items-center gap-3" aria-hidden>
+            <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-muted">A–Z</span>
+            <span className="h-px flex-1 bg-line" />
+          </div>
+          <ul className="mt-2 grid grid-cols-2 gap-x-2 sm:grid-cols-3">
+            {REST.map((l) => {
+              const active = l.code === selected;
+              return (
+                <li key={l.code}>
+                  <button
+                    type="button"
+                    onClick={() => onPick(l.code)}
+                    aria-pressed={active}
+                    className={`flex w-full items-center gap-2.5 rounded-[8px] px-2 py-2 text-start transition ${active ? "bg-navy text-white" : "text-ink hover:bg-mist"}`}
+                  >
+                    <Flag code={l.flag} className="h-3.5 w-5 opacity-90" />
+                    <span className="min-w-0 flex-1 leading-tight">
+                      <span lang={l.code} dir={l.rtl ? "rtl" : "ltr"} className="text-[15px] font-semibold">{l.nativeName}</span>
+                      {l.nativeName !== l.name && (
+                        <span className={`block truncate text-[12px] ${active ? "text-white/65" : "text-muted"}`}>{l.name}</span>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </div>
   );

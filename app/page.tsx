@@ -6,19 +6,16 @@ import { LanguagePicker } from "./components/LanguagePicker";
 import { Conversation } from "./components/Conversation";
 import { Header } from "./components/Header";
 import { Sheet } from "./components/Sheet";
-import { StateList } from "./components/Pickers";
 import { DocumentSheet } from "./components/DocumentSheet";
 import { CheckIcon, ArrowIcon } from "./components/icons";
 import { loadPrefs, savePref, forgetEverything, type Prefs } from "./lib/prefs";
 import { useUiStrings } from "./lib/useUiStrings";
 import { useConversation, type DocumentKind } from "./lib/useConversation";
 import { LANGUAGE_BY_CODE } from "./lib/languages";
-import { STATE_BY_CODE } from "./lib/usStates";
 
 export default function Home() {
-  const [prefs, setPrefs] = useState<Prefs & { loaded: boolean }>({ language: null, state: null, readAloud: true, loaded: false });
-  const [guessedState, setGuessedState] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<null | "privacy" | "language" | "state">(null);
+  const [prefs, setPrefs] = useState<Prefs & { loaded: boolean }>({ language: null, readAloud: true, loaded: false });
+  const [sheet, setSheet] = useState<null | "privacy" | "language">(null);
   const [doc, setDoc] = useState<DocumentKind | null>(null);
 
   useEffect(() => {
@@ -27,23 +24,16 @@ export default function Home() {
       setPrefs({
         ...p,
         language: p.language && LANGUAGE_BY_CODE[p.language] ? p.language : null,
-        state: p.state && STATE_BY_CODE[p.state] ? p.state : null,
         loaded: true,
       }),
     );
-    // Suggest a state from the connection's approximate region (not stored) until the person picks one.
-    if (!p.state) {
-      fetch("/api/where")
-        .then((r) => r.json())
-        .then((d: { state?: string | null }) => d?.state && setGuessedState(d.state))
-        .catch(() => {});
-    }
   }, []);
 
   const language = prefs.language ?? "en";
-  const state = prefs.state ?? guessedState;
   const { t, ready } = useUiStrings(language);
-  const convo = useConversation({ t, language, state, readAloud: prefs.readAloud });
+  // Declaro never looks up where someone is. It learns the state only if the
+  // person mentions it, and keeps it in memory for that conversation.
+  const convo = useConversation({ t, language, readAloud: prefs.readAloud });
 
   // Every time the page opens, the language card comes up by itself about two
   // seconds later, unless the person has already started talking.
@@ -72,11 +62,6 @@ export default function Home() {
     setPrefs((p) => ({ ...p, language: code }));
     window.scrollTo({ top: 0 });
   }, []);
-  const setState = useCallback((code: string | null) => {
-    savePref("state", code);
-    setGuessedState(null);
-    setPrefs((p) => ({ ...p, state: code }));
-  }, []);
   const closeLanguage = useCallback(() => {
     // Closing the card without picking keeps the language on screen, so it doesn't ask again.
     if (!prefs.language) setLanguage(language);
@@ -101,9 +86,7 @@ export default function Home() {
     <Header
       t={t}
       language={language}
-      state={state}
       onHome={() => convo.reset()}
-      onState={() => setSheet("state")}
       onLanguage={() => setSheet("language")}
       onPrivacy={() => setSheet("privacy")}
       onNew={talking ? () => convo.reset() : undefined}
@@ -122,20 +105,13 @@ export default function Home() {
         <Landing
           t={t}
           language={language}
-          state={state}
           convo={convo}
           readAloud={prefs.readAloud}
           onReadAloud={setReadAloud}
           onLanguage={() => setSheet("language")}
-          onState={() => setSheet("state")}
           onPrivacy={() => setSheet("privacy")}
         />
       )}
-
-      <Sheet open={sheet === "state"} onClose={() => setSheet(null)} title={t.setupStateTitle} closeLabel={t.close} wide>
-        <p className="mb-4 text-[16px] text-ink-2">{t.setupStateHint}</p>
-        <StateList t={t} lang={language} selected={state} onPick={(code) => { setState(code); setSheet(null); }} />
-      </Sheet>
 
       <LanguagePicker
         open={sheet === "language"}
@@ -171,8 +147,7 @@ export default function Home() {
               setSheet(null);
               convo.reset();
               forgetEverything();
-              setGuessedState(null);
-              setPrefs({ language: null, state: null, readAloud: true, loaded: true });
+              setPrefs({ language: null, readAloud: true, loaded: true });
             }}
             className="text-[15px] font-semibold text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink"
           >
@@ -181,7 +156,7 @@ export default function Home() {
         </div>
       </Sheet>
 
-      <DocumentSheet t={t} kind={doc} onClose={() => setDoc(null)} conversation={conversationText} language={language} state={state} />
+      <DocumentSheet t={t} kind={doc} onClose={() => setDoc(null)} conversation={conversationText} language={language} state={convo.state} />
     </>
   );
 }
