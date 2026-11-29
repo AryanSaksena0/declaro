@@ -1,0 +1,79 @@
+{
+  "code": "UT",
+  "name": "Utah",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.utcourts.gov/en/self-help/case-categories/small-claims.html",
+    "smallClaimsLimit": 20000,
+    "smallClaimsNotes": "Most you can ask for is $20,000, including attorney fees but not court costs or interest (Utah Code 78A-8-102).",
+    "sources": [
+      "https://www.utcourts.gov/en/self-help/case-categories/small-claims.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.utahlegalservices.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.utahlegalservices.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://le.utah.gov/xcode/Title57/Chapter17/C57-17-S3_2025050720250507.html"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (state excludes FLSA-covered employment; federal rate applies)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "A 2001 law requiring police to check status of some arrestees was struck down after an ACLU challenge (per FindLaw); no sanctuary policies described.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Driving privilege card (SB 227, 2005) for residents without a Social Security number; per FindLaw requires fingerprinting and yearly renewal (renewal terms may have changed).",
+    "inStateTuitionUndocumented": "yes (HB 144, reaffirmed by SB 111 in 2020): 3+ years at a Utah high school, Utah diploma or equivalent, and an affidavit about seeking legal status",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/utah-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: nonpayment notice period (secondary sources suggest 3 days, but the fetched Nolo/statute pages were not reachable), self-help eviction, security deposit cap, repair remedies, rent control, protective order name/court/fee, bar referral, legal aid hotline (the only number on the legal services page is for interpreter complaints), DV coalition, wage claim agency, benefits.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented"
+  ]
+}

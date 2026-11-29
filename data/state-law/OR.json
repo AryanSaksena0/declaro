@@ -1,0 +1,94 @@
+{
+  "code": "OR",
+  "name": "Oregon",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Claims over the limit forfeit the excess; lawyers only with the judge's consent; generally no appeal in circuit court.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://oregonlawhelp.org/",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://oregonlawhelp.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Week-to-week: 72 hours' written notice (not before 5th day of rental period). Other tenancies: 10 days' notice (not before 8th day) or 13 days' notice (not before 5th day) (ORS 90.394). A rental assistance notice must also be attached (ORS 90.395).",
+    "nonpaymentNoticeDays": 10,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "ORS 90.375: if a landlord unlawfully removes or excludes a tenant or cuts off heat, water, electricity or other essential services, tenant may get an injunction or end the lease and recover up to 2 months' rent or twice actual damages, whichever is greater.",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 31,
+    "repairRemedies": "ORS 90.368 covers tenant repair of minor habitability defects (terms not reviewed).",
+    "rentRegulation": "ORS 91.225: local rent control is prohibited (with exclusions/exceptions). Statewide limits on rent increases exist but were not verified here.",
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+      "https://www.oregonlegislature.gov/bills_laws/ors/ors091.html",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Restraining order under the Family Abuse Prevention Act (FAPA), ORS 107.700-107.735",
+    "whereToFile": "Circuit court (ORS 107.710, 107.718)",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.ocadsv.org",
+    "sources": [
+      "https://www.oregonlegislature.gov/bills_laws/ors/ors107.html"
+    ]
+  },
+  "work": {
+    "minimumWage": "$15.55/hour standard (from 2026-07-01); $16.80 Portland metro; $14.55 non-urban counties. Adjusts every July 1 by formula.",
+    "localMinimumWages": "State sets three regional rates (standard, Portland metro, non-urban); no separate city rates found.",
+    "wageClaimAgency": "Bureau of Labor and Industries (BOLI), Wage and Hour Division",
+    "wageClaimUrl": "https://www.oregon.gov/boli/workers/pages/immigrant-rights-on-the-job.aspx",
+    "workersRegardlessOfStatus": "Yes. BOLI says it enforces wage and hour laws for all employees working in Oregon regardless of immigration status.",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state",
+      "https://www.oregon.gov/boli/workers/pages/immigrant-rights-on-the-job.aspx"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places OR (with IL) in its 'most protective' category with strong, comprehensive laws protecting immigrants. Specific statutes not confirmed.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Equal Access To Roads Act (HB 2015), signed 2019 (Wikipedia).",
+    "inStateTuitionUndocumented": "yes (per Wikipedia, 2017-era data: HB 2787 - 3 years at Oregon school; state aid eligible). Current status not confirmed.",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "Oregon Health Plan (OHP)",
+    "applyUrl": "https://one.oregon.gov",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Not confirmed: court self-help URL, legal aid phone, bar referral, deposit cap (none found in ORS 90.300 text), statewide rent increase cap details, protective order fee, health coverage, fair hearing deadlines. Oregon Law Help site lists offices by county. Oregon tenant law (ORS ch. 90) was amended in the 2026 session; the text reviewed may be the pre-2026-amendment version. Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositReturnDays",
+    "tenant.rentRegulation",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "work.minimumWage",
+    "work.wageClaimAgency",
+    "work.workersRegardlessOfStatus",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

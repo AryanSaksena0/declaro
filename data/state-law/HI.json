@@ -1,0 +1,85 @@
+{
+  "code": "HI",
+  "name": "Hawaii",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.courts.state.hi.us/self-help",
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "Limit $5,000; no dollar limit for tenant claims to recover a residential security deposit. Filing fee $35.",
+    "sources": [
+      "https://www.courts.state.hi.us/self-help/small_claims_info"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.courts.state.hi.us/self-help"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Temporary Restraining Order (TRO) for domestic abuse; can be extended into an injunction or Order for Protection",
+    "whereToFile": "Family Court if the abuser is a family member or dating partner (current or past); District Court if not related and never lived together",
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://www.courts.state.hi.us/self-help/protective_orders/protective_orders"
+    ]
+  },
+  "work": {
+    "minimumWage": "$16.00/hour (employees with guaranteed monthly pay of $4,000+ are exempt); no scheduled change listed by US DOL",
+    "localMinimumWages": null,
+    "wageClaimAgency": "Hawaii Department of Labor and Industrial Relations, Wage Standards Division (808) 586-8777",
+    "wageClaimUrl": "https://labor.hawaii.gov/wsd/",
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state",
+      "https://labor.hawaii.gov/wsd/"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": "Wikipedia (as of Jan 2026) lists Hawaii among states issuing licenses or permits to some or all undocumented immigrants; exact program/eligibility not confirmed.",
+    "inStateTuitionUndocumented": "Per Wikipedia (citing a 2017 source), the University of Hawaii Board of Regents allows in-state tuition for undocumented students; not confirmed on an official page.",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": null,
+    "applyUrl": "https://pais.dhs.hawaii.gov",
+    "fairHearingDeadline": null,
+    "sources": [
+      "https://humanservices.hawaii.gov/bessd/"
+    ]
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a page fetched this session are kept; everything else is null. Many official sites and Nolo/Justia blocked automated fetches. Statewide legal aid phone, wage-claim-regardless-of-status, local rent control, fair hearing deadlines and benefit program names were not confirmed unless listed in verifiedFields. HI: Court page notes a statewide pre-filing eviction mediation program under Act 278, effective 2026-02-05. TRO filing fee not stated on court page. Tenant notice/deposit/repair rules not confirmed.",
+  "verifiedFields": [
+    "courts.selfHelpUrl",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "work.minimumWage",
+    "work.wageClaimAgency",
+    "benefits.snapProgramName",
+    "benefits.applyUrl"
+  ]
+}

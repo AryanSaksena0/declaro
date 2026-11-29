@@ -1,0 +1,85 @@
+{
+  "code": "VT",
+  "name": "Vermont",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.vtcourts.gov/self-help",
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": [
+      "https://www.vtcourts.gov/self-help/protective-orders"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://vtlawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "Written notice ending the tenancy at least 14 days later (9 V.S.A. \u00a7 4467(a)). Tenant cures by paying rent due. Eviction suit must be filed within 60 days of the termination date.",
+    "nonpaymentNoticeDays": 14,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord may not interrupt utilities, lock out the tenant, or block access to belongings without court process (9 V.S.A. \u00a7 4463). Penalties not confirmed.",
+    "securityDepositMax": "No maximum in 9 V.S.A. \u00a7 4461",
+    "securityDepositReturnDays": 14,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://legislature.vermont.gov/statutes/section/09/137/04467",
+      "https://legislature.vermont.gov/statutes/section/09/137/04461",
+      "https://legislature.vermont.gov/statutes/section/09/137/04463"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Relief From Abuse (RFA) order",
+    "whereToFile": "Family Division of the Superior Court",
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://www.vtcourts.gov/self-help/protective-orders"
+    ]
+  },
+  "work": {
+    "minimumWage": "$14.42/hour (2026); $14.91/hour from 2027-01-01",
+    "localMinimumWages": null,
+    "wageClaimAgency": "Vermont Department of Labor (Wage and Hour)",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://vnews.com/2026/11/10/vermont-minimum-wage-increases/",
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "No sanctuary policy described on the source page; a 2020 settlement barred the DMV from sharing driver's license data with ICE.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Standard driver's license only (no REAL ID) for people without lawful presence.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/vermont-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: small claims limit, protective order fee and whether noncitizens may file, legal aid phone and sites (vtlawhelp.org blocked fetch; URL is from search results), bar referral, rent control, repair/withholding rules, wage claim URL, in-state tuition (FindLaw says no state policy; each school decides), state-funded immigrant health coverage, benefits.",
+  "verifiedFields": [
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.selfHelpEvictionIllegal",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

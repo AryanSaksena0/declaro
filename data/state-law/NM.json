@@ -1,0 +1,96 @@
+{
+  "code": "NM",
+  "name": "New Mexico",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://selfrepresentation.nmcourts.gov/",
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Magistrate court limit; most corporations and LLCs need a lawyer.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html",
+      "https://selfrepresentation.nmcourts.gov/?p=2249"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.newmexicolegalaid.org/",
+    "statewideLegalAidPhone": "1-833-545-4357 (1-833-LGL-HELP)",
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.newmexicolegalaid.org/",
+      "https://selfrepresentation.nmcourts.gov/?p=2249"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "3-day written notice of nonpayment of rent (NMSA § 47-8-33); tenant who pays within 3 days can stay.",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "NM Courts say a landlord cannot remove a tenant without going to court first; a locked-out tenant can file a Petition for Relief (Form 4-906).",
+    "securityDepositMax": "1 month's rent for rental agreements of less than one year (FindLaw summary of NMSA § 47-8-18)",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": "Tenant gives written 7-day notice (Form 4-902A); may then withhold rent for days repairs were delayed, or terminate (NMSA §§ 47-8-27.1, 27.2). Court advises talking to a self-help center or lawyer before withholding.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://selfrepresentation.nmcourts.gov/?p=2249",
+      "https://lawlibrary.nmcourts.gov/wp-content/uploads/sites/34/2025/10/Resource-Guide_Landlord-Tenant_FINAL-2025.pdf",
+      "https://www.findlaw.com/state/new-mexico-law/new-mexico-tenant-rights-laws.html",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Order of Protection from Domestic Abuse",
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.nmcadv.org",
+    "sources": [
+      "https://domesticviolence.nmcourts.gov/"
+    ]
+  },
+  "work": {
+    "minimumWage": "$12.00/hour (2026)",
+    "localMinimumWages": null,
+    "wageClaimAgency": "NM Department of Workforce Solutions, Labor Relations Division",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places NM in the group with 'meaningful, if more limited' protections against local involvement in enforcement. Specific laws not confirmed.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Listed as issuing licenses regardless of status (Wikipedia, Jan 2026); program name not confirmed.",
+    "inStateTuitionUndocumented": "yes (per Wikipedia, 2017-era data: SB 582 - 1 year at NM school and graduation/GED; state aid eligible). Current status not confirmed.",
+    "stateFundedHealthCoverageImmigrants": "KFF says NM plans state funds for DACA recipients and lawfully present immigrants losing federal coverage; coverage regardless of status not confirmed.",
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States",
+      "https://www.kff.org/racial-equity-and-health-policy/recent-state-actions-related-to-immigrants-access-to-services-and-immigration-enforcement/"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "Centennial Care / Turquoise Care (Medicaid)",
+    "applyUrl": "https://www.yes.state.nm.us",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Not confirmed: bar referral URL, rent regulation/preemption, filing court and fee for protective orders, local minimum wages (Las Cruces and Santa Fe reportedly have local rates per unfetched search results), wage-claim status policy, fair hearing deadlines. NM Courts HelpLine (855) 268-7804 appears on the NM Courts self-help page. Deposit cap/return come from a 2016-dated FindLaw summary; verify against NMSA 47-8-18. Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "courts.selfHelpUrl",
+    "legalHelp.statewideLegalAidPhone",
+    "legalHelp.statewideLegalAidUrl",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.repairRemedies",
+    "protectiveOrders.name",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

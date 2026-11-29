@@ -1,0 +1,89 @@
+{
+  "code": "SD",
+  "name": "South Dakota",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://ujs.sd.gov/self-help/",
+    "smallClaimsLimit": 12000,
+    "smallClaimsNotes": "$12,000 or less (SDCL 16-12C-13); court says to confirm the current limit with the clerk.",
+    "sources": [
+      "https://ujs.sd.gov/self-help/civil-law-help/small-claims/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.sdlawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://findalawyerinsd.com/",
+    "sources": [
+      "https://ujs.sd.gov/self-help/get-legal-help/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "3 days' notice to vacate when rent is unpaid more than 3 days after due; then landlord must sue (forcible entry and detainer) in circuit court or before a magistrate. Tenant has 4 days to answer after service.",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord may not lock out a tenant or cut utilities; tenant may owe damages equal to two months of free rent, plus return of advance rent and deposit, and may regain possession or end the lease.",
+    "securityDepositMax": "1 month's rent (unless special conditions that endanger the premises)",
+    "securityDepositReturnDays": 14,
+    "repairRemedies": "Landlord must keep the home fit. After written notice and a reasonable deadline, tenant may move out or make the repairs and deduct the cost; if repairs would cost more than one month's rent, tenant may withhold rent into a separate bank account after written notice.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://consumer.sd.gov/fastfacts/landlordtenant.aspx"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Protection Orders - Domestic Violence",
+    "whereToFile": "Clerk of court in your county (forms from the clerk)",
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://ujs.sd.gov/self-help/civil-law-help/protection-orders/"
+    ]
+  },
+  "work": {
+    "minimumWage": "$11.85/hour (2026); $12.30/hour from 2027-01-01",
+    "localMinimumWages": null,
+    "wageClaimAgency": "South Dakota Department of Labor and Regulation",
+    "wageClaimUrl": "https://dlr.sd.gov/employment_laws/forms.aspx",
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Source page says local and state authorities work with federal agencies; no state sanctuary policies were described.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "FindLaw: undocumented immigrants cannot get a license or state ID (DACA recipients can get an ID).",
+    "inStateTuitionUndocumented": "no",
+    "stateFundedHealthCoverageImmigrants": "none found",
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/south-dakota-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Statewide legal aid phone left null: no single statewide hotline found. Regional lines listed by the court: East River Legal Services 800-952-3015 (Sioux Falls 605-336-9230), Access to Justice 855-287-3510, Dakota Plains Legal Services 605-856-4444. The security deposit return deadline is two weeks per the state consumer site; a secondary source claimed it changes to 21 days on 2026-07-01, which was not confirmed. If a tenant requests an itemized account, it is due within 45 days. Not confirmed: protection order fee and name of order beyond the court form title, rent control, DV coalition URL, benefit program names/apply URL/fair hearing deadline, wage claim immigration-status policy.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "legalHelp.barReferralUrl",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.repairRemedies",
+    "protectiveOrders.name",
+    "work.minimumWage",
+    "work.wageClaimAgency",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented"
+  ]
+}

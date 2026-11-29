@@ -1,0 +1,100 @@
+{
+  "code": "OH",
+  "name": "Ohio",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 6000,
+    "smallClaimsNotes": "Municipal/county court small claims; Rules of Evidence do not apply.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "At least 3 days' notice before an eviction action can begin (R.C. 1923.04). Tenant does not have to leave until a court orders it.",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "R.C. 5321.15 bars landlords from terminating utilities or services or excluding the tenant (lockout) to recover possession; tenant can sue for damages and attorney fees. Landlord also cannot seize belongings for rent without a court order.",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [
+      "Cleveland",
+      "Toledo",
+      "Columbus"
+    ],
+    "sources": [
+      "https://codes.ohio.gov/ohio-revised-code/section-1923.04",
+      "https://codes.ohio.gov/ohio-revised-code/section-5321.15",
+      "https://codes.ohio.gov/ohio-revised-code/section-5321.16",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Protection order under R.C. 3113.31 (civil domestic violence protection order)",
+    "whereToFile": "Court of common pleas, domestic relations division (or the court of common pleas where there is no such division); juvenile division if respondent is under 18",
+    "filingFee": "free (no fee, cost or deposit may be charged to the petitioner)",
+    "dvCoalitionUrl": "https://www.odvn.org",
+    "sources": [
+      "https://codes.ohio.gov/ohio-revised-code/section-3113.31"
+    ]
+  },
+  "work": {
+    "minimumWage": "$11.00/hour (2026) for employers with annual gross receipts of $405,000 or more; $7.25 for smaller employers",
+    "localMinimumWages": null,
+    "wageClaimAgency": "Ohio Department of Commerce, Wage and Hour Bureau",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places OH in the group of nine states with laws that mandate some local participation in immigration enforcement or ban certain sanctuary policies. Specifics not confirmed.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Not listed among states issuing licenses regardless of status (Wikipedia, Jan 2026).",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "Food Assistance (SNAP)",
+    "medicaidProgramName": "Ohio Medicaid",
+    "applyUrl": "https://benefits.ohio.gov",
+    "fairHearingDeadline": "90 calendar days from the notice (Ohio Adm. Code 5101:6-3-02, per search results; page not fetched)",
+    "sources": []
+  },
+  "localNotes": [
+    {
+      "place": "Cleveland, Toledo, Columbus",
+      "note": "Tenant right to counsel in eviction cases (NCCRC list, Oct 2026).",
+      "source": "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    }
+  ],
+  "notes": "Not confirmed: court self-help URL, legal aid URL/phone, bar referral, deposit cap (R.C. 5321.16 text reviewed did not mention a cap), repair/rent-escrow rules, rent regulation, in-state tuition, health coverage, wage-claim status policy. Per unfetched search results Ohio minimum wage rises to $11.40 on 2027-01-01. fairHearingDeadline is from a search-result snippet, not a fetched page. Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositReturnDays",
+    "tenant.rightToCounselEviction",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "protectiveOrders.filingFee",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

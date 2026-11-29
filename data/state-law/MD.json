@@ -1,0 +1,81 @@
+{
+  "code": "MD",
+  "name": "Maryland",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "Per Super Lawyers table; not checked on the Maryland courts site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.mdlab.org",
+    "statewideLegalAidPhone": "(410) 951-7750",
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.mdlab.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Before filing a failure-to-pay complaint, landlord must give written notice of intent to file; tenant has at least 10 days to cure (Md. Code, Real Prop. \u00a7 8-401(c)).",
+    "nonpaymentNoticeDays": 10,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": "1 month's rent per unit; up to 2 months only if tenant qualifies for utility assistance, pays utilities to landlord, and both agree in writing (Real Prop. \u00a7 8-203).",
+    "securityDepositReturnDays": 45,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-401&enactments=false",
+      "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-203&enactments=false"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$15.00/hour (2026)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Maryland law signed Feb 17, 2026 ends local 287(g) agreements with ICE (local officers may no longer perform those federal duties). Lawsuits challenge it.",
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://wtop.com/maryland/2026/02/new-maryland-law-reshapes-how-police-work-with-ice-2"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. Self-help eviction rule not confirmed. Driver's license and tuition not confirmed (a DOJ suit over MD in-state tuition was reported July 2026 in a search result only).",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "legalHelp.statewideLegalAidPhone",
+    "tenant.nonpaymentNotice",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage",
+    "immigration.stateIceCooperation"
+  ]
+}

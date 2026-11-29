@@ -1,0 +1,97 @@
+{
+  "code": "FL",
+  "name": "Florida",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.flcourts.gov/Resources-Services/Office-of-Family-Courts/Self-Help-Information",
+    "smallClaimsLimit": 8000,
+    "smallClaimsNotes": "County court small claims; up to $8,000 excluding costs, interest and attorney fees (Fla. Small Claims Rule 7.010).",
+    "sources": [
+      "https://www.floridabar.org/the-florida-bar-news/florida-rules-of-small-claims-court-amendment-to-rule-7-010/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.floridalawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://www.floridabar.org/public/lrs/",
+    "sources": [
+      "https://www.floridalawhelp.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "3 days' written demand, excluding Saturdays, Sundays and court-observed legal holidays (Fla. Stat. \u00a7 83.56(3))",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord may not cut utilities or block access (including changing locks); tenant can recover actual and consequential damages or 3 months' rent, whichever is greater, plus costs and fees (Fla. Stat. \u00a7 83.67).",
+    "securityDepositMax": "no statutory limit",
+    "securityDepositReturnDays": 15,
+    "rightToCounselEviction": [],
+    "sources": [
+      "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.56.html",
+      "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html",
+      "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.67.html"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Injunction for protection against domestic violence (Fla. Stat. \u00a7 741.30)",
+    "whereToFile": "Circuit court (where petitioner lives, respondent lives, or abuse occurred)",
+    "filingFee": "free (filing fee prohibited)",
+    "dvCoalitionUrl": "https://www.fcadv.org",
+    "sources": [
+      "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0741/Sections/0741.30.html"
+    ]
+  },
+  "work": {
+    "minimumWage": "$15.00/hour (US DOL page); annual formula adjustments begin 2028-01-01",
+    "wageClaimAgency": "No state wage-claim agency confirmed; U.S. Department of Labor Wage and Hour Division",
+    "wageClaimUrl": "https://www.dol.gov/agencies/whd",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "State law bans sanctuary policies and requires cooperation with federal immigration authorities; 2025 SB 4-C extends 287(g) agreement requirements to county jails and requires honoring ICE detainers.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "FLHSMV requires proof of legal presence, checked through DHS SAVE.",
+    "inStateTuitionUndocumented": "no - Florida repealed its in-state tuition law; state authorities also bar undocumented students from public colleges.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://www.kjzz.org/text/fronteras-desk/2026-09-14/trump-administration-is-now-suing-2-dozen-states-over-in-state-tuition-laws-for-undocumented-students",
+      "https://www.chalkbeat.org/2026/10/19/undocumented-students-face-tuition-and-college-access-hurdles-under-trump/",
+      "https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/frequently-asked-questions/"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "SNAP (Food Assistance)",
+    "medicaidProgramName": "Florida Medicaid",
+    "applyUrl": "https://myaccess.myflfamilies.com",
+    "sources": [
+      "https://myaccess.myflfamilies.com"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Deposit return: 15 days if no claim; if landlord claims part, written notice within 30 days. Small claims limit and SB 4-C detail came from search excerpts; Wikipedia/search used for ICE row. Legal-aid phone not found (FL DV hotline 1-800-500-1119 is not legal aid). Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "protectiveOrders.filingFee",
+    "immigration.stateIceCooperation",
+    "immigration.inStateTuitionUndocumented",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": [
+    "courts.smallClaimsLimit",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

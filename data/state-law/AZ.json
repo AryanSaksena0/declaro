@@ -1,0 +1,98 @@
+{
+  "code": "AZ",
+  "name": "Arizona",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.azcourthelp.org",
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "Small claims division of justice court; $5,000 excluding interest and costs (A.R.S. \u00a7 22-503).",
+    "sources": [
+      "https://www.azleg.gov/ars/22/00503.htm"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.azlawhelp.org",
+    "statewideLegalAidPhone": "866-637-5341",
+    "barReferralUrl": "https://azbar.org",
+    "sources": [
+      "https://www.azlawhelp.org",
+      "https://azbar.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "5 days after written notice of nonpayment (must state intent to terminate) (A.R.S. \u00a7 33-1368(B))",
+    "nonpaymentNoticeDays": 5,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Unlawfully removing or excluding a tenant or willfully cutting essential services lets the tenant regain possession or end the lease and recover up to 2 months' rent or twice actual damages, whichever is greater (A.R.S. \u00a7 33-1367).",
+    "securityDepositMax": "1.5 months' rent, including prepaid rent (A.R.S. \u00a7 33-1321)",
+    "securityDepositReturnDays": 14,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.azleg.gov/ars/33/01368.htm",
+      "https://www.azleg.gov/ars/33/01321.htm",
+      "https://www.azleg.gov/ars/33/01367.htm"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Order of protection (A.R.S. \u00a7 13-3602)",
+    "whereToFile": "Magistrate, justice of the peace or superior court judge; any Arizona court may issue or enforce",
+    "filingFee": "free (no fee for filing or service, A.R.S. \u00a7 13-3602)",
+    "dvCoalitionUrl": "https://www.azcadv.org",
+    "sources": [
+      "https://www.azleg.gov/ars/13/03602.htm"
+    ]
+  },
+  "work": {
+    "minimumWage": "$15.15/hour (US DOL page)",
+    "wageClaimAgency": "Industrial Commission of Arizona, Labor Department",
+    "wageClaimUrl": "https://www.azica.gov/labor-minimum-wage-and-earned-paid-sick-time",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "State law (A.R.S. \u00a7 11-1051, SB 1070) bars state and local limits on immigration enforcement and requires status checks in some stops; residents can sue officials over restrictive policies.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "MVD requires proof of federally authorized presence (A.R.S. \u00a7 28-3153).",
+    "inStateTuitionUndocumented": "yes - Prop 308 (2022) lets most Arizona high school graduates pay in-state tuition regardless of status; US DOJ sued over it in 2026 and the case is pending.",
+    "sources": [
+      "https://www.azleg.gov/ars/11/01051.htm",
+      "https://www.kjzz.org/text/fronteras-desk/2026-09-14/trump-administration-is-now-suing-2-dozen-states-over-in-state-tuition-laws-for-undocumented-students",
+      "https://azdot.gov/mvd/services/driver-services/driver-license-information/proof-identification-age-and-authorized"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "Nutrition Assistance (SNAP)",
+    "medicaidProgramName": "AHCCCS",
+    "applyUrl": "https://www.healthearizonaplus.gov",
+    "sources": [
+      "https://www.healthearizonaplus.gov"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Deposit return counts 14 days excluding weekends and legal holidays. Phone 866-637-5341 is the number shown on azlawhelp.org as statewide. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "protectiveOrders.filingFee",
+    "immigration.stateIceCooperation",
+    "immigration.inStateTuitionUndocumented",
+    "legalHelp.statewideLegalAidPhone",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": [
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "code": "AL",
+  "name": "Alabama",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.alacourt.gov",
+    "smallClaimsLimit": 6000,
+    "smallClaimsNotes": "Small claims division of district court; Chambers County court page says $6,000. A search result showed Baldwin County listing $3,000, so check the county.",
+    "sources": [
+      "https://chambers.alacourt.gov/small-claims/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.legalservicesalabama.org",
+    "statewideLegalAidPhone": "866-456-4995",
+    "barReferralUrl": "https://www.alabar.org",
+    "sources": [
+      "https://www.legalservicesalabama.org",
+      "https://www.alabar.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Written notice giving 7 business days to pay or the lease ends (Ala. Code \u00a7 35-9A-421(b))",
+    "nonpaymentNoticeDays": 7,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "If a landlord unlawfully removes or excludes the tenant or willfully cuts essential services (heat, water, electric, gas), the tenant may regain possession or end the lease and recover up to 3 months' rent or actual losses, plus attorney fees (Ala. Code \u00a7 35-9A-407).",
+    "securityDepositMax": "1 month's periodic rent; cap does not apply to pet, alteration or added-risk deposits (Ala. Code \u00a7 35-9A-201)",
+    "securityDepositReturnDays": 60,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://codes.findlaw.com/al/title-35-property/al-code-sect-35-9a-421/",
+      "https://codes.findlaw.com/al/title-35-property/al-code-sect-35-9a-201/",
+      "https://getpocketlaw.com/law/state_alabama/section-35-9a-407-tenant-s-remedies-for-landlord-s-unlawful-ouster-exclusion-or-diminution-of-service_a23b312bbd2a"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Protection order (order of protection from abuse), Ala. Code ch. 30-5",
+    "whereToFile": "Circuit court (district court judges can hear only if appointed or designated)",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.acadv.org",
+    "sources": [
+      "https://codes.findlaw.com/al/title-30-marital-and-domestic-relations/al-code-sect-30-5-2/"
+    ]
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (federal rate; Alabama has no state minimum wage law)",
+    "wageClaimAgency": "U.S. Department of Labor Wage and Hour Division (no state wage agency)",
+    "wageClaimUrl": "https://www.dol.gov/agencies/whd",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "State law bans sanctuary cities; HB 56 (2011) requires immigration enforcement but federal courts blocked many provisions.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "ALEA requires proof of authorized presence for original licenses and ID cards.",
+    "inStateTuitionUndocumented": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://www.alea.gov/dps/driver-license/document-requirements-and-fees"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "Alabama Medicaid",
+    "applyUrl": "https://www.mydhr.alabama.gov",
+    "sources": [
+      "https://www.mydhr.alabama.gov"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Tuition not confirmed (null). Ala. Code HB 56 details are from Wikipedia. SB45 (2026) on non-recognition of out-of-state licenses seen in search; status unknown. Alabama legal-help portal URL not confirmed. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "immigration.stateIceCooperation",
+    "legalHelp.statewideLegalAidPhone",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": [
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

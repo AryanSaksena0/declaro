@@ -1,35 +1,43 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Newsreader, Public_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const serif = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const sans = Public_Sans({
+  variable: "--font-sans",
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Declaro",
+  title: "Declaro: free legal information in your language",
   description:
-    "Declaro is a voice-first, multilingual AI legal navigator for people who can't afford lawyers.",
+    "Ask a legal question out loud, in your language, and hear your rights under US and state law. Free, no account, nothing saved.",
+  applicationName: "Declaro",
+  referrer: "no-referrer",
+  formatDetection: { telephone: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#f6f3ec",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body suppressHydrationWarning={true} className="min-h-full flex flex-col">
+    <html lang="en" className={`${serif.variable} ${sans.variable} h-full antialiased`}>
+      <body className="min-h-full">
         {children}
+        {/* Cookieless page-view counts; see /privacy. */}
+        <Analytics />
       </body>
     </html>
   );

@@ -1,0 +1,91 @@
+{
+  "code": "DE",
+  "name": "Delaware",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://courts.delaware.gov/help/",
+    "smallClaimsLimit": 25000,
+    "smallClaimsNotes": "No separate small claims court; Justice of the Peace Court civil cases up to $25,000.",
+    "sources": [
+      "https://courts.delaware.gov/jpcourt/jurisdiction.aspx"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://delawarelawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://www.dsba.org",
+    "sources": [
+      "https://www.dsba.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Written notice demanding past-due rent giving at least 7 days (25 Del. C. \u00a7 5502(a))",
+    "nonpaymentNoticeDays": 7,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Tenant excluded by landlord without a valid court order may recover possession or end the lease and recover damages (25 Del. C. \u00a7 5313); landlord may not shut off utilities for nonpayment (\u00a7 5312(e)).",
+    "securityDepositMax": "1 month's rent for rental agreements of 1 year or more (and month-to-month after 1 year); furnished units excluded (25 Del. C. \u00a7 5514)",
+    "securityDepositReturnDays": 20,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://delcode.delaware.gov/title25/c055/index.html",
+      "https://delcode.delaware.gov/title25/c053/index.html"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Protection From Abuse (PFA) order",
+    "whereToFile": "Family Court (in person or by email to FC_PFA@delaware.gov)",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.dcadv.org",
+    "sources": [
+      "https://courts.delaware.gov/family/pfa/"
+    ]
+  },
+  "work": {
+    "minimumWage": "$15.00/hour (US DOL page)",
+    "wageClaimAgency": "Delaware Department of Labor, Office of Labor Law Enforcement",
+    "wageClaimUrl": "https://labor.delaware.gov/divisions/industrial-affairs/office-of-labor-law-enforcement/",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "2025 law (HB 182) bars local 287(g) agreements with ICE; 2026 laws include HB 368 (do not honor non-judicial ICE detainers), HB 94 (limits at schools and churches) and HB 150 (limits civil immigration arrests outside courthouses and Labor Department offices).",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": null,
+    "sources": [
+      "https://www.delawarepublic.org/politics-government/2026-09-08/three-new-laws-on-immigration-enforcement-take-effect-in-delaware",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "Food Supplement Program (SNAP)",
+    "medicaidProgramName": "Delaware Medicaid",
+    "applyUrl": "https://assist.dhss.delaware.gov",
+    "sources": [
+      "https://assist.dhss.delaware.gov"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Earlier draft said 5-day notice; the statute says 7 days. HB 182 and the 2026 laws were drawn from news reports (search excerpts for HB 182), not statute text. Tuition, filing fee and legal-aid phone not confirmed. Delaware law lets tenants of month-to-month leases under 1 year be charged more; not confirmed. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": []
+}

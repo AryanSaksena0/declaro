@@ -1,0 +1,72 @@
+{
+  "code": "ID",
+  "name": "Idaho",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://courtselfhelp.idaho.gov/",
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": [
+      "https://courtselfhelp.idaho.gov/small-claims"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": []
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Idaho is not on the Wikipedia list of states issuing licenses regardless of status.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a page fetched this session are kept; everything else is null. Many official sites and Nolo/Justia blocked automated fetches. Statewide legal aid phone, wage-claim-regardless-of-status, local rent control, fair hearing deadlines and benefit program names were not confirmed unless listed in verifiedFields. ID: Idaho courts self-help PDF could not be read; tenant notice (3-day reported by secondary search), deposit, lockout, small claims, protective order, ICE and tuition not confirmed.",
+  "verifiedFields": [
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "courts.selfHelpUrl"
+  ]
+}

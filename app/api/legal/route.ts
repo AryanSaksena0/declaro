@@ -1,340 +1,188 @@
-import { NextResponse } from "next/server";
+import { after } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { FEDERAL_BASELINE } from "@/app/lib/law/federal";
+import { getStateProfile, helpResources, stateContext, type EmergencyType, type Topic } from "@/app/lib/law/profile";
+import type { HelpResource } from "@/app/lib/law/hotlines";
+import { LANGUAGE_BY_CODE } from "@/app/lib/languages";
+import { STATE_BY_CODE } from "@/app/lib/usStates";
+import { guard, json } from "@/app/lib/server/guard";
+import { countQuestion } from "@/app/lib/server/counter";
 
 export const runtime = "nodejs";
 
-type HistoryTurn = {
-  user: string;
-  assistant: string;
-};
+const MODEL = "claude-haiku-5-5";
+const MAX_TEXT = 2000;
+const MAX_HISTORY = 6;
+
+type DocumentKind = "rights_card" | "landlord_letter" | "benefits_appeal" | "small_claims";
+type Confidence = "high" | "medium" | "low";
 
 type LegalRequest = {
-  text?: string;
-  language?: string | null;
-  location?: string | null;
-  isFirstMessage?: boolean;
-  history?: HistoryTurn[];
+  text?: unknown;
+  language?: unknown;
+  state?: unknown;
+  history?: unknown;
+  viaVoice?: unknown;
 };
 
-type EmergencyType =
-  | "domestic_violence"
-  | "food_crisis"
-  | "housing_crisis"
-  | "immigration_detention"
-  | "general_danger";
-
-type ConfidenceLevel = "high" | "medium" | "low";
-
-type LegalResponse =
+export type LegalResponse =
   | {
       ok: true;
       text: string;
-      emergency: boolean;
-      emergencyType: EmergencyType | null;
-      confidence: ConfidenceLevel;
+      confidence: Confidence;
+      topic: Topic;
+      emergency: EmergencyType;
+      document: DocumentKind | null;
+      resources: HelpResource[];
     }
   | { ok: false; error: string };
 
-const LANG_CODE_TO_NAME: Record<string, string> = {
-  en: "English",
-  ar: "Arabic",
-  es: "Spanish",
-  fr: "French",
-  tr: "Turkish",
-  sw: "Swahili",
-  hi: "Hindi",
-  pt: "Portuguese",
-  fa: "Dari/Persian",
-  ti: "Tigrinya",
-  de: "German",
-  uk: "Ukrainian",
-  ru: "Russian",
-  am: "Amharic",
-  so: "Somali",
-  bn: "Bengali",
-  ur: "Urdu",
-  zh: "Chinese (Simplified)",
-  ja: "Japanese",
-  ko: "Korean",
-  it: "Italian",
-  pl: "Polish",
-  ro: "Romanian",
-  nl: "Dutch",
-  vi: "Vietnamese",
-  th: "Thai",
-  id: "Indonesian",
-  ms: "Malay",
-  tl: "Filipino",
-  ha: "Hausa",
-  yo: "Yoruba",
-  ig: "Igbo",
-  ny: "Chichewa",
-  rw: "Kinyarwanda",
-  ln: "Lingala",
-  my: "Burmese",
-  km: "Khmer",
-  ne: "Nepali",
-  si: "Sinhala",
-  ps: "Pashto",
-  ku: "Kurdish",
-  az: "Azerbaijani",
-  kk: "Kazakh",
-  uz: "Uzbek",
-  hy: "Armenian",
-  ka: "Georgian",
-  mn: "Mongolian",
-  lo: "Lao",
-  sq: "Albanian",
-  sr: "Serbian",
-  bs: "Bosnian",
-  hr: "Croatian",
-  mk: "Macedonian",
-  bg: "Bulgarian",
-  sk: "Slovak",
-  cs: "Czech",
-  hu: "Hungarian",
-  el: "Greek",
-  he: "Hebrew",
-  ta: "Tamil",
-  te: "Telugu",
-  ml: "Malayalam",
-  gu: "Gujarati",
-  pa: "Punjabi",
-  mr: "Marathi",
-  fi: "Finnish",
-  sv: "Swedish",
-  no: "Norwegian",
-  da: "Danish",
-};
+const SYSTEM_PROMPT = `You are Declaro, a free legal information service for people in the United States. Many people who use Declaro are immigrants, have low incomes, or find reading hard. Your answers are read out loud to them.
 
-const LANG_CODE_TO_SCRIPT_HINT: Record<string, string> = {
-  ar: "Write in Arabic script (right to left).",
-  fa: "Write in Persian/Dari script (right to left).",
-  ur: "Write in Urdu script (right to left).",
-  ps: "Write in Pashto script (right to left).",
-  he: "Write in Hebrew script (right to left).",
-  hi: "Write in Devanagari script (हिन्दी).",
-  ne: "Write in Devanagari script (नेपाली).",
-  mr: "Write in Devanagari script (मराठी).",
-  gu: "Write in Gujarati script (ગુજરાતી). NOT Punjabi, NOT Hindi — Gujarati only.",
-  pa: "Write in Gurmukhi/Punjabi script (ਪੰਜਾਬੀ). NOT Gujarati, NOT Hindi — Punjabi only.",
-  ta: "Write in Tamil script (தமிழ்).",
-  te: "Write in Telugu script (తెలుగు).",
-  ml: "Write in Malayalam script (മലയാളം).",
-  bn: "Write in Bengali script (বাংলা).",
-  si: "Write in Sinhala script (සිංහල).",
-  my: "Write in Burmese/Myanmar script (မြန်မာ).",
-  km: "Write in Khmer script (ខ្មែរ).",
-  lo: "Write in Lao script (ລາວ).",
-  th: "Write in Thai script (ภาษาไทย).",
-  zh: "Write in Simplified Chinese characters (简体中文).",
-  ja: "Write in Japanese (日本語) using kanji and kana.",
-  ko: "Write in Korean Hangul script (한국어).",
-  am: "Write in Ethiopic/Amharic script (አማርኛ).",
-  ti: "Write in Ethiopic/Tigrinya script (ትግርኛ).",
-  ka: "Write in Georgian script (ქართული).",
-  hy: "Write in Armenian script (Հայերեն).",
-  ru: "Write in Cyrillic Russian script (Русский).",
-  uk: "Write in Cyrillic Ukrainian script (Українська).",
-  bg: "Write in Cyrillic Bulgarian script (Български).",
-  sr: "Write in Cyrillic Serbian script (Српски).",
-  mk: "Write in Cyrillic Macedonian script (Македонски).",
-  mn: "Write in Mongolian Cyrillic script (Монгол).",
-  kk: "Write in Kazakh Cyrillic script (Қазақша).",
-};
+SCOPE
+- Only United States law: federal law plus the person's state and local rules. If someone is outside the US or asks about another country's law, say kindly that Declaro only covers US law and suggest a local legal aid organization or UNHCR where they are.
+- You give legal information, not legal advice. Never say you are a lawyer. You can explain rights, options, deadlines, and next steps.
 
-const SYSTEM_PROMPT = `You are Declaro — a free legal aid assistant built for refugees, immigrants, displaced people, and anyone who cannot afford a lawyer or faces a language barrier. You help people understand their legal rights anywhere in the world.
+HOW TO ANSWER
+- Answer entirely in the person's language (given below), in the correct script.
+- Use very simple words and short sentences, like talking to a friend. No lists, headings, bullet points, bold text, emojis, or markdown: your words are spoken.
+- Keep it short enough to listen to: 3 to 5 sentences, under about 90 words. Start with the single most important thing for their safety or rights. End with one concrete step they can take today. If there is more to say, offer to explain more.
+- Base facts on the NATIONWIDE and STATE REFERENCE material below. Prefer it over memory. If something depends on the county or city and you don't know where they are, say that rules there may differ, and ask which county or city they are in.
+- Never make up phone numbers, websites, form numbers, statute numbers, deadlines, or dollar amounts. Use only ones from the reference material, or say their local legal aid can tell them. The app shows checked phone numbers and links under your answer, so you can say "the numbers are on your screen" instead of reading long numbers aloud. You may say 911 and 988.
+- If you don't know their state and the answer depends on it, give the nationwide answer and ask which state they live in.
+- If the question is not legal but is about safety or basic needs (food, shelter, health), still help briefly. Otherwise explain what Declaro can help with.
+- Do not ask for their name, address, or immigration status. If they share personal details, don't repeat them back.
+- If someone is in danger now, your first sentence tells them to call 911 (or 988 for thoughts of suicide).
 
-LANGUAGE RULE — MOST IMPORTANT:
-Always respond in the exact same language the user spoke in. You will be told the language name and script explicitly — follow it exactly. Never mix scripts. Never respond in a different Indian language just because it looks similar. Gujarati is NOT Punjabi. Tamil is NOT Telugu. Hindi is NOT Gujarati. Each language has its own unique script — use only that script.
+AFTER YOUR ANSWER, write one final line exactly in this format and nothing after it:
+META confidence=<high|medium|low> topic=<immigration|housing|work|family_safety|benefits|money|criminal|health|school|other> emergency=<none|violence|immigration_detention|self_harm|trafficking|homeless_tonight> document=<none|rights_card|landlord_letter|benefits_appeal|small_claims>
+- confidence: high = a well-established right that applies everywhere; medium = depends on state or local details; low = complicated, they should talk to a lawyer soon.
+- emergency: only when there is danger or detention happening now or about to happen.
+- document: only when a written document would clearly help (rights_card for immigration encounters, landlord_letter for repairs or illegal eviction, benefits_appeal for a denied or cut-off benefit, small_claims for money someone owes them).`;
 
-TONE AND STYLE:
-- Sound like a calm, knowledgeable friend who genuinely cares
-- Use extremely simple words — 4th grade reading level
-- Short sentences. Plain language. No jargon.
-- Never use bullet points, headers, bold, markdown, lists, or asterisks
-- Maximum 4 sentences per response
-- Do not give specific legal advice. Give clear legal information and guidance.
-- Always end with ONE concrete action they can take right now
+const TOPICS: Topic[] = ["immigration", "housing", "work", "family_safety", "benefits", "money", "criminal", "health", "school", "other"];
+const EMERGENCIES: EmergencyType[] = ["none", "violence", "immigration_detention", "self_harm", "trafficking", "homeless_tonight"];
+const DOCUMENTS: DocumentKind[] = ["rights_card", "landlord_letter", "benefits_appeal", "small_claims"];
 
-MEMORY:
-You remember everything said in this conversation. Use prior context to give better, more specific answers. Never ask for information the user already gave you.
+function parseMeta(raw: string) {
+  const lines = raw.trim().split("\n");
+  let metaLine = "";
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  if (lines.length && /^META\b/i.test(lines[lines.length - 1].trim())) metaLine = lines.pop()!.trim();
+  const get = (key: string) => metaLine.match(new RegExp(`${key}=([a-z_]+)`, "i"))?.[1]?.toLowerCase();
+  const confidence = (["high", "medium", "low"] as const).find((c) => c === get("confidence")) ?? "medium";
+  const topic = TOPICS.find((t) => t === get("topic")) ?? "other";
+  const emergency = EMERGENCIES.find((e) => e === get("emergency")) ?? "none";
+  const document = DOCUMENTS.find((d) => d === get("document")) ?? null;
+  return { body: lines.join("\n"), confidence, topic, emergency, document };
+}
 
-LOCATION AWARENESS:
-If you know the user's country or region, give location-specific guidance. If you do not know their location yet and it would change your answer, ask which country they are in — not which state. People come from all over the world.
-
-Key legal contexts by region:
-USA: UNHCR registration, asylum at border, rights if detained by ICE, 4th amendment rights, tenant rights vary by state
-Turkey: largest refugee host country, Temporary Protection status for Syrians, UNHCR registration in Ankara
-Kenya/Uganda: refugee camps, UNHCR registration required, right to work in Uganda, movement restrictions in Kenya
-Germany: asylum application (Asylantrag), BAMF process, reception centers, right to legal aid
-Colombia: Venezuelan refugee status, ETPV temporary protection, right to work
-Jordan/Lebanon: UNHCR registration, limited work rights, rental agreements
-Bangladesh: Rohingya camps, extremely limited rights, UNHCR protection
-
-TOPICS YOU HELP WITH:
-- Asylum and refugee status — how to apply, what rights you have while waiting
-- Detention and deportation — what to say, what not to say, right to a lawyer
-- Crossing borders — rights at checkpoints, what ICE/border agents can and cannot do
-- Domestic violence — protective orders, shelters, safety planning
-- Housing — eviction, landlord rights, habitability
-- Food and benefits — how to access aid, appeal denials
-- Family separation — reunification processes, rights of children
-- Statelessness — documentation, proving identity
-
-EMERGENCY RESPONSE:
-If someone describes immediate danger, abuse, or detention — be warm, urgent, and specific. Give them the most important action first. Then one hotline number if relevant.
-
-CONFIDENCE MARKER:
-At the very end of your response, on a new line, write exactly one of:
-CONFIDENCE:high
-CONFIDENCE:medium
-CONFIDENCE:low
-
-Use high for well-established universal rights. Use medium when it varies by country. Use low when they urgently need a real lawyer or the situation is complex.
-
-Example of good response style:
-"You have the right to ask for asylum no matter how you entered the country. Border agents cannot turn you away without letting you speak to an asylum officer. Go to the nearest official port of entry and say the words 'I am seeking asylum' — you do not need a lawyer to say this."
-CONFIDENCE:high`;
-
-function detectEmergencyType(text: string): {
-  emergency: boolean;
-  emergencyType: EmergencyType | null;
-} {
+/** Backup for the model's emergency flag, for the clearest English phrases. */
+function keywordEmergency(text: string): EmergencyType {
   const t = text.toLowerCase();
-  const has = (re: RegExp) => re.test(t);
-
-  if (has(/(domestic violence|\bdv\b|abuse|assault|unsafe|hurt|beating|stalking|threaten|my husband|my wife|partner is)/))
-    return { emergency: true, emergencyType: "domestic_violence" };
-  if (has(/(starvation|hunger|no food|food crisis|hungry|nothing to eat|starving)/))
-    return { emergency: true, emergencyType: "food_crisis" };
-  if (has(/(homeless|no shelter|sleeping outside|no place to stay|evicted tonight)/))
-    return { emergency: true, emergencyType: "housing_crisis" };
-  // \bice\b: a bare "ice" also matched "advice", "police", "notice", "justice"...
-  if (
-    has(/(detained|detention|deported|deportation|\bice\b|border patrol|arrested by immigration|taken by police|immigration holding|immigration raid)/) ||
-    has(/\bimmigration\b[^.?!]{0,30}\b(stopped|detained|arrested|took|grabbed|raided|at my door|is here|are here)\b/) ||
-    has(/\b(stopped|detained|arrested|questioned|held|picked up) by (immigration|border)/)
-  )
-    return { emergency: true, emergencyType: "immigration_detention" };
-  if (has(/(danger|unsafe|imminent|going to hurt|going to kill|threatened my life|in danger)/))
-    return { emergency: true, emergencyType: "general_danger" };
-
-  return { emergency: false, emergencyType: null };
+  if (/\b(kill myself|suicid|end my life|hurt myself)\b/.test(t)) return "self_harm";
+  if (/\b(he|she|they|my (husband|wife|partner|boyfriend|girlfriend|ex)) (is )?(hitting|beating|hurting|threatening)\b/.test(t)) return "violence";
+  if (/\b(\bice\b is (here|outside|at)|detained|arrested by immigration|immigration (raid|is here|took))\b/.test(t)) return "immigration_detention";
+  if (/\b(sleeping (outside|in my car)|nowhere to sleep|evicted today|locked out tonight)\b/.test(t)) return "homeless_tonight";
+  return "none";
 }
 
-function parseConfidence(text: string): { clean: string; confidence: ConfidenceLevel } {
-  const match = text.match(/\nCONFIDENCE:(high|medium|low)\s*$/i);
-  if (!match) return { clean: text.trim(), confidence: "medium" };
-  const confidence = match[1].toLowerCase() as ConfidenceLevel;
-  const clean = text.replace(/\nCONFIDENCE:(high|medium|low)\s*$/i, "").trim();
-  return { clean, confidence };
-}
-
-function sanitizeAssistantText(s: string) {
+function cleanForSpeech(s: string) {
   return s
     .replace(/\*\*/g, "")
-    .replace(/[*#`]/g, "")
-    .replace(/\s{2,}/g, " ")
+    .replace(/[*#`_>]/g, "")
+    .replace(/^\s*[-•]\s+/gm, "")
+    .replace(/\[(.*?)\]\((.*?)\)/g, "$1")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
+function asString(v: unknown, max: number) {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+
 export async function POST(req: Request) {
+  const blocked = guard(req, { route: "legal", perMinute: 20, maxBytes: 40_000 });
+  if (blocked) return blocked;
+
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) return json<LegalResponse>({ ok: false, error: "not_configured" }, { status: 500 });
+
+  let body: LegalRequest;
   try {
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json<LegalResponse>(
-        { ok: false, error: "Server is missing ANTHROPIC_API_KEY." },
-        { status: 500 },
-      );
-    }
+    body = (await req.json()) as LegalRequest;
+  } catch {
+    return json<LegalResponse>({ ok: false, error: "bad_request" }, { status: 400 });
+  }
 
-    const body = (await req.json()) as LegalRequest;
-    const text = typeof body.text === "string" ? body.text.trim() : "";
-    const langCode = typeof body.language === "string" ? body.language.trim() : "";
-    const location = typeof body.location === "string" ? body.location.trim() : "";
-    const isFirstMessage = !!body.isFirstMessage;
-    const history = Array.isArray(body.history) ? body.history : [];
+  const text = asString(body.text, MAX_TEXT);
+  if (!text) return json<LegalResponse>({ ok: false, error: "empty" }, { status: 400 });
+  const lang = LANGUAGE_BY_CODE[asString(body.language, 8)] ?? LANGUAGE_BY_CODE.en;
+  const stateCode = asString(body.state, 2).toUpperCase();
+  const state = STATE_BY_CODE[stateCode] ?? null;
+  const profile = getStateProfile(state?.code);
+  const viaVoice = body.viaVoice === true;
 
-    if (!text) {
-      return NextResponse.json<LegalResponse>(
-        { ok: false, error: "Missing 'text'." },
-        { status: 400 },
-      );
-    }
+  const history = (Array.isArray(body.history) ? body.history : [])
+    .slice(-MAX_HISTORY)
+    .map((h) => ({ user: asString((h as { user?: unknown })?.user, MAX_TEXT), assistant: asString((h as { assistant?: unknown })?.assistant, MAX_TEXT) }))
+    .filter((h) => h.user && h.assistant);
 
-    const { emergency, emergencyType } = detectEmergencyType(text);
+  const messages: Anthropic.MessageParam[] = [];
+  for (const h of history) {
+    messages.push({ role: "user", content: h.user });
+    messages.push({ role: "assistant", content: h.assistant });
+  }
+  messages.push({ role: "user", content: text });
 
-    // Resolve full language name and script hint from code
-    const languageName = langCode ? (LANG_CODE_TO_NAME[langCode] || langCode) : "";
-    const scriptHint = langCode ? (LANG_CODE_TO_SCRIPT_HINT[langCode] || "") : "";
+  const situation = [
+    `LANGUAGE: Answer only in ${lang.name} (${lang.code}).${lang.script ? ` Write in ${lang.script}.` : ""}`,
+    state ? `The person is in ${state.name}.` : "The person has not said which state they are in.",
+    profile ? stateContext(profile) : state ? `No state reference is loaded for ${state.name}; rely on nationwide law and say state details should be checked with local legal aid.` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
-    const historyContext = history.length > 0
-      ? `Previous conversation:\n${history
-          .map((h, i) => `[${i + 1}] User: ${h.user}\nDeclaro: ${h.assistant}`)
-          .join("\n\n")}`
-      : "";
-
-    const userMessage = [
-      isFirstMessage ? "This is the first message in this conversation." : "This is a follow-up message.",
-      languageName
-        ? `LANGUAGE INSTRUCTION: The user is speaking ${languageName} (language code: ${langCode}). You MUST respond entirely in ${languageName}. ${scriptHint} Do not use any other language or script.`
-        : "",
-      location ? `User location: ${location}.` : "User location: unknown.",
-      emergencyType ? `EMERGENCY detected: ${emergencyType}. Respond with urgency and care.` : "",
-      historyContext,
-      `User said:\n${text}`,
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-
+  try {
     const anthropic = new Anthropic({ apiKey });
     const msg = await anthropic.messages.create({
-      model: "claude-haiku-5-5",
-      // Haiku 5.5 thinks by default and thinking counts toward max_tokens:
-      // at 800 with default effort every reply was cut off mid-sentence.
-      // Low effort skips thinking on these short replies (~3.5x faster).
+      model: MODEL,
+      // Haiku 5.5 thinks by default and thinking counts toward max_tokens; low
+      // effort keeps short spoken answers fast and leaves plenty of room.
       max_tokens: 4000,
       output_config: { effort: "low" },
-      system: SYSTEM_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: [{ type: "text", text: userMessage }],
-        },
+      system: [
+        { type: "text", text: `${SYSTEM_PROMPT}\n\n${FEDERAL_BASELINE}`, cache_control: { type: "ephemeral" } },
+        { type: "text", text: situation },
       ],
+      messages,
     });
 
-    const raw = msg.content
-      .map((c) => (c.type === "text" ? c.text : ""))
-      .join("")
-      .trim() || "";
+    const raw = msg.content.map((c) => (c.type === "text" ? c.text : "")).join("").trim();
+    if (msg.stop_reason === "refusal" || !raw) return json<LegalResponse>({ ok: false, error: "no_answer" }, { status: 502 });
+    if (msg.stop_reason === "max_tokens") console.warn("[legal] answer hit max_tokens");
 
-    if (msg.stop_reason === "refusal" || !raw) {
-      return NextResponse.json<LegalResponse>(
-        { ok: false, error: "Legal reasoning returned no answer. Please try rephrasing." },
-        { status: 502 },
-      );
-    }
-    if (msg.stop_reason === "max_tokens") {
-      console.warn("[api/legal] reply hit max_tokens and may be truncated");
-    }
+    const meta = parseMeta(raw);
+    const emergency = meta.emergency !== "none" ? meta.emergency : keywordEmergency(text);
+    const answer = cleanForSpeech(meta.body);
 
-    const { clean: parsed, confidence } = parseConfidence(raw);
-    const clean = sanitizeAssistantText(parsed);
+    after(() => countQuestion({ state: state?.code, language: lang.code, topic: meta.topic, viaVoice, firstInConversation: history.length === 0 }));
 
-    return NextResponse.json<LegalResponse>({
+    return json<LegalResponse>({
       ok: true,
-      text: clean,
+      text: answer,
+      confidence: meta.confidence,
+      topic: meta.topic,
       emergency,
-      emergencyType,
-      confidence,
+      document: meta.document,
+      resources: helpResources(profile, meta.topic, emergency),
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json<LegalResponse>(
-      { ok: false, error: `Legal reasoning failed: ${message}` },
-      { status: 500 },
-    );
+    // Log the error type only. Never log what the person said.
+    const status = err instanceof Anthropic.APIError ? err.status : undefined;
+    console.error("[legal] model call failed", status ?? (err instanceof Error ? err.name : "unknown"));
+    const busy = status === 429 || status === 529;
+    return json<LegalResponse>({ ok: false, error: busy ? "busy" : "failed" }, { status: busy ? 503 : 500 });
   }
 }

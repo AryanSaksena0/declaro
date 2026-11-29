@@ -1,0 +1,88 @@
+{
+  "code": "WA",
+  "name": "Washington",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.courts.wa.gov/self-help/",
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "$10,000 when the plaintiff is a person; $5,000 for all other plaintiffs (RCW 12.40.010).",
+    "sources": [
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=12.40.010"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.washingtonlawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.washingtonlawhelp.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "14-day written notice to pay rent or vacate for residential tenancies (RCW 59.12.030(3)).",
+    "nonpaymentNoticeDays": 14,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord may not remove or exclude a tenant without a court order (RCW 59.18.290). Tenant may regain possession or end the lease and recover actual damages; prevailing party can recover attorney's fees.",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=59.12.030",
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280",
+      "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.290",
+      "https://www.washingtonlawhelp.org/ar/evictions-about-rent"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://www.courts.wa.gov/self-help/"
+    ]
+  },
+  "work": {
+    "minimumWage": "$17.13/hour (2026); $17.73/hour from 2027-01-01",
+    "localMinimumWages": null,
+    "wageClaimAgency": "Washington Department of Labor & Industries",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.lni.wa.gov/news-events/article/26-17",
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Keep Washington Working law (SB 5497, 2019) limits local and state cooperation with federal immigration enforcement (e.g., no honoring voluntary holds, limits on asking status, limits on sharing nonpublic data).",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Washington issues licenses without requiring proof of lawful status (must show state residency).",
+    "inStateTuitionUndocumented": "yes (HB 1079, 2003; 3 years of Washington residency before diploma/GED and an affidavit; some state financial aid may be available)",
+    "stateFundedHealthCoverageImmigrants": "Certain coverage regardless of status per FindLaw: pregnancy/prenatal, emergency Medicaid, cancer or dialysis treatment, infectious disease testing and treatment; broader state-funded adult coverage not confirmed",
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/washington-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: 14-day notice coexists with some 30-day cases (washingtonlawhelp mentions this without detail); security deposit cap; repair remedies; statewide rent cap (HB 1217, 2025) and right to counsel were not confirmed on a fetched page so rent/right-to-counsel fields are empty; protective order name/court/fee; legal aid hotline number (CLEAR not found on the fetched site); bar referral; DV coalition; local minimum wages (Seattle, SeaTac, etc.); wage claim immigration policy; benefits.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositReturnDays",
+    "tenant.selfHelpEvictionIllegal",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented",
+    "immigration.stateIceCooperation"
+  ]
+}

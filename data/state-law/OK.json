@@ -1,0 +1,85 @@
+{
+  "code": "OK",
+  "name": "Oklahoma",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Assignees cannot file; businesses may appear through representatives since 2024-11-01.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "Landlord may terminate if tenant fails to pay within 5 days after written demand for payment (41 O.S. § 131(B)); a 5-day notice to quit also appears in § 7 for tenancies under 3 months.",
+    "nonpaymentNoticeDays": 5,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "41 O.S. § 123: if a landlord wrongfully removes or excludes a tenant, tenant may recover possession or terminate and recover up to twice the monthly rent or twice actual damages, whichever is greater.",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 45,
+    "repairRemedies": "41 O.S. § 121: for health-affecting problems fixable for no more than one month's rent, tenant may give written notice and after 14 days make the repair and deduct the cost from rent. Tenant may also give notice to end the lease if the problem is not fixed within 14 days (lease ends not less than 30 days after notice).",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os41.pdf",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.ocadvsa.org",
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (2026) for employers with 10+ full-time employees at one location or gross sales over $100,000; $2.00 for others",
+    "localMinimumWages": null,
+    "wageClaimAgency": "Oklahoma Department of Labor",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places OK in the group of eight states with comprehensive anti-immigrant laws that force significant local involvement; its state immigration crime law is blocked by court order.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Not listed among states issuing licenses regardless of status (Wikipedia, Jan 2026).",
+    "inStateTuitionUndocumented": "no - Oklahoma Regents revoked the policy on 2025-09-04 after a federal judge struck the law as applied to students not lawfully present on 2025-08-29.",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://www.yahoo.com/news/articles/court-order-oklahoma-regents-strike-100434998.html"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "SoonerCare",
+    "applyUrl": "https://okdhslive.org",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Not confirmed: court self-help URL, legal aid URL/phone, bar referral, deposit cap (none found in 41 O.S. § 115 text), rent regulation, protective order details, health coverage, wage-claim status policy, Medicaid hearing deadline (SNAP reportedly 90 days per unfetched search results). Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositReturnDays",
+    "tenant.repairRemedies",
+    "work.minimumWage",
+    "immigration.inStateTuitionUndocumented",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

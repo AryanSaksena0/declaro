@@ -1,0 +1,93 @@
+{
+  "code": "NC",
+  "name": "North Carolina",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Small claims limit may be lower in some counties ($5,000-$10,000 per one source).",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.legalaidnc.org/",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.legalaidnc.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Landlord demands payment; if tenant does not pay within 10 days of the demand, the lease is forfeited and landlord may seek possession through court (G.S. 42-3).",
+    "nonpaymentNoticeDays": 10,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "G.S. 42-25.9 gives a tenant removed 'contrary to' Article 2A the right to recover possession or end the lease, plus actual damages (no punitive/treble damages). Page reviewed did not spell out lockout or utility cutoff specifics.",
+    "securityDepositMax": "2 weeks' rent (week-to-week); 1 1/2 months (month-to-month); 2 months (longer terms) (G.S. 42-51)",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.ncleg.gov/EnactedLegislation/Statutes/html/byarticle/chapter_42/article_6.html",
+      "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-3.html",
+      "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-25.9.html",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Domestic violence protective order (G.S. Chapter 50B)",
+    "whereToFile": "District court division of the General Court of Justice (a magistrate can accept emergency filings when the clerk's office is closed)",
+    "filingFee": "free (no court costs or attorney fees for filing, issuance, registration or service)",
+    "dvCoalitionUrl": "https://www.nccadv.org",
+    "sources": [
+      "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_50B/GS_50B-2.html"
+    ]
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (2026)",
+    "localMinimumWages": null,
+    "wageClaimAgency": "NC Department of Labor, Wage and Hour Bureau",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places NC in the group of eight states with comprehensive anti-immigrant laws that require significant local involvement in enforcement. Specific provisions not confirmed on a fetched page.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Not listed among states issuing licenses regardless of status (Wikipedia, Jan 2026).",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": "none found; KFF notes an April 2026 NC Medicaid law limits immigrant eligibility to federally required coverage from 2026-10-01.",
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://www.kff.org/racial-equity-and-health-policy/recent-state-actions-related-to-immigrants-access-to-services-and-immigration-enforcement/"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "Food and Nutrition Services (FNS / SNAP)",
+    "medicaidProgramName": "NC Medicaid",
+    "applyUrl": "https://epass.nc.gov",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Not confirmed: court self-help URL, legal aid phone (legalaidnc.org page did not show it), bar referral, repair remedies, rent regulation/preemption, in-state tuition status (not found), wage-claim status policy, fair hearing deadlines. Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionNotes",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "protectiveOrders.filingFee",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

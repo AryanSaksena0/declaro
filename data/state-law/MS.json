@@ -1,0 +1,69 @@
+{
+  "code": "MS",
+  "name": "Mississippi",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 3500,
+    "smallClaimsNotes": "Per Super Lawyers table; not checked on a Mississippi court site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": []
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "No state minimum wage law; employers covered by the FLSA must pay the federal $7.25/hour",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": []
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. All tenant rules, immigration items and legal aid details unconfirmed (Justia and the legal aid site failed to load).",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "work.minimumWage"
+  ]
+}

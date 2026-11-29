@@ -1,0 +1,96 @@
+{
+  "code": "CO",
+  "name": "Colorado",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.coloradojudicial.gov/self-help",
+    "smallClaimsLimit": 7500,
+    "smallClaimsNotes": "County court small claims; $7,500 excluding interest and costs (C.R.S. \u00a7 13-6-403).",
+    "sources": [
+      "https://codes.findlaw.com/co/title-13-courts-and-court-procedure/co-rev-st-sect-13-6-403/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.coloradolegalservices.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://www.cobar.org",
+    "sources": [
+      "https://www.coloradolegalservices.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "10 days' written notice to pay or give up possession (C.R.S. \u00a7 13-40-104(1)(d)); shorter notices for exempt residential agreements (5 days)",
+    "nonpaymentNoticeDays": 10,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Unlawful to remove or exclude a tenant without court process; includes willful utility shutoffs. Damages tied to greater of 3x monthly rent or $5,000 (C.R.S. \u00a7 38-12-510).",
+    "securityDepositMax": "2 months' rent (C.R.S. \u00a7 38-12-102.5)",
+    "securityDepositReturnDays": 30,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://codes.findlaw.com/co/title-13-courts-and-court-procedure/co-rev-st-sect-13-40-104/",
+      "https://codes.findlaw.com/co/title-38-property-real-and-personal/co-rev-st-sect-38-12-102-5/",
+      "https://codes.findlaw.com/co/title-38-property-real-and-personal/co-rev-st-sect-38-12-103/",
+      "https://codes.findlaw.com/co/title-38-property-real-and-personal/co-rev-st-sect-38-12-510/"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Protection order (restraining order; Colorado Judicial Branch)",
+    "whereToFile": "Any county where the incident occurred or where a party lives or works",
+    "filingFee": "free for domestic violence, sexual assault and stalking cases",
+    "dvCoalitionUrl": "https://www.cocadv.org",
+    "sources": [
+      "https://www.coloradojudicial.gov/self-help/getting-protection-order"
+    ]
+  },
+  "work": {
+    "minimumWage": "$15.16/hour (US DOL page)",
+    "wageClaimAgency": "Colorado Dept. of Labor and Employment, Division of Labor Standards and Statistics",
+    "wageClaimUrl": "https://cdle.colorado.gov/dlss",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "State law (HB 19-1124, 2019) bars holding people solely on an ICE request.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": "Colorado law gives in-state tuition to qualifying undocumented students; US DOJ has sued Colorado over it (pending as of fall 2026).",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://cbsaustin.com/news/nation-world/trump-doj-targets-in-state-tuition-for-undocumented-students-in-25-state-legal-fight-justice-department-campus-reform-illegal-immigrant-hawaii-arkansas-utah-washington-dc-esteban-elizondo-college-education"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "SNAP (Food Assistance)",
+    "medicaidProgramName": "Health First Colorado",
+    "applyUrl": "https://peak.my.site.com/peak",
+    "sources": [
+      "https://peak.my.site.com/peak"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Deposit return: 1 month, or up to 60 days if lease says so (C.R.S. \u00a7 38-12-103). License program name not confirmed. Legal-aid phone not confirmed (303-837-1313 appears on the site but is not labeled statewide). Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "protectiveOrders.filingFee",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": []
+}

@@ -1,0 +1,74 @@
+{
+  "code": "MT",
+  "name": "Montana",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 7000,
+    "smallClaimsNotes": "Per Super Lawyers table; not checked on the Montana courts site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "Landlord may terminate if tenant fails to pay within 3 days after written notice of nonpayment and intent to terminate (MCA \u00a7 70-24-422(2)).",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://mca.legmt.gov/bills/mca/title_0700/chapter_0240/part_0040/section_0220/0700-0240-0040-0220.html",
+      "https://mca.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0020/0700-0250-0020-0020.html"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$10.85/hour (2026) for businesses over $110,000 gross annual sales; $4.00/hour for non-FLSA businesses at or under $110,000; adjusts annually by formula",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": []
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. Deposit: within 30 days after tenancy ends the landlord must give an itemized list with any balance; the full deposit is due within 10 days if there is no damage, cleaning, unpaid rent or utilities (MCA \u00a7 70-25-202). Deposit cap not confirmed.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage"
+  ]
+}

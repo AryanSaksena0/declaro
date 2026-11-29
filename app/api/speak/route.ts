@@ -1,66 +1,41 @@
-import { NextResponse } from "next/server";
 import OpenAI from "openai";
+import { guard, json, NO_STORE_HEADERS } from "@/app/lib/server/guard";
 
 export const runtime = "nodejs";
 
-type SpeakRequest = {
-  text?: string;
-  language?: string | null;
-};
+// tts-1 accepts up to 4096 characters. Declaro's answers are a few sentences.
+const MAX_CHARS = 4096;
 
-type SpeakError = { ok: false; error: string };
-
+/**
+ * Text to speech for Declaro's own answer (not the person's words). The audio is
+ * returned straight to the browser and never stored.
+ */
 export async function POST(req: Request) {
+  const blocked = guard(req, { route: "speak", perMinute: 30, maxBytes: 20_000 });
+  if (blocked) return blocked;
+
   const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json<SpeakError>(
-      { ok: false, error: "Server is missing OPENAI_API_KEY." },
-      { status: 500 },
-    );
+  if (!apiKey) return json({ ok: false, error: "not_configured" }, { status: 500 });
+
+  let text = "";
+  try {
+    const body = (await req.json()) as { text?: unknown };
+    text = typeof body.text === "string" ? body.text.trim().slice(0, MAX_CHARS) : "";
+  } catch {
+    return json({ ok: false, error: "bad_request" }, { status: 400 });
   }
+  if (!text) return json({ ok: false, error: "empty" }, { status: 400 });
 
   try {
-    const body = (await req.json()) as SpeakRequest;
-    const text = typeof body.text === "string" ? body.text.trim() : "";
-    const language =
-      typeof body.language === "string" ? body.language.trim() : "";
-    // We accept `language` from the client, but we intentionally do not
-    // prepend any language prefix to the spoken TTS input.
-    void language;
-
-    if (!text) {
-      return NextResponse.json<SpeakError>(
-        { ok: false, error: "Missing 'text'." },
-        { status: 400 },
-      );
-    }
-
     const openai = new OpenAI({ apiKey });
-    // IMPORTANT: Speak only the legal guidance text.
-    // Do not prepend any "Language: ..." or other prefixes to the TTS input.
-    const input = text;
-
-    const audio = await openai.audio.speech.create({
-      model: "tts-1",
-      voice: "nova",
-      input,
-      response_format: "mp3",
-    });
-
-    const bytes = await audio.arrayBuffer();
-    return new Response(bytes, {
+    const audio = await openai.audio.speech.create({ model: "tts-1", voice: "nova", input: text, response_format: "mp3" });
+    return new Response(await audio.arrayBuffer(), {
       status: 200,
-      headers: {
-        "Content-Type": "audio/mpeg",
-        "Cache-Control": "no-store",
-      },
+      headers: { "Content-Type": "audio/mpeg", ...NO_STORE_HEADERS },
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json<SpeakError>(
-      { ok: false, error: `TTS failed: ${message}` },
-      { status: 500 },
-    );
+    const status = err instanceof OpenAI.APIError ? err.status : undefined;
+    console.error("[speak] failed", status ?? (err instanceof Error ? err.name : "unknown"));
+    return json({ ok: false, error: status === 429 ? "busy" : "failed" }, { status: status === 429 ? 503 : 500 });
   }
 }
-

@@ -1,0 +1,79 @@
+{
+  "code": "NE",
+  "name": "Nebraska",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": "Not set: Super Lawyers table says $7,500 but another source said $3,600. Verify on the court site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://legalaidofnebraska.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://legalaidofnebraska.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Landlord may end the rental agreement if rent is unpaid 7 calendar days after written notice of nonpayment and intent to terminate (Neb. Rev. Stat. \u00a7 76-1431(2)).",
+    "nonpaymentNoticeDays": 7,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": "1 month's rent; pet deposit up to 1/4 of a month's rent (Neb. Rev. Stat. \u00a7 76-1416).",
+    "securityDepositReturnDays": 14,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=76-1431.0",
+      "https://nebraskalegislature.gov/laws/statutes.php?statute=76-1416"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$15.00/hour (2026); applies to employers of 4 or more",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": "no: on June 3, 2026 a federal judge ruled Nebraska's 2006 in-state tuition law preempted and barred its enforcement (appeal efforts by intervenors were reported).",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://nebraskapublicmedia.org/en/news/news-articles/federal-judge-strikes-down-decades-old-nebraska-law-allowing-undocumented-students-to-access-in-state-tuition/"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. Legal Aid of Nebraska's AccessLine number was not shown on the pages fetched (office line (402) 348-1069 is administrative, not intake).",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage",
+    "immigration.inStateTuitionUndocumented"
+  ]
+}

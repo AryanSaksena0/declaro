@@ -1,0 +1,75 @@
+{
+  "code": "NV",
+  "name": "Nevada",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Per Super Lawyers table; not checked on a Nevada court site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "NRS 118A.390: landlord may not unlawfully remove or lock out a tenant or willfully interrupt essential services; tenant can get actual damages plus up to $2,500 set by the court.",
+    "securityDepositMax": "3 months' periodic rent, including last month's rent (NRS 118A.242).",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": "Repair-and-deduct (NRS 118A.360): after written notice, if landlord does not use best efforts to fix within 14 days, tenant may have the work done and deduct the reasonable cost, if it costs less than the greater of $100 or one month's rent.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.leg.state.nv.us/Nrs/NRS-118A.html"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$12.00/hour (2026)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": []
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. Nonpayment notice period not confirmed (2025 law AB 340 revised summary eviction for actions accruing on or after Oct 1, 2025).",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.repairRemedies",
+    "work.minimumWage"
+  ]
+}

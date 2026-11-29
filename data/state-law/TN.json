@@ -1,0 +1,78 @@
+{
+  "code": "TN",
+  "name": "Tennessee",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.help4tn.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.tals.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "14-day notice to pay before an eviction suit (per a secondary source); which counties the Uniform Residential Landlord and Tenant Act covers was not confirmed.",
+    "nonpaymentNoticeDays": 14,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "A secondary source says self-help eviction is illegal in Tennessee.",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.tenantcloud.com/laws/eviction-laws-tennessee"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "No state minimum wage; federal $7.25/hour applies to covered employers",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "City and county jails must report people who may be violating federal immigration law to ICE; if status cannot be verified within three days, they must contact federal officials. Some local governments take part in 287(g).",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Proof of citizenship or legal residency required.",
+    "inStateTuitionUndocumented": "no (out-of-state tuition, no state-funded aid; DACA also excluded)",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/tennessee-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: small claims limit, court self-help URL, protective order name/court/fee, security deposit rules, repair remedies, rent control, bar referral, DV coalition, wage claim agency, benefits details, statewide legal aid phone (844-HELP4TN is a senior-only helpline for age 60+). The 14-day notice comes from a secondary source (TenantCloud), not the statute. Tennessee tenant law differs by county (URLTA applies only in some counties); not confirmed.",
+  "verifiedFields": [
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented",
+    "immigration.stateIceCooperation"
+  ]
+}

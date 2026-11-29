@@ -1,0 +1,75 @@
+{
+  "code": "MI",
+  "name": "Michigan",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": "Not set: Super Lawyers table says $7,000 but another source said $6,500. Verify on the Michigan courts site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "7-day written demand for possession for nonpayment (MCL 600.5714(1)(a)).",
+    "nonpaymentNoticeDays": 7,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "MCL 600.2918: owner may not use force, change locks without giving new keys, remove doors/windows/property, or cut essential services as constructive eviction. Tenant can recover actual damages or $200 (whichever is greater) per occurrence; forcible ejection is 3x damages or $200.",
+    "securityDepositMax": "1.5 months' rent (MCL 554.602).",
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-5714",
+      "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2918",
+      "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-602"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$13.73/hour (2026); scheduled to rise to $15.00 on 2027-01-01",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": []
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. Deposit return deadline and small claims limit not confirmed.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "work.minimumWage"
+  ]
+}

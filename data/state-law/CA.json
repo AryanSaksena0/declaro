@@ -1,0 +1,104 @@
+{
+  "code": "CA",
+  "name": "California",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://selfhelp.courts.ca.gov",
+    "smallClaimsLimit": 12500,
+    "smallClaimsNotes": "Individuals up to $12,500; suing as a business up to $6,250.",
+    "sources": [
+      "https://selfhelp.courts.ca.gov/small-claims"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.lawhelpca.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://www.calbar.ca.gov/Public/Need-Legal-Help/Lawyer-Referral-Service",
+    "sources": [
+      "https://www.lawhelpca.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "3 days' written notice to pay, excluding Saturdays, Sundays and judicial holidays (Code Civ. Proc. \u00a7 1161(2))",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord cannot cut utilities or lock the tenant out (Civ. Code \u00a7 789.3); penalty up to $100 per day plus minimum $250 per cause of action.",
+    "securityDepositMax": "1 month's rent (limited exceptions, Civ. Code \u00a7 1950.5)",
+    "securityDepositReturnDays": 21,
+    "rightToCounselEviction": [
+      "San Francisco"
+    ],
+    "sources": [
+      "https://codes.findlaw.com/ca/code-of-civil-procedure/ccp-sect-1161/",
+      "https://codes.findlaw.com/ca/civil-code/civ-sect-1950-5/",
+      "https://codes.findlaw.com/ca/civil-code/civ-sect-789-3/"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Domestic violence restraining order (DVRO)",
+    "whereToFile": null,
+    "filingFee": "free (no court fee)",
+    "dvCoalitionUrl": "https://cpedv.org",
+    "sources": [
+      "https://selfhelp.courts.ca.gov/DV-restraining-order"
+    ]
+  },
+  "work": {
+    "minimumWage": "$16.90/hour (US DOL page); adjusted annually by formula",
+    "wageClaimAgency": "California Labor Commissioner (DLSE)",
+    "wageClaimUrl": "https://www.dir.ca.gov/dlse/",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "State law limits state and local help with ICE (California Values Act, SB 54, 2017); a court held it does not apply to charter cities.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "AB 60 driver license program.",
+    "inStateTuitionUndocumented": "California law gives in-state tuition to qualifying undocumented students; US DOJ has sued California over it (pending as of fall 2026).",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://cbsaustin.com/news/nation-world/trump-doj-targets-in-state-tuition-for-undocumented-students-in-25-state-legal-fight-justice-department-campus-reform-illegal-immigrant-hawaii-arkansas-utah-washington-dc-esteban-elizondo-college-education"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "CalFresh",
+    "medicaidProgramName": "Medi-Cal",
+    "applyUrl": "https://benefitscal.com",
+    "sources": [
+      "https://benefitscal.com"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [
+    {
+      "place": "San Francisco",
+      "note": "Tenants facing eviction have a right to city-funded legal representation under Prop F (2018).",
+      "source": "https://www.sf.gov/information--sec-379-evictions"
+    }
+  ],
+  "notes": "DVRO filing court not confirmed (null; page says ask your court self-help center). Medi-Cal and local rent/wage details not verified. San Francisco right to counsel came from a search excerpt. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.name",
+    "protectiveOrders.filingFee",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": [
+    "tenant.rightToCounselEviction"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "code": "IL",
+  "name": "Illinois",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": []
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$15.00/hour (employers with 4+ employees)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Per Wikipedia: 2017 law (TRUST Act) bars state and local police from arresting people solely due to immigration status or federal detainers; sheriffs' groups say it does not prevent all cooperation.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Wikipedia (Jan 2026) lists Illinois as issuing licenses/permits to undocumented immigrants (Temporary Visitor Driver's License, name not confirmed on page).",
+    "inStateTuitionUndocumented": "yes (HB 60: 3 years at an Illinois high school, graduate, and sign an affidavit about applying for permanent residency when able), per Wikipedia citing a 2017 source; current status not confirmed",
+    "stateFundedHealthCoverageImmigrants": "Health Benefits for Immigrant Adults (ages 42-64) closed July 1, 2025. Immigrant Seniors (65+) continues for existing enrollees; new applications are not being approved. Emergency Medical for Noncitizens covers time-limited emergency services. HFS phone 1-877-805-5312.",
+    "sources": [
+      "https://hfs.illinois.gov/medicalclients/healthbenefitsforimmigrants/healthbenefitsforimmigrantadults.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a page fetched this session are kept; everything else is null. Many official sites and Nolo/Justia blocked automated fetches. Statewide legal aid phone, wage-claim-regardless-of-status, local rent control, fair hearing deadlines and benefit program names were not confirmed unless listed in verifiedFields. IL: tenant notice, deposit, small claims, protective order, local wages (Chicago/Cook) not confirmed. Federal changes may end Medicaid eligibility for many noncitizens from 2026-10-01 per an HFS notice seen in search results.",
+  "verifiedFields": [
+    "work.minimumWage",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented",
+    "immigration.stateFundedHealthCoverageImmigrants"
+  ]
+}

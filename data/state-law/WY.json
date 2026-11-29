@@ -1,0 +1,82 @@
+{
+  "code": "WY",
+  "name": "Wyoming",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": "877-432-9955",
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.wyocourts.gov/legal-help-by-topic/evictions/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Landlord can start eviction 3 days after rent is due; the first notice is usually a 3-day (72-hour) Notice to Quit.",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord cannot lock the tenant out after the notice; must go to court first, and only the Sheriff can physically remove a tenant.",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.wyocourts.gov/legal-help-by-topic/evictions/"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Domestic violence order of protection (ex parte temporary order, then final order after hearing)",
+    "whereToFile": "Circuit Court (clerk's office)",
+    "filingFee": "free (no cost to file or to serve the paperwork)",
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://www.wyocourts.gov/legal-help-by-topic/domestic-violence/"
+    ]
+  },
+  "work": {
+    "minimumWage": "Federal $7.25/hour applies to covered employers; state minimum is $5.15/hour",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "No Wyoming sanctuary rules described; source page says local police may work with federal agencies on certain immigration matters.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Not on the January 2026 list of states issuing licenses to undocumented immigrants; applicants must show proof of legal presence.",
+    "inStateTuitionUndocumented": "no state policy; individual schools decide (per FindLaw)",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/wyoming-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: small claims limit, court self-help URL, legal aid website, bar referral, security deposit rules, repair remedies, rent control, DV coalition URL, wage claim agency, benefits. The 877-432-9955 statewide legal aid line (weekdays 9-4) is from the Wyoming courts eviction page.",
+  "verifiedFields": [
+    "legalHelp.statewideLegalAidPhone",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "protectiveOrders.filingFee",
+    "work.minimumWage",
+    "immigration.inStateTuitionUndocumented"
+  ]
+}

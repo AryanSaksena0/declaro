@@ -1,0 +1,83 @@
+{
+  "code": "KS",
+  "name": "Kansas",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.kansaslegalservices.org/",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.kansaslegalservices.org/node/1934/security-deposits"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "3-day written notice that rent is past due; paying within the 3 days clears the default and the landlord cannot evict for it.",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord needs the tenant's agreement or a court order; shutting off utilities or changing locks is prohibited. Tenant may sue for 1.5 months' rent or actual damages, whichever is greater.",
+    "securityDepositMax": "1 month's rent unfurnished; 1.5 months' rent furnished",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": "Send a written repair list. If not fixed, tenant may end the lease with 30 days' written notice (landlord has 14 days to start repairs) or sue. Kansas Legal Services advises not to withhold rent.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.kansaslegalservices.org/node/1934/security-deposits"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Per Wikipedia: Kansas has banned sanctuary cities.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Kansas is not on the Wikipedia list of states issuing licenses regardless of status.",
+    "inStateTuitionUndocumented": "yes (HB 2145: 3 years at a Kansas high school, graduate or Kansas GED, affidavit to seek legal residency), per Wikipedia citing a 2017 source; current status not confirmed",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a page fetched this session are kept; everything else is null. Many official sites and Nolo/Justia blocked automated fetches. Statewide legal aid phone, wage-claim-regardless-of-status, local rent control, fair hearing deadlines and benefit program names were not confirmed unless listed in verifiedFields. KS: deposit return is 30 days after move-out with forwarding address; wrongful withholding can cost 1.5x the amount (Kansas Legal Services). Small claims limit and protective order not confirmed.",
+  "verifiedFields": [
+    "legalHelp.statewideLegalAidUrl",
+    "tenant.nonpaymentNotice",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.repairRemedies",
+    "work.minimumWage",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented"
+  ]
+}

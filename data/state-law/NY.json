@@ -1,0 +1,104 @@
+{
+  "code": "NY",
+  "name": "New York",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "$10,000 in NYC and district/city courts per one source; other courts lower (up to $3,000 in town and village courts per one source, $5,000 in other city courts per another). Which court hears it matters.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "Written rent demand giving at least 14 days to pay or leave (RPAPL § 711(2)).",
+    "nonpaymentNoticeDays": 14,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "RPAPL § 768: evicting a lawful occupant without a court order (force, cutting essential services, removing the door, changing locks without giving a key) is a class A misdemeanor plus a civil penalty of $1,000 to $10,000 per violation; owner must restore the occupant.",
+    "securityDepositMax": "1 month's rent (GOL § 7-108); excludes some rent-regulated and seasonal units",
+    "securityDepositReturnDays": 14,
+    "repairRemedies": null,
+    "rentRegulation": "Rent-regulated units exist (GOL § 7-108 references NYC rent laws) and RPAPL § 711 refers to a state 'good cause eviction' law and a local rent standard. Details not confirmed.",
+    "rightToCounselEviction": [
+      "New York City",
+      "Westchester County"
+    ],
+    "sources": [
+      "https://www.nysenate.gov/legislation/laws/RPA/711",
+      "https://www.nysenate.gov/legislation/laws/RPA/768",
+      "https://www.nysenate.gov/legislation/laws/GOB/7-108",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": "Family Court or criminal court (concurrent jurisdiction for family offenses, Family Court Act § 812)",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.nyscadv.org",
+    "sources": [
+      "https://www.nysenate.gov/legislation/laws/FCT/812"
+    ]
+  },
+  "work": {
+    "minimumWage": "$17.00/hour in NYC, Nassau, Suffolk and Westchester; $16.00/hour elsewhere (2026). No inflation increase on 2027-01-01 (off-ramp met); governor has proposed $17.60 / $16.55 from 2027-03-01 if the Legislature approves.",
+    "localMinimumWages": "No separate city rates found; state rates are regional (NYC/Long Island/Westchester higher).",
+    "wageClaimAgency": "NY State Department of Labor, Division of Labor Standards",
+    "wageClaimUrl": "https://dol.ny.gov/what-expect-labor-standards-wage-claim-investigation",
+    "workersRegardlessOfStatus": "Yes. NYSDOL page states immigration status does not impact the right to file a complaint.",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state",
+      "https://governor.ny.gov/new-york-state-minimum-wage-2027",
+      "https://dol.ny.gov/what-expect-labor-standards-wage-claim-investigation"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places NY in the group with meaningful but more limited protections against local involvement in enforcement. Specific laws not confirmed.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Driver's License Access and Privacy Act ('Green Light' law), signed June 2019 (Wikipedia).",
+    "inStateTuitionUndocumented": "yes (per Wikipedia, 2017-era data: 2+ years at NY high school, graduation/GED). Current status not confirmed.",
+    "stateFundedHealthCoverageImmigrants": "KFF: NY must cover lawfully present immigrants under a court ruling and plans state funds for those losing federal coverage; coverage regardless of status not confirmed.",
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States",
+      "https://www.kff.org/racial-equity-and-health-policy/recent-state-actions-related-to-immigrants-access-to-services-and-immigration-enforcement/"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "NY Medicaid / NY State of Health",
+    "applyUrl": "https://mybenefits.ny.gov",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [
+    {
+      "place": "New York City / Westchester County",
+      "note": "Tenant right to counsel in eviction cases (NCCRC list, Oct 2026).",
+      "source": "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    }
+  ],
+  "notes": "Not confirmed: court self-help URL, legal aid phone, bar referral, repair remedies, protective order name and fee, fair hearing deadline (commonly 60 days per unfetched sources), health coverage regardless of status. Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.rightToCounselEviction",
+    "protectiveOrders.whereToFile",
+    "work.minimumWage",
+    "work.wageClaimAgency",
+    "work.workersRegardlessOfStatus",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

@@ -1,56 +1,51 @@
-import { NextResponse } from "next/server";
 import OpenAI from "openai";
+import { guard, json } from "@/app/lib/server/guard";
+import { TRANSCRIBE_HINT_CODES } from "@/app/lib/languages";
 
 export const runtime = "nodejs";
 
-type TranscribeResponse =
-  | { ok: true; text: string; language: string | null }
-  | { ok: false; error: string };
+const MAX_AUDIO_BYTES = 8 * 1024 * 1024; // ~10+ minutes of compressed speech
 
+type TranscribeResponse = { ok: true; text: string } | { ok: false; error: string };
+
+/**
+ * Speech to text. The audio is streamed to OpenAI's transcription endpoint and
+ * then dropped: Declaro never writes it to disk or logs it, and OpenAI does not
+ * retain audio sent to this endpoint for abuse monitoring.
+ */
 export async function POST(req: Request) {
-  if (!process.env.OPENAI_API_KEY) {
-    return NextResponse.json(
-      { error: "Server is missing OPENAI_API_KEY" },
-      { status: 500 },
-    );
+  const blocked = guard(req, { route: "transcribe", perMinute: 20, maxBytes: MAX_AUDIO_BYTES + 64 * 1024 });
+  if (blocked) return blocked;
+
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) return json<TranscribeResponse>({ ok: false, error: "not_configured" }, { status: 500 });
+
+  let audio: FormDataEntryValue | null;
+  let language = "";
+  try {
+    const form = await req.formData();
+    audio = form.get("audio");
+    language = String(form.get("language") ?? "");
+  } catch {
+    return json<TranscribeResponse>({ ok: false, error: "bad_request" }, { status: 400 });
   }
+  if (!(audio instanceof File) || audio.size === 0) return json<TranscribeResponse>({ ok: false, error: "no_audio" }, { status: 400 });
+  if (audio.size > MAX_AUDIO_BYTES) return json<TranscribeResponse>({ ok: false, error: "too_large" }, { status: 413 });
 
   try {
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json<TranscribeResponse>(
-        { ok: false, error: "Server is missing OPENAI_API_KEY." },
-        { status: 500 },
-      );
-    }
-
-    const form = await req.formData();
-    const audio = form.get("audio");
-    if (!(audio instanceof File)) {
-      return NextResponse.json<TranscribeResponse>(
-        { ok: false, error: "Missing audio file field 'audio'." },
-        { status: 400 },
-      );
-    }
-
     const openai = new OpenAI({ apiKey });
     const result = await openai.audio.transcriptions.create({
       file: audio,
       model: "whisper-1",
-      response_format: "verbose_json",
+      // The person picked their language; telling the model avoids mix-ups
+      // between similar languages. Unsupported codes fall back to detection.
+      ...(TRANSCRIBE_HINT_CODES.has(language) && language !== "yue" ? { language } : {}),
     });
-
-    const text = (result as unknown as { text?: string }).text ?? "";
-    const language =
-      (result as unknown as { language?: string | null }).language ?? null;
-
-    return NextResponse.json<TranscribeResponse>({ ok: true, text, language });
+    return json<TranscribeResponse>({ ok: true, text: (result.text ?? "").trim() });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json<TranscribeResponse>(
-      { ok: false, error: `Transcription failed: ${message}` },
-      { status: 500 },
-    );
+    const status = err instanceof OpenAI.APIError ? err.status : undefined;
+    console.error("[transcribe] failed", status ?? (err instanceof Error ? err.name : "unknown"));
+    const busy = status === 429;
+    return json<TranscribeResponse>({ ok: false, error: busy ? "busy" : "failed" }, { status: busy ? 503 : 500 });
   }
 }
-

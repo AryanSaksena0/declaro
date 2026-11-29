@@ -1,0 +1,82 @@
+{
+  "code": "IA",
+  "name": "Iowa",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.iowacourts.gov/",
+    "smallClaimsLimit": 6500,
+    "smallClaimsNotes": "Small claims are civil money cases with damages of $6,500 or less.",
+    "sources": [
+      "https://www.iowacourts.gov/for-the-public/representing-yourself/small-claims/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "Written, dated notice giving 3 days to pay or the lease ends; if the tenant pays, the lease continues.",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlords cannot cut off utilities, change locks, or raise rent to force tenants to leave (People's Law Library). Penalties not confirmed.",
+    "securityDepositMax": "2 months' rent",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": "Landlord must make repairs so the home stays safe to live in and maintain supplied utilities/appliances. Tenant repair-and-deduct/withholding rules not confirmed.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.peopleslawiowa.org/index.php/research-topics/landlordtenant-law/introduction/landlord-rights-duties-and-remedies"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Per Wikipedia: Iowa has banned sanctuary cities.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Iowa is not on the Wikipedia list of states issuing licenses regardless of status.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a page fetched this session are kept; everything else is null. Many official sites and Nolo/Justia blocked automated fetches. Statewide legal aid phone, wage-claim-regardless-of-status, local rent control, fair hearing deadlines and benefit program names were not confirmed unless listed in verifiedFields. IA: protective order, tuition, legal aid org URL not confirmed.",
+  "verifiedFields": [
+    "courts.selfHelpUrl",
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

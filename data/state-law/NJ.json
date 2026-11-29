@@ -1,0 +1,101 @@
+{
+  "code": "NJ",
+  "name": "New Jersey",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.njcourts.gov/self-help",
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "Small Claims Section of the Special Civil Part; claims over the limit must be reduced (excess is lost). Security deposit claims up to $5,000 go to Small Claims, larger ones to the Special Civil Part (njcourts.gov).",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html",
+      "https://www.njcourts.gov/self-help/landlord-tenant"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.lsnjlaw.org/",
+    "statewideLegalAidPhone": "1-888-576-5529 (1-888-LSNJ-LAW)",
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.lsnjlaw.org/",
+      "https://www.njcourts.gov/self-help/landlord-tenant"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "No pre-suit notice for nonpayment is listed on the NJ Courts page; it says written notice is generally required for reasons OTHER than unpaid rent. Landlord must file a suit and win a judgment before eviction.",
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Only a Special Civil Part officer can carry out an eviction, after a judgment and warrant of removal. Changing locks, padlocking, or shutting off gas/water/electric to force a tenant out is illegal; a locked-out tenant can sue for re-entry and damages.",
+    "securityDepositMax": "1 1/2 months' rent",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [
+      "Newark",
+      "Jersey City"
+    ],
+    "sources": [
+      "https://www.njcourts.gov/self-help/landlord-tenant",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.njcedv.org",
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$15.92/hour in 2026 ($15.23 for employers with fewer than 6 employees and for seasonal employees)",
+    "localMinimumWages": null,
+    "wageClaimAgency": "NJ Department of Labor and Workforce Development, Division of Wage and Hour Compliance",
+    "wageClaimUrl": "https://www.nj.gov/labor/myworkrights/our-commitment/",
+    "workersRegardlessOfStatus": "Yes. NJDOL says it offers free services to all people regardless of immigration status.",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state",
+      "https://www.nj.gov/labor/myworkrights/our-commitment/"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places NJ in its broad sanctuary-protections group and says a 2026 state statute replaced the Attorney General's Immigrant Trust Directive. Details of the statute not confirmed.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Listed as issuing licenses regardless of status (Wikipedia, data as of Jan 2026); program name not confirmed.",
+    "inStateTuitionUndocumented": "yes (per Wikipedia, 2017-era data: S2479 - 3+ years at NJ high school and graduation). Current status under federal challenge not confirmed.",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "NJ FamilyCare",
+    "applyUrl": "https://www.njhelps.org",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [
+    {
+      "place": "Newark and Jersey City",
+      "note": "Both have a tenant right to counsel in eviction cases (NCCRC list, Oct 2026).",
+      "source": "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    }
+  ],
+  "notes": "Not confirmed: state bar referral URL, repair remedies, rent regulation, protective order details, health coverage, fair hearing deadlines, local minimum wages. Per search results (not fetched pages): NJ minimum wage scheduled to rise to $16.48 on 2027-01-01 per NJDOL notice; NJ FamilyCare medicaid fair hearing reportedly 20 days (HealthCare.gov appeals sheet). Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "courts.selfHelpUrl",
+    "legalHelp.statewideLegalAidPhone",
+    "legalHelp.statewideLegalAidUrl",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.rightToCounselEviction",
+    "work.minimumWage",
+    "work.workersRegardlessOfStatus",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "code": "SC",
+  "name": "South Carolina",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.sccourts.org/selfhelp/",
+    "smallClaimsLimit": 7500,
+    "smallClaimsNotes": "Magistrate court civil limit $7,500 (S.C. Code \u00a7 22-3-10); the limit does not apply to counterclaims in landlord-tenant cases.",
+    "sources": [
+      "https://www.scstatehouse.gov/code/t22c003.php",
+      "https://www.sccourts.org/selfhelp/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.sclegal.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.sclegal.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Written notice of nonpayment; landlord may end the rental if rent is not paid within 5 days of the due date (S.C. Code \u00a7 27-40-710(B)). A lease clause can serve as the notice.",
+    "nonpaymentNoticeDays": 5,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Lockouts and cutting essential services are unlawful (\u00a7 27-40-660). Tenant may recover possession or end the lease and recover the greater of 3 months' rent or twice actual damages, plus attorney's fees.",
+    "securityDepositMax": "No dollar cap in \u00a7 27-40-410",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": "For material landlord noncompliance, tenant gives written notice; lease ends 14+ days after receipt if not fixed; tenant may also seek damages and an injunction (\u00a7 27-40-610). If essential services are not provided, tenant may buy them and deduct the cost (\u00a7 27-40-630). Tenant may NOT make repairs and deduct. \u00a7 27-40-610 does not authorize withholding rent.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.scstatehouse.gov/code/t27c040.php"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Order of Protection",
+    "whereToFile": "Family Court (per SC court self-help page)",
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://www.sccourts.org/selfhelp/"
+    ]
+  },
+  "work": {
+    "minimumWage": "No state minimum wage; federal $7.25/hour applies to covered employers",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Some SC cities and counties take part in ICE's 287(g) program; no statewide limit on ICE cooperation was described on the source page.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Not on the January 2026 list of states issuing licenses to undocumented immigrants; FindLaw says undocumented immigrants cannot get a license.",
+    "inStateTuitionUndocumented": "no (no in-state tuition, state aid or scholarships; DACA recipients also excluded)",
+    "stateFundedHealthCoverageImmigrants": "none found; undocumented people are not eligible for Medicaid except emergency Medicaid/emergency care",
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/south-carolina-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Not confirmed on a fetched page: legal aid statewide phone (888-346-5592 appears only in a banner for abuse victims, not labeled as general intake), bar referral, protective order fee, DV coalition URL, wage claim agency, rent control, right to counsel (left empty), benefits program names/apply URL/fair hearing deadline, 2026 changes to immigration cooperation law.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "courts.selfHelpUrl",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositReturnDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.repairRemedies",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented"
+  ]
+}

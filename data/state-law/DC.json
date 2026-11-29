@@ -1,0 +1,90 @@
+{
+  "code": "DC",
+  "name": "District of Columbia",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.dccourts.gov/services/self-help-center",
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Small Claims and Conciliation Branch; money-only claims up to $10,000 excluding interest, fees and costs (D.C. Code \u00a7 11-1321). Businesses must use a lawyer.",
+    "sources": [
+      "https://code.dccouncil.gov/us/dc/council/code/sections/11-1321"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.lawhelp.org/dc",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://www.dcbar.org",
+    "sources": [
+      "https://www.lawhelp.org/dc/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "At least 10 days' written notice before a housing provider files for possession for nonpayment (not required if unpaid rent is under $600); notice also gives 30 days to pay in full (D.C. Code \u00a7 42-3505.01(a-1))",
+    "nonpaymentNoticeDays": 10,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": "Statute says only a court can order eviction, but a specific lockout/utility rule was not confirmed.",
+    "securityDepositMax": "1 month's rent, collected only once (per LawHelp.org DC)",
+    "securityDepositReturnDays": 45,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://code.dccouncil.gov/us/dc/council/code/sections/42-3505.01",
+      "https://www.lawhelp.org/dc/resource/frequently-asked-questions-about-security-dep"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Civil Protection Order (CPO)",
+    "whereToFile": "DC Superior Court, Domestic Violence Division",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.dccadv.org",
+    "sources": [
+      "https://code.dccouncil.gov/us/dc/council/code/sections/16-1004"
+    ]
+  },
+  "work": {
+    "minimumWage": "$18.40/hour (US DOL page); adjusts every July 1 - check for the 2026-07-01 amount",
+    "wageClaimAgency": "DC Department of Employment Services, Office of Wage-Hour",
+    "wageClaimUrl": "https://does.dc.gov",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "DC is described as a sanctuary jurisdiction (limits local cooperation with ICE); specific law not confirmed from an official page.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": "DC has an in-state tuition law for undocumented students; US DOJ has sued DC over it (pending as of fall 2026); details not confirmed.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://cbsaustin.com/news/nation-world/trump-doj-targets-in-state-tuition-for-undocumented-students-in-25-state-legal-fight-justice-department-campus-reform-illegal-immigrant-hawaii-arkansas-utah-washington-dc-esteban-elizondo-college-education"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "DC Medicaid",
+    "applyUrl": "https://dhs.dc.gov",
+    "sources": [
+      "https://dhs.dc.gov"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Earlier draft said 30-day notice; the statute says 10 days' notice (with 30 days to pay). Deposit rules are from LawHelp.org DC, not the regulation text. Lockout rule, filing fee, phone and ICE statute not confirmed. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": []
+}

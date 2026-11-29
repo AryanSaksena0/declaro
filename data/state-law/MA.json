@@ -1,0 +1,80 @@
+{
+  "code": "MA",
+  "name": "Massachusetts",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 7000,
+    "smallClaimsNotes": "Per Super Lawyers table; not checked on the Massachusetts courts site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": []
+  },
+  "tenant": {
+    "nonpaymentNotice": "14-day written notice to quit for nonpayment; tenant can stop the case by paying all rent, interest and costs by the answer date (G.L. c. 186, \u00a7 11).",
+    "nonpaymentNoticeDays": 14,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord may not withhold essential services or retake the unit without a court process; penalty is a $25-$300 fine and/or up to 6 months in jail, plus tenant damages or 3 months' rent (whichever is greater) and attorney's fees (G.L. c. 186, \u00a7 14).",
+    "securityDepositMax": "First month's rent (G.L. c. 186, \u00a7 15B).",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section11",
+      "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section14",
+      "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$15.00/hour (2026)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Work and Family Mobility Act took effect July 1, 2023; people without legal status can apply, pass written and road tests (per a 2023 news report).",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.nhpr.org/2023-06-30/as-law-takes-effect-many-steps-for-undocumented-immigrants-to-get-massachusetts-drivers-licenses"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. Rent control status not confirmed on a fetched page (a search result said a 2026 rent-cap ballot question was removed by the state high court on June 23, 2026).",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

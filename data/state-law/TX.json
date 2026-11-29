@@ -1,0 +1,83 @@
+{
+  "code": "TX",
+  "name": "Texas",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://texaslawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://texaslawhelp.org/toolkit/i-need-protective-order"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "At least 3 days' written notice to vacate before filing eviction (Tex. Prop. Code \u00a7 24.005); a written lease can set a shorter or longer period.",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord may not keep a tenant out without a court order (Prop. Code \u00a7 92.0081), with exceptions for repairs/emergencies, abandoned units, and a lock change for delinquent rent only if the lease allows it and strict written notice is given (3-5 days), a key is available 24 hours, and the tenant is not home. Tenant remedies include possession or ending the lease, a civil penalty of one month's rent plus $1,000, actual damages and attorney's fees.",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://texas.public.law/statutes/tex._prop._code_section_24.005",
+      "https://texas.public.law/statutes/tex._prop._code_section_92.103",
+      "https://texas.public.law/statutes/tex._prop._code_section_92.0081"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Temporary Ex Parte Protective Order, then Protective Order (final order after hearing)",
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://texaslawhelp.org/toolkit/i-need-protective-order"
+    ]
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (federal rate)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "State law (SB 4, 2017) bars local policies that stop officers from asking about immigration status. In 2025 the Legislature passed SB 8, requiring sheriffs who run jails to seek 287(g) agreements with ICE; the fetched article did not confirm signing or effective date.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Texas is not on the January 2026 list of states issuing licenses to undocumented immigrants.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.texastribune.org/2025/06/01/texas-immigration-enforcement-sheriffs-287g-bill/",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/texas-state-immigration-laws.html"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: small claims limit, court self-help URL, security deposit max, repair remedies, rent control, right to counsel (left empty), protective order court and fee (page lists no fee), bar referral (800-252-9690 seen only in search snippets), legal aid hotline (Texas Advocacy Project Legal Line 800-374-4673 is for family violence only), wage claim agency, benefits. In-state tuition left null: FindLaw says the Texas Dream Act (HB 1403) allows it, but that page may be out of date and the 2025 status was not confirmed.",
+  "verifiedFields": [
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositReturnDays",
+    "tenant.selfHelpEvictionIllegal",
+    "protectiveOrders.name",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

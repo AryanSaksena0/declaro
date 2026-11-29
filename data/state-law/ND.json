@@ -1,0 +1,94 @@
+{
+  "code": "ND",
+  "name": "North Dakota",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.ndcourts.gov/legal-self-help",
+    "smallClaimsLimit": 15000,
+    "smallClaimsNotes": "No appeal; a defendant can remove the case to district court within 20 days.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html",
+      "https://www.ndcourts.gov/legal-self-help/eviction-for-tenants"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": null,
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://attorneygeneral.nd.gov/consumer-resources/tenant-rights"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "3-day notice to quit; eviction action may follow if rent unpaid 3 days after due (N.D.C.C. § 47-32-01(4)).",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "ND Attorney General page: landlord cannot lock you out, cut off utilities, or confiscate belongings. Eviction moves very fast: hearing 3-15 days after summons; eviction can occur the day of the hearing (up to 5 days for hardship).",
+    "securityDepositMax": "1 month's rent (2 months allowed for tenants with a felony conviction or a prior judgment for breaking a rental agreement); separate pet deposit allowed (N.D.C.C. § 47-16-07.1)",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": "N.D.C.C. § 47-16-13: if landlord neglects needed repairs after notice, tenant may repair and deduct from rent. ND court guide warns unfixed repairs are not a defense to nonpayment, though tenant can challenge the amount claimed.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.ndcourts.gov/Media/Default/Legal Resources/Legal Self Help/Eviction/Eviction-for-Tenants-Informational-Guide.pdf",
+      "https://ndlegis.gov/cencode/t47c16.pdf",
+      "https://ndlegis.gov/cencode/t47c32.pdf",
+      "https://attorneygeneral.nd.gov/consumer-resources/tenant-rights",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Domestic violence protection order (N.D.C.C. ch. 14-07.1)",
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.cawsnorthdakota.org",
+    "sources": [
+      "https://ndlegis.gov/cencode/t14c07-1.pdf"
+    ]
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (2026)",
+    "localMinimumWages": null,
+    "wageClaimAgency": "ND Department of Labor and Human Rights",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places ND in the group of nine states with laws that mandate some local participation in immigration enforcement or ban certain sanctuary policies. Specifics not confirmed.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Not listed among states issuing licenses regardless of status (Wikipedia, Jan 2026).",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "North Dakota Medicaid",
+    "applyUrl": "https://apps.nd.gov/dhs/auth/",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Not confirmed: legal aid phone/URL, bar referral, rent regulation, filing court and fee for protective orders, in-state tuition, health coverage, wage-claim status policy. Per unfetched search results, ND SNAP hearing requests are due within 90 days of notice. The statewide legal aid org (Legal Services of ND) site could not be reached. Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "courts.selfHelpUrl",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.repairRemedies",
+    "protectiveOrders.name",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

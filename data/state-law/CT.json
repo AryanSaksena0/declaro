@@ -1,0 +1,96 @@
+{
+  "code": "CT",
+  "name": "Connecticut",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://jud.ct.gov/selfhelp.htm",
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "Up to $5,000; up to $15,000 for home improvement contract claims. Tenants can recover double a wrongly withheld deposit even above $5,000.",
+    "sources": [
+      "https://www.jud.ct.gov/faq/smallclaims.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://ctlawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://www.ctbar.org",
+    "sources": [
+      "https://ctlawhelp.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Notice to quit served at least 3 days before the termination date (C.G.S. \u00a7 47a-23(a))",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": "Could not confirm statutory text on lockouts or utility shutoffs from a fetched page; landlords generally must use court (summary process).",
+    "securityDepositMax": "2 months' rent (1 month if tenant is 62 or older) (C.G.S. \u00a7 47a-21)",
+    "securityDepositReturnDays": 21,
+    "rightToCounselEviction": [
+      "Statewide (income-eligible tenants; Connecticut Right to Counsel Program, Public Act 21-34)"
+    ],
+    "sources": [
+      "https://codes.findlaw.com/ct/title-47a-landlord-and-tenant/ct-gen-st-sect-47a-23.html",
+      "https://codes.findlaw.com/ct/title-47a-landlord-and-tenant/ct-gen-st-sect-47a-21.html"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Restraining order (application for relief from abuse, C.G.S. \u00a7 46b-15)",
+    "whereToFile": "Superior Court",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.ctcadv.org",
+    "sources": [
+      "https://www.jud.ct.gov/webforms/forms/FM257.pdf"
+    ]
+  },
+  "work": {
+    "minimumWage": "$16.94/hour (US DOL page)",
+    "wageClaimAgency": "Connecticut Department of Labor, Wage and Workplace Standards Division",
+    "wageClaimUrl": "https://portal.ct.gov/dol",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "A 2013 state law (Trust Act) lets local police decide whether to honor ICE detainers, only for certain suspected felons; may have been updated since.",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": null,
+    "inStateTuitionUndocumented": "Connecticut law gives in-state tuition to qualifying undocumented students; US DOJ has sued Connecticut over it (pending as of fall 2026).",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://cbsaustin.com/news/nation-world/trump-doj-targets-in-state-tuition-for-undocumented-students-in-25-state-legal-fight-justice-department-campus-reform-illegal-immigrant-hawaii-arkansas-utah-washington-dc-esteban-elizondo-college-education"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "HUSKY Health",
+    "applyUrl": "https://www.connect.ct.gov",
+    "sources": [
+      "https://www.connect.ct.gov"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Notice: I found no separate pre-notice requirement on the statute page, but newer pre-termination rules may exist; check. Deposit return is 21 days after tenancy ends, or 15 days after a written forwarding address if later. Lockout rule, filing fee and legal-aid phone not confirmed (null). Order name/court and right-to-counsel came from search excerpts of jud.ct.gov. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": [
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "tenant.rightToCounselEviction"
+  ]
+}

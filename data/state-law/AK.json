@@ -1,0 +1,94 @@
+{
+  "code": "AK",
+  "name": "Alaska",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://courts.alaska.gov/shc/index.htm",
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Alaska Court System handbook and AS 22.15.040 per search results; claims over $10,000 can be filed only by giving up the excess.",
+    "sources": [
+      "https://public.courts.alaska.gov/web/forms/docs/sc-100.pdf"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://alaskalawhelp.org",
+    "statewideLegalAidPhone": "1-888-478-2572",
+    "barReferralUrl": "https://www.alaskabar.org",
+    "sources": [
+      "https://www.alsc-law.org/contact-us/",
+      "https://www.alaskabar.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "7 days after written notice of nonpayment to pay in full or the tenancy can end (AS 34.03.220(b))",
+    "nonpaymentNoticeDays": 7,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Unlawfully removing or excluding the tenant, or willfully cutting essential services, lets the tenant take possession or end the lease and recover up to 1.5 times actual damages (AS 34.03.210).",
+    "securityDepositMax": "2 months' periodic rent (cap does not apply if rent is over $2,000/month; extra up to 1 month for a pet) (AS 34.03.070)",
+    "securityDepositReturnDays": 14,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-220/",
+      "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-070/",
+      "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-210/"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": "Domestic violence protective order",
+    "whereToFile": "Any Alaska court during court hours (e-filing also available through TrueFiling)",
+    "filingFee": "free",
+    "dvCoalitionUrl": "https://andvsa.org",
+    "sources": [
+      "https://courts.alaska.gov/shc/dv/index.htm"
+    ]
+  },
+  "work": {
+    "minimumWage": "$14.00/hour (US DOL page)",
+    "wageClaimAgency": "Alaska Department of Labor and Workforce Development, Wage and Hour Administration",
+    "wageClaimUrl": "https://labor.alaska.gov/lss/whhome.htm",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Alaska DMV requires proof of lawful presence for a license.",
+    "inStateTuitionUndocumented": null,
+    "sources": [
+      "https://dmv.alaska.gov/credential-services/your-first-alaska-drivers-license/"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "SNAP (Food Stamps)",
+    "medicaidProgramName": "Alaska Medicaid",
+    "applyUrl": "https://health.alaska.gov/dpa/",
+    "sources": [
+      "https://health.alaska.gov/dpa/"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Deposit return: 14 days if tenant gave proper notice under AS 34.03.290 and no deductions; otherwise 30 days (AS 34.03.070(g)). ICE cooperation and tuition not found (null). The 1-888-478-2572 number is the Alaska Legal Services statewide intake line. Small claims limit and filing fee came from search excerpts only. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "legalHelp.statewideLegalAidPhone",
+    "work.minimumWage"
+  ],
+  "verifiedViaSearchSnippets": [
+    "courts.smallClaimsLimit",
+    "protectiveOrders.filingFee",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

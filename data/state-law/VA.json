@@ -1,0 +1,89 @@
+{
+  "code": "VA",
+  "name": "Virginia",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://selfhelp.vacourts.gov",
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "Small claims division limit $5,000, excluding interest (Va. Code \u00a7 16.1-122.2).",
+    "sources": [
+      "https://law.lis.virginia.gov/vacode/title16.1/section16.1-122.2/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.virginialawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.valegalaid.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "14 days after written notice to pay before the landlord can end the lease (Va. Code \u00a7 55.1-1245). A payment-plan requirement for landlords with more than 4 units starts July 1, 2027.",
+    "nonpaymentNoticeDays": 14,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": "Not confirmed; \u00a7 55.1-1243 was repealed in 2021 and the replacement section's text was not seen.",
+    "securityDepositMax": "2 months' periodic rent (Va. Code \u00a7 55.1-1226)",
+    "securityDepositReturnDays": 45,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://law.lis.virginia.gov/vacode/title55.1/section55.1-1226/",
+      "https://law.lis.virginia.gov/vacode/title55.1/section55.1-1245/"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Family Abuse Protective Order (also Non-Family Abuse Protective Order)",
+    "whereToFile": "Juvenile and Domestic Relations District Court (family abuse); General District Court (non-family abuse)",
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": [
+      "https://selfhelp.vacourts.gov/node/12"
+    ]
+  },
+  "work": {
+    "minimumWage": "$12.77/hour (current, per U.S. DOL); the General Assembly passed increases in 2026 whose exact dates and amounts were not confirmed on a fetched page",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "In March 2026 the General Assembly passed HB 1441/SB 783 restricting 287(g) agreements and barring informal cooperation with immigration enforcement without a judicial warrant; the fetched article said they awaited the governor's signature, so final status is unconfirmed.",
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": "Conflicting pages: a Wikipedia list (Jan. 2026) includes Virginia among states issuing licenses/privilege cards to undocumented immigrants, while FindLaw says proof of lawful presence is required. Left null.",
+    "inStateTuitionUndocumented": "yes (SB 1387, effective July 2020): at least 2 years of U.S. high school and parents' or guardians' tax returns; DACA recipients also eligible",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.whro.org/virginia-government/2026-03-24/general-assembly-sends-slate-of-immigration-bills-to-spanbergers-desk",
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/virginia-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": "SNAP: within 90 days of the notice (any time if you want more benefits). Other programs including Medicaid: 30 days from the notice.",
+    "sources": [
+      "https://dss.virginia.gov/compliance/benefits-and-service-appeals-/how-to-appeal/"
+    ]
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: legal aid phone (866-534-5243 appears only in search snippets), bar referral, self-help eviction rule, repair remedies, rent control, protective order fee, DV coalition, wage claim agency, 2027+ minimum wage amounts, driver's license (conflict), apply URL.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "work.minimumWage",
+    "immigration.inStateTuitionUndocumented",
+    "benefits.fairHearingDeadline"
+  ]
+}

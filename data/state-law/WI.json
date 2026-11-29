@@ -1,0 +1,85 @@
+{
+  "code": "WI",
+  "name": "Wisconsin",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.wicourts.gov/services/public/selfhelp/index.htm",
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "$10,000 general limit; $5,000 for tort/personal injury and third-party claims. Eviction cases are small claims regardless of the rent amount.",
+    "sources": [
+      "https://www.wicourts.gov/services/public/selfhelp/smallclaims.htm"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.wislawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.wislawhelp.org/node/6"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "5 days to pay or vacate for month-to-month tenants and leases of one year or less (tenant can cure by paying); a second nonpayment within a year can bring a 14-day notice to vacate; leases over one year: 30 days (Wis. Stat. \u00a7 704.17).",
+    "nonpaymentNoticeDays": 5,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": "No maximum stated in Wis. Stat. \u00a7 704.28",
+    "securityDepositReturnDays": 21,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://docs.legis.wisconsin.gov/statutes/statutes/704/17",
+      "https://docs.legis.wisconsin.gov/statutes/statutes/704/28"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (federal rate)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "No state law limiting or requiring cooperation was described; seven county sheriffs (Brown, Fond du Lac, Manitowoc, Marquette, Sheboygan, Waukesha, Waushara) take part in 287(g) per FindLaw.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Proof of lawful status required (2007 law); DACA recipients may qualify.",
+    "inStateTuitionUndocumented": "no (2011 law bars it, including DACA recipients)",
+    "stateFundedHealthCoverageImmigrants": "none found; emergency Medicaid and WIC only",
+    "sources": [
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/wisconsin-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": "FoodShare: must be requested within 90 days of the agency action; you can ask any time during your certification period about your benefit amount. BadgerCare deadline not confirmed.",
+    "sources": [
+      "https://www.emhandbooks.wisconsin.gov/fsh/policy_files/6/64/6.4.1.htm"
+    ]
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: legal aid statewide phone, bar referral, self-help eviction rule, repair remedies, rent control (preemption), protective order name/court/fee (the wicourts self-help page did not state them), DV coalition, wage claim agency URL and immigration policy, right to counsel (left empty), SNAP/Medicaid names and apply URL.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "courts.selfHelpUrl",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented",
+    "benefits.fairHearingDeadline"
+  ]
+}

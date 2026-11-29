@@ -1,0 +1,93 @@
+{
+  "code": "AR",
+  "name": "Arkansas",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": "https://www.arcourts.gov",
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "Small claims division of district court; amount in controversy not over $5,000 (arcourts.gov).",
+    "sources": [
+      "https://arcourts.gov/courts/district-courts"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.arlawhelp.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": "https://www.arkbar.com",
+    "sources": [
+      "https://www.arlegalservices.org/",
+      "https://www.arkbar.com"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "3 days' written notice to quit and demand; tenant who stays can be guilty of unlawful detainer (Ark. Code \u00a7 18-60-304(3))",
+    "nonpaymentNoticeDays": 3,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Arkansas Supreme Court declared landlord self-help illegal in Gorman v. Ratliff (1986) per Encyclopedia of Arkansas; remedies and statute not confirmed.",
+    "securityDepositMax": "2 months' periodic rent (Ark. Code \u00a7 18-16-304)",
+    "securityDepositReturnDays": 60,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://codes.findlaw.com/ar/title-18-property/ar-code-sect-18-60-304/",
+      "https://codes.findlaw.com/ar/title-18-property/ar-code-sect-18-16-304/",
+      "https://codes.findlaw.com/ar/title-18-property/ar-code-sect-18-16-305/",
+      "https://encyclopediaofarkansas.net/entries/landlord-tenant-laws-8479/"
+    ],
+    "repairRemedies": null,
+    "rentRegulation": null
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": "Circuit court (a pilot district court may hear cases if assigned) (Ark. Code \u00a7 9-15-201)",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://domesticpeace.com",
+    "sources": [
+      "https://codes.findlaw.com/ar/title-9-family-law/ar-code-sect-9-15-201/"
+    ]
+  },
+  "work": {
+    "minimumWage": "$11.00/hour (employers with 4 or more employees) (US DOL page)",
+    "wageClaimAgency": "Arkansas Department of Labor and Licensing",
+    "wageClaimUrl": "https://www.labor.arkansas.gov",
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ],
+    "localMinimumWages": null,
+    "workersRegardlessOfStatus": null
+  },
+  "immigration": {
+    "stateIceCooperation": "State law bans sanctuary cities (per Wikipedia).",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "DFA requires proof of legal presence for licenses and REAL ID.",
+    "inStateTuitionUndocumented": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://www.dfa.arkansas.gov/wp-content/uploads/Proof_ofLegalPresence.pdf"
+    ],
+    "stateFundedHealthCoverageImmigrants": null
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "Arkansas Medicaid (ARKids First for children)",
+    "applyUrl": "https://access.arkansas.gov",
+    "sources": [
+      "https://access.arkansas.gov"
+    ],
+    "fairHearingDeadline": null
+  },
+  "localNotes": [],
+  "notes": "Order name not confirmed (null). Tuition: US DOJ has sued Arkansas over an in-state tuition law (per news report) but details of who qualifies were not confirmed (null). Legal-aid phone not found; arlegalservices.org page redirects to arlawhelp.org. Fields not listed in verifiedFields (e.g. repair remedies, rent regulation, local minimum wages, wage-claim agency and benefits program names/URLs, filing fees where null) were NOT confirmed this pass; repair/rent-regulation/health-coverage/fair-hearing/local-wage values from the earlier draft were set to null or removed. Fields in verifiedViaSearchSnippets were confirmed only from search-result excerpts of official sites, not a full page fetch. Information only, not legal advice.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "courts.smallClaimsLimit",
+    "protectiveOrders.whereToFile",
+    "immigration.stateIceCooperation"
+  ],
+  "verifiedViaSearchSnippets": [
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

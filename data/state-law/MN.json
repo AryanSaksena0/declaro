@@ -1,0 +1,79 @@
+{
+  "code": "MN",
+  "name": "Minnesota",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": "Not set: Super Lawyers table says $20,000 but other sources said $15,000. Verify on mncourts.gov.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.lawhelpmn.org",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.lawhelpmn.org"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Detailed written 14-day notice before filing for nonpayment, effective Jan 1, 2024 (Minn. Stat. \u00a7 504B.321, subd. 1a).",
+    "nonpaymentNoticeDays": 14,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Lockouts and intentional utility shutoffs without a court order are illegal (misdemeanor); tenant can recover the greater of triple damages or $500 plus attorney's fees (Minn. Stat. \u00a7\u00a7 504B.225, 504B.231, 504B.221).",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": 21,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://ag.state.mn.us/CONSUMER/Handbooks/LT/CH4.asp",
+      "https://www.revisor.mn.gov/statutes/cite/504B.178"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$11.41/hour (2026), adjusts annually by formula",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Driver's License for All (passed 2023): standard license issued without proof of immigration status; must pass class D tests.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://dps.mn.gov/divisions/dvs/license-and-id/dl-all"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. Deposit return is 3 weeks (21 days) after tenancy ends and landlord has the tenant's address (5 days if building condemned). Deposit cap not confirmed.",
+  "verifiedFields": [
+    "tenant.nonpaymentNotice",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

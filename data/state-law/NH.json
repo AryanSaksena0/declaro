@@ -1,0 +1,81 @@
+{
+  "code": "NH",
+  "name": "New Hampshire",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 10000,
+    "smallClaimsNotes": "Per Super Lawyers table; not checked on the NH courts site.",
+    "sources": [
+      "https://www.superlawyers.com/resources/general-litigation/small-claims-court-amounts-fees/"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.nhla.org",
+    "statewideLegalAidPhone": "1-800-639-5290 (603 Legal Aid intake)",
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.nhla.org/contact-us"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Residential notice to quit is generally 30 days; 7 days is enough for certain grounds listed in RSA 540:2, II(a), (b), (d), (h). A nonpayment notice must say whether the tenant can avoid eviction by paying arrears (RSA 540:9). Page did not state which listed ground is nonpayment.",
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "RSA 540-A:3 bars willful utility cutoffs and lockouts except through judicial process; remedies include costs and attorney's fees, and unlawful lockout damages of at least $3,000 if the unit is relet (RSA 540-A:4).",
+    "securityDepositMax": "1 month's rent or $100, whichever is greater (RSA 540-A:6).",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://www.gc.nh.gov/rsa/html/LV/540/540-3.htm",
+      "https://gc.nh.gov/rsa/html/lv/540-A/540-A-mrg.htm"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (equals federal minimum)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": null,
+    "driversLicenseRegardlessOfStatus": null,
+    "driversLicenseNotes": "A 2025 law makes drive-only licenses issued by other states (e.g., Connecticut, Delaware) to undocumented immigrants invalid in NH from Sept 30, 2025. Whether NH itself issues licenses regardless of status was not confirmed.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.nhpr.org/nh-news/2025-08-22/what-to-know-about-a-nh-law-that-invalidates-drivers-licenses-for-undocumented-immigrants"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a fetched page are kept; everything else is null. Most state sites, Nolo, Justia and NILC returned 403/404 to the fetcher. Not confirmed (null): protective order name/court/fee, DV coalition, wage agency and immigration-status policy, benefits programs and hearing deadlines, local rules, health coverage for immigrants. nonpaymentNoticeDays left null because the statute page did not say 7 days applies to nonpayment.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "legalHelp.statewideLegalAidPhone",
+    "tenant.nonpaymentNotice",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "work.minimumWage"
+  ]
+}

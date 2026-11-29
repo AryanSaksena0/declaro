@@ -1,0 +1,97 @@
+{
+  "code": "PA",
+  "name": "Pennsylvania",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 12000,
+    "smallClaimsNotes": "Heard by magisterial district judges and the Philadelphia Municipal Court.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.palawhelp.org/",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.palawhelp.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "10-day written notice to quit for failure to pay rent (68 P.S. § 250.501(b)); a written lease may change notice terms.",
+    "nonpaymentNoticeDays": 10,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": "Not confirmed. The Landlord and Tenant Act text reviewed did not state a lockout ban.",
+    "securityDepositMax": "2 months' rent in the first year of a lease; 1 month's rent in later years (68 P.S. § 250.511a)",
+    "securityDepositReturnDays": 30,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [
+      "Philadelphia"
+    ],
+    "sources": [
+      "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020..HTM",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Protection From Abuse (PFA) order (Protection From Abuse Act, 23 Pa.C.S. ch. 61)",
+    "whereToFile": null,
+    "filingFee": "free (no fees or costs may be charged to the plaintiff; costs are assessed against the defendant)",
+    "dvCoalitionUrl": "https://www.pcadv.org",
+    "sources": [
+      "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=23&div=0&chapter=61&section=6&subsctn=0"
+    ]
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (2026)",
+    "localMinimumWages": null,
+    "wageClaimAgency": "Pennsylvania Department of Labor & Industry, Bureau of Labor Law Compliance",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "No law either way (ILRC lists PA among six states with no law on immigration enforcement).",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Not listed among states issuing licenses regardless of status (Wikipedia, Jan 2026).",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "Medical Assistance (Medicaid)",
+    "applyUrl": "https://www.compass.pa.gov",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [
+    {
+      "place": "Philadelphia",
+      "note": "Tenant right to counsel in eviction cases (NCCRC list, Oct 2026).",
+      "source": "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    }
+  ],
+  "notes": "Not confirmed: court self-help URL, legal aid phone, bar referral, self-help eviction/lockout statute (none found), repair remedies, rent regulation, filing court for PFA (county court of common pleas per general knowledge, not confirmed), in-state tuition, health coverage, wage-claim status policy (PA complaint form reportedly says it does not inquire about immigration status; page not fetched), fair hearing deadlines. 30-day deposit return runs from lease termination or surrender (68 P.S. § 250.512). Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.rightToCounselEviction",
+    "protectiveOrders.name",
+    "protectiveOrders.filingFee",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

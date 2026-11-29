@@ -1,0 +1,92 @@
+{
+  "code": "RI",
+  "name": "Rhode Island",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": 5000,
+    "smallClaimsNotes": "District Court; personal injury, negligence and property damage claims excluded; defendant-only appeal within 2 business days; filing fees changing.",
+    "sources": [
+      "https://www.recordinglaw.com/us-laws/small-claims-court/",
+      "https://terms.law/FAQ/small-claims/small-claims-limits-faq.html"
+    ]
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://www.rils.org/",
+    "statewideLegalAidPhone": "800-662-5034 (listed on RI Legal Services site; unlabeled)",
+    "barReferralUrl": null,
+    "sources": [
+      "https://www.rils.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Landlord may send a 5-day demand letter once rent is more than 15 days late; if unpaid by the 6th day after mailing, landlord may file in District Court. Tenant can pay before suit to stop eviction (R.I. Gen. Laws § 34-18-35).",
+    "nonpaymentNoticeDays": 5,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord may not change locks, shut off utilities or remove belongings without a court order (§§ 34-18-34, 34-18-44). Tenant can seek a TRO in District Court and recover the greater of 3 months' rent or triple actual damages.",
+    "securityDepositMax": "1 month's rent (plus a separate furniture deposit of up to 1 month for furnished units)",
+    "securityDepositReturnDays": 20,
+    "repairRemedies": "Repair-and-deduct for minor repairs up to $500 after notice and 20 days (§ 34-18-30); for loss of heat/water/essential services tenant may fix and deduct without the cap or get substitute housing and withhold rent (§ 34-18-31); tenant may also terminate after 20-day notice or seek court order.",
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://rilegislature.gov/commissions/lateco/commdocs/2024-11-01 -- FINAL.2024.Updated.Landlord Tenant Handbook.pdf",
+      "https://civilrighttocounsel.org/uploaded_files/283/RTC_Enacted_Legislation_in_Eviction_Proceedings_FINAL.pdf"
+    ]
+  },
+  "protectiveOrders": {
+    "name": "Protective order (Domestic Abuse Prevention Act, R.I. Gen. Laws ch. 15-15); filed as a complaint",
+    "whereToFile": "Family Court (adult violations are enforced in District Court)",
+    "filingFee": null,
+    "dvCoalitionUrl": "https://www.ricadv.org",
+    "sources": [
+      "https://webserver.rilegislature.gov/Statutes/TITLE15/15-15/15-15-3.htm"
+    ]
+  },
+  "work": {
+    "minimumWage": "$16.00/hour (2026); search results say $17.00 from 2027-01-01 under 2025 law (not verified on fetched page)",
+    "localMinimumWages": null,
+    "wageClaimAgency": "RI Department of Labor and Training, Division of Labor Standards",
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "ILRC places RI in the group with smaller steps toward limiting enforcement; a governor's executive order directs the Department of Corrections (treated like legislation by ILRC).",
+    "driversLicenseRegardlessOfStatus": true,
+    "driversLicenseNotes": "Listed as issuing licenses regardless of status (Wikipedia, Jan 2026); program name not confirmed.",
+    "inStateTuitionUndocumented": "yes via Board of Regents/school-system policy (per Wikipedia, 2017-era data). Search results report a DOJ suit against RI; current status not confirmed.",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://www.ilrc.org/state-law-map",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States",
+      "https://en.wikipedia.org/wiki/Undocumented_students_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": "SNAP",
+    "medicaidProgramName": "Rhode Island Medicaid (RIte Care)",
+    "applyUrl": "https://healthsourceri.com",
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Not confirmed: court self-help URL, bar referral, rent regulation, protective order fee, 2027 minimum wage on an official page, wage-claim status policy, health coverage, fair hearing deadlines. RILS phone numbers shown on its site: 800-662-5034, Providence 401-274-2652. Fields not listed in verifiedFields were not confirmed on a page fetched in this research; where a value was not confirmed it is null. Program names and coalition URLs (benefits.*Name, applyUrl, dvCoalitionUrl) are identifiers given from general knowledge and are NOT in verifiedFields. Health coverage for immigrants, fair hearing deadlines, local ordinances, and benefit program details were not confirmed on fetched pages unless stated.",
+  "verifiedFields": [
+    "courts.smallClaimsLimit",
+    "legalHelp.statewideLegalAidUrl",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "tenant.securityDepositMax",
+    "tenant.securityDepositReturnDays",
+    "tenant.repairRemedies",
+    "protectiveOrders.name",
+    "protectiveOrders.whereToFile",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.stateIceCooperation"
+  ]
+}

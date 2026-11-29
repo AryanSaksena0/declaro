@@ -1,0 +1,76 @@
+{
+  "code": "WV",
+  "name": "West Virginia",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://legalaidwv.org",
+    "statewideLegalAidPhone": "866-255-4370",
+    "barReferralUrl": null,
+    "sources": [
+      "https://legalaidwv.org/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": []
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$8.75/hour for employers with 6+ employees at one location; federal $7.25 otherwise (per U.S. DOL)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "On Aug. 13, 2025 the governor announced ICE 287(g) agreements for the National Guard, State Police and Division of Corrections and Rehabilitation (state police may question people about status and make certain immigration arrests).",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Proof of citizenship or lawful status required.",
+    "inStateTuitionUndocumented": "no statewide policy; each school decides (per FindLaw, updated March 2026)",
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://governor.wv.gov/article/governor-patrick-morrisey-announces-signed-agreements-between-ice-and-west-virginia-law",
+      "https://www.findlaw.com/immigration/immigration-laws-and-resources/west-virginia-state-immigration-laws.html",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Null because not confirmed on a fetched page: small claims limit (the legislature page did not load), court self-help URL, nonpayment notice, security deposit, self-help eviction, repair remedies, rent control, protective order name/court/fee (the DV brochure PDF could not be read), bar referral, DV coalition, wage claim agency URL, benefits, immigrant health coverage (FindLaw says some immigrant children may qualify for CHIP depending on entry date).",
+  "verifiedFields": [
+    "legalHelp.statewideLegalAidPhone",
+    "work.minimumWage",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus",
+    "immigration.inStateTuitionUndocumented"
+  ]
+}

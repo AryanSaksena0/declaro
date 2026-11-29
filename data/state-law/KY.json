@@ -1,0 +1,84 @@
+{
+  "code": "KY",
+  "name": "Kentucky",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://kyjustice.org/",
+    "statewideLegalAidPhone": null,
+    "barReferralUrl": null,
+    "sources": [
+      "https://kyjustice.org/topics/housing/evictions"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": "Where the Uniform Residential Landlord and Tenant Act (URLTA) applies, landlord must give written notice giving 7 days to pay rent in full. Outside URLTA areas the rules differ and were not confirmed.",
+    "nonpaymentNoticeDays": 7,
+    "selfHelpEvictionIllegal": true,
+    "selfHelpEvictionNotes": "Landlord cannot turn off utilities, change locks, or remove belongings; must file a Forcible Detainer case in court and the Sheriff serves papers (Kentucky Legal Aid, written for URLTA areas).",
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": [
+      "https://kyjustice.org/topics/housing/evictions"
+    ]
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Not confirmed. Wikipedia (2019) listed Kentucky as pushing anti-sanctuary measures but described no enacted law.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Kentucky is not on the Wikipedia list of states issuing licenses regardless of status.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [
+    {
+      "place": "URLTA areas",
+      "note": "URLTA applies in Lexington-Fayette County, Louisville-Jefferson County, Covington, Newport, Florence, Georgetown, Oldham County, Pulaski County, Shelbyville and other listed cities; elsewhere tenant protections are weaker.",
+      "source": "https://kyjustice.org/topics/housing/evictions"
+    }
+  ],
+  "notes": "Only values confirmed on a page fetched this session are kept; everything else is null. Many official sites and Nolo/Justia blocked automated fetches. Statewide legal aid phone, wage-claim-regardless-of-status, local rent control, fair hearing deadlines and benefit program names were not confirmed unless listed in verifiedFields. KY: kyjustice.org says other notice lengths (14 days or one month) apply for non-payment reasons. Deposit rules (page only links to a subtopic), small claims, protective order, tuition not confirmed. Local legal aid named: Legal Aid of the Bluegrass, Legal Aid Society (Louisville).",
+  "verifiedFields": [
+    "legalHelp.statewideLegalAidUrl",
+    "tenant.nonpaymentNotice",
+    "tenant.nonpaymentNoticeDays",
+    "tenant.selfHelpEvictionIllegal",
+    "work.minimumWage",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}

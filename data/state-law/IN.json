@@ -1,0 +1,75 @@
+{
+  "code": "IN",
+  "name": "Indiana",
+  "lastVerified": "2026-11",
+  "courts": {
+    "selfHelpUrl": null,
+    "smallClaimsLimit": null,
+    "smallClaimsNotes": null,
+    "sources": []
+  },
+  "legalHelp": {
+    "statewideLegalAidUrl": "https://indianalegalhelp.org/",
+    "statewideLegalAidPhone": "(317) 399-4246 (Indiana Legal Help call or text line)",
+    "barReferralUrl": null,
+    "sources": [
+      "https://indianalegalhelp.org/housing/"
+    ]
+  },
+  "tenant": {
+    "nonpaymentNotice": null,
+    "nonpaymentNoticeDays": null,
+    "selfHelpEvictionIllegal": null,
+    "selfHelpEvictionNotes": null,
+    "securityDepositMax": null,
+    "securityDepositReturnDays": null,
+    "repairRemedies": null,
+    "rentRegulation": null,
+    "rightToCounselEviction": [],
+    "sources": []
+  },
+  "protectiveOrders": {
+    "name": null,
+    "whereToFile": null,
+    "filingFee": null,
+    "dvCoalitionUrl": null,
+    "sources": []
+  },
+  "work": {
+    "minimumWage": "$7.25/hour (employers with 2+ employees)",
+    "localMinimumWages": null,
+    "wageClaimAgency": null,
+    "wageClaimUrl": null,
+    "workersRegardlessOfStatus": null,
+    "sources": [
+      "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    ]
+  },
+  "immigration": {
+    "stateIceCooperation": "Per Wikipedia: Indiana has banned sanctuary cities since 2011.",
+    "driversLicenseRegardlessOfStatus": false,
+    "driversLicenseNotes": "Indiana is not on the Wikipedia list of states issuing licenses regardless of status.",
+    "inStateTuitionUndocumented": null,
+    "stateFundedHealthCoverageImmigrants": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "https://en.wikipedia.org/wiki/Driver%27s_licenses_for_illegal_immigrants_in_the_United_States"
+    ]
+  },
+  "benefits": {
+    "snapProgramName": null,
+    "medicaidProgramName": null,
+    "applyUrl": null,
+    "fairHearingDeadline": null,
+    "sources": []
+  },
+  "localNotes": [],
+  "notes": "Only values confirmed on a page fetched this session are kept; everything else is null. Many official sites and Nolo/Justia blocked automated fetches. Statewide legal aid phone, wage-claim-regardless-of-status, local rent control, fair hearing deadlines and benefit program names were not confirmed unless listed in verifiedFields. IN: tenant rules (10-day notice, 45-day deposit return reported by secondary search results only), small claims, protective order, tuition not confirmed on a fetched page.",
+  "verifiedFields": [
+    "legalHelp.statewideLegalAidUrl",
+    "legalHelp.statewideLegalAidPhone",
+    "work.minimumWage",
+    "immigration.stateIceCooperation",
+    "immigration.driversLicenseRegardlessOfStatus"
+  ]
+}
